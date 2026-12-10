@@ -341,6 +341,32 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
 @media(max-width:620px){.vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs .rl{grid-column:1/-1;padding:12px 0 2px}.vs .rl+div,.vs .rl+div+div{border-top:0;padding-top:4px}.vs .hd0{display:none}.vs>div{padding-left:8px;padding-right:8px}.vs>div.rl{padding-left:0}.vs .mh{padding:12px 10px}.vs .mh b{font-size:14px}
   .bmtabs button{padding:10px 12px}.bmtabs button small{display:none}.canvas{grid-template-columns:minmax(0,1fr)}
   .drvt>div{grid-template-columns:minmax(0,1fr) auto}.drvt .arr{display:none}.drvt>div>span:first-child{grid-column:1/-1}}
+
+/* ---------- design pass 9 Dec 2026: less text, explanations folded ---------- */
+.head>.src{display:none}
+.wtop p{max-width:68ch}
+details.xp{font-size:12.5px;color:var(--muted)}
+details.xp>summary{font-weight:400;color:var(--grey);font-size:12px;list-style:none;display:inline-flex;align-items:center;gap:7px}
+details.xp>summary::-webkit-details-marker{display:none}
+details.xp>summary::before{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.xp[open]>summary::before{transform:rotate(45deg)}
+details.xp>summary:hover{color:var(--ink)}
+details.xp>:not(summary){margin:8px 0 0;max-width:84ch;line-height:1.5}
+details.xp .src{border-top:0;padding-top:0;font-size:12px;color:var(--muted)}
+.wtop details.xp{margin-top:8px}
+.wtop details.xp p{font-size:13px}
+.ans details.xp{margin-top:-2px}
+.bmdesc+details.xp{margin-top:-6px}
+.imp li{color:var(--muted)}
+.imp li b{font-weight:500;color:var(--ink)}
+.mth{display:block;font-size:13.5px}
+.mth details{border-top:1px solid var(--wl)}
+.mth details:first-child{border-top:0}
+.mth details>summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;font-size:13.5px;font-weight:500;color:var(--ink)}
+.mth details>summary::-webkit-details-marker{display:none}
+.mth details>summary::after{content:"+";color:var(--grey);font-weight:400}
+.mth details[open]>summary::after{content:"–"}
+.mth details>div{padding:0 0 16px;color:#333;max-width:80ch;line-height:1.55}
 </style>
 </head>
 <body>
@@ -365,10 +391,10 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
     <p class="load" id="load">Loading data …</p>
 <section class="view" id="v-overview" hidden>
       <div class="wtop"><h2>New rules open the door to new HEMS business models. From 12 drivers and 13 ideas we distilled the two most promising.</h2>
-        <p>Since 2025 a wave of regulation and market change, from the solar peak law and MiSpeL to AgNes and the grid-connection squeeze, creates problems someone will pay to solve. We mapped 12 drivers, screened 13 business ideas against them and took two forward: a white-label virtual power plant for utilities without their own flexibility product, and a building energy management system for the housing industry. The PV market further down sizes the first.</p></div>
+        <p>A white-label virtual power plant for utilities and a building energy management system for the housing industry.</p><details class="xp"><summary>Background</summary><p class="">Since 2025 a wave of regulation and market change, from the solar peak law and MiSpeL to AgNes and the grid-connection squeeze, creates problems someone will pay to solve. We mapped 12 drivers, screened 13 business ideas against them and took two forward. The PV market further down sizes the first.</p></details></div>
       <div class="wgrid">
         <div class="wc c8"><p class="at">Twelve drivers feed 13 business ideas. Our two picks rest on six of them and share none</p>
-          <p class="sub">Driver → number of ideas it enables → the model it feeds · hover a driver for its status</p>
+          <p class="sub">Driver → ideas it enables → model it feeds · hover for status</p>
           <div class="keys"><span><i class="l" style="background:#000"></i>White-label VPP</span><span><i class="l" style="background:var(--ydark)"></i>Building EMS</span><span><i class="l" style="background:#c9c9c4"></i>Other ideas</span></div>
           <div class="hk" id="hkF"></div>
           <p class="src">Source: team driver list and screening (HEMS_Geschäftsmodelle.xlsx), status 30 Nov 2026.</p></div>
@@ -380,39 +406,39 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
           <a class="go" href="#bm">Compare the two models →</a></div>
       </div>
       <div class="wtop s2"><h2 id="ovT">2.6 million small PV systems already have a battery. Half of them sit in municipal and regional grids, the partner space.</h2>
-        <p>Private-sized rooftop PV (2–30 kWp) in operation, from the Marktstammdatenregister export of 1 October 2026, each system assigned to the grid operator of its connection point. The three cards answer the guiding questions of this task; the sections on the left hold the detail.</p></div>
+        <p>Rooftop PV of 2–30 kWp in operation, by grid operator of the connection point. Marktstammdatenregister, 1 October 2026.</p></div>
       <div class="wgrid" id="kpis"></div>
       <div class="wgrid" id="ovA"></div>
       <div class="wgrid">
         <div class="wc c8 yc"><h3>Systems in operation by year of commissioning <span class="r">bar = systems, black = with battery today</span></h3>
           <div class="keys"><span><i style="background:#000"></i>With battery</span><span><i style="background:var(--bar0)"></i>Without battery</span><span>2026* = until 1 Oct</span></div>
           <div class="fig" id="fYear"></div>
-          <p class="note" id="yearNote"></p></div>
+          <p class="note" id="yearNote"></p><details class="xp"><summary>Retrofit pattern</summary><p class="note" id="yearNote2"></p></details></div>
         <div class="wc c4"><h3>Partner shortlist <span class="r">preset “Flex partner”</span></h3>
           <div class="list" id="ovSL"></div>
-          <p class="note" id="ovSLn"></p></div>
+          <p class="note" id="ovSLn"></p><details class="xp"><summary>How they are ranked</summary><p class="note" id="ovSLn2"></p></details><a class="go" href="#shortlist">Full ranking and map →</a></div>
       </div>
       <div class="wc"><h3>Grid operators by size <span class="r">operators grouped by their number of 2–30 kWp systems</span></h3>
         <div class="split" id="split"></div><div class="splitl" id="splitl"></div>
         <div class="tw"><table class="t" id="tSize"></table></div>
-        <p class="note">Twelve operators serve half of all systems. The long tail below 20,000 systems has slightly more batteries and faster growth than the big regional operators; this is where the partner idea looks. <a href="#operators">Filter and rank all operators →</a></p></div>
+        <p class="note">Twelve operators serve half of all systems. The long tail below 20,000 systems has more batteries and grows faster; this is where the partner idea looks.</p><a class="go" href="#operators">Filter and rank all operators →</a></div>
     </section>
     <section class="view" id="v-bm" hidden>
       <div class="wtop"><h2>Two B2B models that complement each other: a white-label VPP sold to utilities and a building EMS sold to landlords</h2>
-        <p>Both came out of the driver screening on the overview. First the head-to-head contrast, then each model on one page (switch with the tabs), then the full screening of all 13 ideas.</p></div>
+        <p>Head to head, then each model on one page, then the screening of all 13 ideas.</p></div>
       <div class="wc"><p class="at">Utilities pay a monthly fee for the VPP, landlords a licence per apartment for the EMS. The two share no driver</p>
-        <p class="sub">Team assessment, 1–5 per criterion · Harvey ball = score out of 5 · the VPP was scored as a household VPP with revenue sharing and still needs re-scoring as a white-label model</p>
+        <p class="sub">Team assessment, 1–5 per criterion · VPP scores still from the household-VPP screening</p>
         <div class="vs" id="bmVs"></div>
         <p class="src">Source: team screening, HEMS_Geschäftsmodelle.xlsx.</p></div>
       <div class="wc" id="bmOne"><div class="bmtabs" role="tablist" aria-label="Business model" id="bmTabs"></div><div id="bmPane" role="tabpanel"></div></div>
-      <div class="wc"><p class="at">13 ideas screened: the VPP idea tied for the top score (17 of 25); the building EMS (15) draws on a different set of drivers</p>
+      <div class="wc"><p class="at">13 ideas screened: the VPP ties for the top score (17 of 25), the building EMS (15) draws on different drivers</p>
         <p class="sub">■ = the idea depends on this driver · scores 1–5 by the team · sorted by total</p>
         <div class="tw"><table class="mx" id="bmMx"></table></div>
-        <p class="src">Source: HEMS_Geschäftsmodelle.xlsx, drivers as of 30 Nov 2026. Idea numbers as in the team's list. Idea 1 was screened as a household VPP with revenue sharing and has since become the white-label VPP; its scores are not yet updated.</p></div>
+        <details class="xp"><summary>Source and notes</summary><p class="src">Source: HEMS_Geschäftsmodelle.xlsx, drivers as of 30 Nov 2026. Idea numbers as in the team's list. Idea 1 was screened as a household VPP with revenue sharing and has since become the white-label VPP; its scores are not yet updated.</p></details></div>
     </section>
     <section class="view" id="v-operators" hidden>
       <div class="wtop"><h2>Find partner candidates among 821 grid operators</h2>
-        <p>Choose a state, narrow the list with the filters, and rank it with a preset or your own weights. The preset “Flex partner” gives the shortlist on the overview.</p></div>
+        <p>Choose a state, filter, and rank with a preset or your own weights.</p></div>
       <div class="wgrid">
         <div class="wc c4 fpanel">
           <h3>Filters</h3>
@@ -426,7 +452,7 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
           <p class="note">A rough check by name. Many municipal utilities run their grid under another name.</p>
           <h4>Rank</h4>
           <span class="seg" id="eMode"><button type="button" data-m="size">Largest first</button><button type="button" data-m="flex">Flex partner</button><button type="button" data-m="retro">Retrofit</button><button type="button" data-m="grow">Growth</button></span>
-          <p class="note" id="eNote"></p>
+          <details class="xp"><summary>What this preset does</summary><p class="note" id="eNote"></p></details>
           <details id="eWd"><summary>Weights</summary><div id="eW" style="display:grid;gap:4px;margin-top:8px"></div></details>
           <div class="btnrow"><button class="btn" type="button" id="eCopy">Copy list as CSV</button><button class="btn o" type="button" id="eReset">Reset</button></div>
           <textarea class="csv" id="eCsv" hidden readonly aria-label="CSV"></textarea>
@@ -434,7 +460,7 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
         <div class="wc c8"><h3><span id="eMapT">Where these operators' systems are</span><span class="r" id="eN"></span></h3>
           <div class="keys" id="eKeys"></div>
           <div class="figmap" id="eMap"></div>
-          <p class="note">Shade = share of the listed operators' systems in each state. Click a state to choose it, click a dot to see one operator's footprint. Dots sit at the head office.</p></div>
+          <p class="note">Shade = share of the listed systems per state · dot = head office · click a state or a dot</p></div>
       </div>
       <div class="wc" id="eSel"></div>
       <div class="wc"><h3>Operators <span class="r" id="eTabR"></span></h3>
@@ -444,15 +470,15 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
 
 <section class="view" id="v-market" hidden>
       <div class="wtop"><h2 id="mkT">Market size and scenarios</h2>
-        <p>Bottom-up from the register: PV homes (2–30 kWp) → with a battery → with a smart meter (iMSys) → using a HEMS that optimises on prices. Value per HEMS home = software fee × 12 + the platform's share of the flexibility value. Change any assumption; everything recalculates. Same model as HEMS_Marktgroesse_Szenarien.xlsx.</p></div>
+        <p>Bottom-up from the register. Change any assumption and everything recalculates.</p><details class="xp"><summary>How the model counts</summary><p class="">PV homes (2–30 kWp) → with a battery → with a smart meter (iMSys) → using a HEMS that optimises on prices. Value per HEMS home = software fee × 12 + the platform's share of the flexibility value. Same model as HEMS_Marktgroesse_Szenarien.xlsx.</p></details></div>
       <div class="wgrid">
-        <div class="wc c8"><p class="at">This model sizes the white-label VPP: Stadtwerk partners × homes × monthly fee. Its three drivers and the smart-meter rollout set the key levers</p>
-          <p class="sub">Driver and status → the assumption it moves → its value in the selected scenario</p>
+        <div class="wc c8"><p class="at">The model sizes the white-label VPP: Stadtwerk partners × homes × monthly fee</p>
+          <p class="sub">Driver → the assumption it moves → its value in the selected scenario</p>
           <div class="drvt" id="mkD"></div>
           <p class="src">Driver status: team driver list, 30 Nov 2026. Values follow the scenario and inputs below.</p></div>
         <div class="wc c4"><p class="at">The building EMS is not sized here yet: the register covers PV, not apartment buildings</p>
           <div class="proof mems"><b>≈ 6 M</b><span>apartments with about 3,000 housing companies and cooperatives in the GdW, about 30 % of German rental housing</span></div>
-          <p class="note">Its drivers differ from the VPP's: the grid-connection squeeze, AgNes capacity prices from 2029, and shared building supply (GGV) and tenant power. A bottom-up model would start from apartment buildings with heat pumps or chargers.</p>
+          <details class="xp"><summary>What a model would need</summary><p class="note">Its drivers differ from the VPP's: the grid-connection squeeze, AgNes capacity prices from 2029, and shared building supply (GGV) and tenant power. A bottom-up model would start from apartment buildings with heat pumps or chargers.</p></details>
           <a class="go" href="#bm-ems">Building EMS on one page →</a>
           <p class="src">Source: <a href="https://www.haufe.de/thema/wohnungswirtschaft/" target="_blank" rel="noopener">Haufe, Wohnungswirtschaft</a> (GdW figures).</p></div>
       </div>
@@ -466,7 +492,7 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
           <div class="ahead"><h4 id="mkAh">Assumptions</h4><button type="button" class="lnk" id="mkX">Open all</button></div>
           <div id="mkA" class="agrps"></div>
           <div class="btnrow"><button class="btn o" type="button" id="mkR">Reset to defaults</button></div>
-          <p class="note">Drag the key levers or open a group for every input. Yellow = the five assumptions that move our revenue most (see “What moves our revenue”). Changes apply to the selected scenario and stay in this browser.</p>
+          <p class="note">Yellow = the five assumptions that move our revenue most.</p><details class="xp"><summary>How to use</summary><p class="note">Drag the key levers or open a group for every input. Changes apply to the selected scenario and stay in this browser.</p></details>
         </div>
         <div class="c8 stack">
           <div class="wc"><p class="at" id="mkCt"></p><p class="sub" id="mkCs"></p>
@@ -475,25 +501,25 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
             <p class="src">Source: Marktstammdatenregister 1 Oct 2026 for the 2026 stock; growth and prices are team assumptions (inputs on the left).</p></div>
           <div class="wc"><p class="at" id="mkTt"></p><p class="sub" id="mkTr"></p>
             <div class="tor" id="mkTo"></div>
-            <p class="note" id="mkTn"></p></div>
+            <details class="xp"><summary>How to read</summary><p class="note" id="mkTn"></p></details></div>
         </div>
       </div>
       <div class="wgrid">
         <div class="wc c6"><p class="at" id="mkW1t"></p><p class="sub" id="mkW1s"></p>
           <div class="fig" id="mkW1" style="height:290px"></div>
-          <p class="src">Source: Marktstammdatenregister 1 Oct 2026 (PV homes, batteries, partner space); smart meter, HEMS use and partner numbers are team assumptions.</p></div>
+          <p class="src">Source: Marktstammdatenregister 1 Oct 2026; smart meter, HEMS use and partners are team assumptions.</p></div>
         <div class="wc c6"><p class="at" id="mkW2t"></p><p class="sub" id="mkW2s"></p>
           <div class="fig" id="mkW2" style="height:290px"></div>
-          <p class="src">Reality check and costs are team assumptions; set them in the groups “Reality check” and “Costs” on the left.</p></div>
+          <p class="src">Reality check and costs are team assumptions (inputs on the left).</p></div>
       </div>
       <div class="wc"><h3>Revenue per year at platform level <span class="r">M€ · software fee plus platform share of flexibility value</span></h3>
         <div class="tw"><table class="t" id="mkTab"></table></div>
-        <p class="note">BCG counts all homes with a HEMS, also those with a heat pump or EV but no PV, and assumes more flexibility per home. A model value well below 100 % of BCG is expected. Not included: commercial buildings, apartment blocks, hardware and installation revenue.</p></div>
+        <details class="xp"><summary>How this compares to BCG</summary><p class="note">BCG counts all homes with a HEMS, also those with a heat pump or EV but no PV, and assumes more flexibility per home. A model value well below 100 % of BCG is expected. Not included: commercial buildings, apartment blocks, hardware and installation revenue.</p></details></div>
     </section>
 
 <section class="view" id="v-retail" hidden>
       <div class="wtop"><h2>Retailers split Germany by home turf. Half of small PV lies outside the four large groups, with 803 municipal and regional operators.</h2>
-        <p>Guiding question: how retailers such as Vattenfall and EWE divide the market. By law the supplier with the most households in a grid area becomes its default supplier (Grundversorger, § 36 EnWG). Every household can still choose freely. So the split is regional home turf plus a national contest for switchers.</p></div>
+        <p>Regional home turf plus a national contest for switchers.</p><details class="xp"><summary>The rule behind it</summary><p class="">By law the supplier with the most households in a grid area becomes its default supplier (Grundversorger, § 36 EnWG). Every household can still choose freely.</p></details></div>
       <div class="wgrid" id="rkpis"></div>
       <div class="wgrid">
         <div class="wc c6"><h3>Who owns the grid where <span class="r">owner group with the most small PV in each state · label = its share</span></h3>
@@ -504,7 +530,7 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
           <div class="wc"><h3>Small PV systems by owner group <span class="r">2–30 kWp, in operation</span></h3>
             <div class="seg2" id="rBar"></div>
             <div class="tw"><table class="t gtab" id="rTab"></table></div>
-            <p class="note">Group = owner of the grid operator, or the default supplier where the city owns the grid. In parts of these grid areas a local Stadtwerk is the default supplier.</p></div>
+            <details class="xp"><summary>How groups are defined</summary><p class="note">Group = owner of the grid operator, or the default supplier where the city owns the grid. In parts of these grid areas a local Stadtwerk is the default supplier.</p></details></div>
           <div class="wc"><h3>What this means for our business model</h3>
             <ol class="imp" id="rImp"></ol></div>
         </div>
@@ -515,7 +541,7 @@ table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--
     <section class="view" id="v-method" hidden>
       <div class="wtop"><h2>How the numbers were made</h2>
         <p>Full tables: MaStR_PV_2-30kWp_nach_Netzbetreiber.xlsx and two CSV files in the team's MaStR folder.</p></div>
-      <div class="wc"><dl class="mth" id="mth"></dl></div>
+      <div class="wc"><div class="mth" id="mth"></div></div>
     </section>
   </main>
 </div>
@@ -620,7 +646,7 @@ const tot=m=>{const s=sum(m[3]);return`<span class="tot"><b>${s} / 25</b><span c
 const row=(l,a,b)=>`<div class="rl">${l}</div><div class="mvp">${a}</div><div class="mems">${b}</div>`;
 const grp=t=>`<div class="gh">${t}</div>`;
 const v=MD.vpp,m6=MD.ems;
-$('bmVs').innerHTML=`<div class="hd0"></div>`+['vpp','ems'].map(k=>`<button type="button" class="mh ${CL[k]}" data-k="${k}"><b>${BM[k].name}</b><small>${BM[k].de}</small><em>Open the one-pager ↓</em></button>`).join('')+
+$('bmVs').innerHTML=`<div class="hd0"></div>`+['vpp','ems'].map(k=>`<button type="button" class="mh ${CL[k]}" data-k="${k}"><b>${BM[k].name}</b><em>Open the one-pager ↓</em></button>`).join('')+
   grp('Business model')+row('Type','White label, B2B SaaS','B2B SaaS plus operator service')+row('Customer',BM.vpp.cv[0][1],BM.ems.cv[0][1])+row('How we earn','Monthly fee from the utility','Licence per apartment plus a fee for GGV allocation')+row('What the customer gains','Cheaper energy purchasing; less redispatch and grid expansion','No connection upgrade; tenant PV allocation done')+
   row('Revenue character','Recurring: monthly fee per utility','Recurring: contracted per apartment')+row('Who decides','The utility; households use it under the utility\'s brand','The landlord; tenants are not the buyer')+
   grp('Why now')+row('Main driver','Solar peak law','Grid-connection squeeze')+row('Trigger','Negative prices and the 60 % feed-in cap make household flexibility valuable, and since MiSpeL batteries may charge from the grid; many utilities have no product to use it','Heat pumps and chargers in existing buildings hit the connection; GGV and tenant power suffer from expensive metering')+row('Drivers used (of 12)',strip(v),strip(m6))+
@@ -630,10 +656,11 @@ $('bmTabs').innerHTML=['vpp','ems'].map(k=>`<button type="button" role="tab" cla
 const flow=f=>{const nd=n=>`<div class="fn${n.us?' us':''}">${IC[n.ic]}<b>${n.t}</b><span>${n.d}</span></div>`;
   const ar=a=>`<div class="fa">${a.map(x=>`<div class="ar ${x.d}${x.m?' m':''}"><span>${x.t}</span><i></i></div>`).join('')}</div>`;
   return`<div class="flow">${nd(f.n[0])}${ar(f.a[0])}${nd(f.n[1])}${ar(f.a[1])}${nd(f.n[2])}</div>`};
+const lead=t=>{const i=t.indexOf('. ');return i<0?[t,'']:[t.slice(0,i+1),t.slice(i+2)]};
 const pane=k=>{const m=BM[k],mo=MD[k];
-  return`<div class="bmp ${CL[k]}"><div class="bmhead"><div class="bml"><span class="tag">${m.tag}</span><div><h3 class="bmname">${m.name}</h3><p class="bmde">${m.de}</p></div><p class="bmdesc">${m.desc}</p>
+  return`<div class="bmp ${CL[k]}"><div class="bmhead"><div class="bml"><span class="tag">${m.tag}</span><div><h3 class="bmname">${m.name}</h3></div>${(([a,b])=>`<p class="bmdesc">${a}</p>`+(b?`<details class="xp"><summary>How it works</summary><p class="bmdesc" style="font-size:13px;color:var(--muted)">${b}</p></details>`:''))(lead(m.desc))}
     <div class="canvas">${m.cv.map(([h,t])=>`<div><h5>${h}</h5><p>${t}</p></div>`).join('')}</div><div class="proof"><b>${m.pf[0]}</b><span>${m.pf[1]}</span></div></div>
-    <div class="bmr"><h3 class="h5x">How value flows</h3><div class="keys"><span><i class="l" style="background:#000"></i>Energy, control, data</span><span><i class="l" style="background:var(--ydark)"></i>Money</span><span><i style="background:#000"></i>Us</span></div>${flow(m.fl)}<p class="fnote">${m.fl.note}</p>
+    <div class="bmr"><h3 class="h5x">How value flows</h3><div class="keys"><span><i class="l" style="background:#000"></i>Energy, control, data</span><span><i class="l" style="background:var(--ydark)"></i>Money</span><span><i style="background:#000"></i>Us</span></div>${flow(m.fl)}<details class="xp"><summary>Who gains what</summary><p class="note">${m.fl.note}</p></details>
     <h3 class="h5x" style="margin-top:6px">Team assessment</h3><div class="mini">${CRIT.map((c,i)=>`<span>${hb(mo[3][i],16,COL[k])}${c} <b>${mo[3][i]}</b></span>`).join('')}<span class="mt">Total <b>${sum(mo[3])} / 25</b></span></div></div></div>
     <div><h3 class="h5x">Three key features</h3><div class="feat">${m.ft.map((f,i)=>`<div class="ft"><div class="fh"><span class="no">0${i+1}</span>${IC[f.ic]}</div><h4>${f.h}</h4><p>${f.t}</p><div class="chips">${f.c.map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('')}</div></div>
     <div><h3 class="h5x">Why now: the three drivers behind it</h3><div class="drv3">${ON(mo).map(i=>`<div><b>${DRV[i].n}</b><span>${DRV[i].t}</span><em>${DRV[i].m}</em></div>`).join('')}</div></div></div>`};
@@ -706,7 +733,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('map.json').then(r=>r.js
   const YR=D.yr.map(r=>({y:r[0]==='vor 2000'?'<2000':r[0],a:r[1],mwp:r[2],b:r[3],by:r[4],byb:r[5],bw:r[6],bwb:r[7]}));
   const g=k=>YR.filter(x=>+x.y>=k[0]&&+x.y<=k[1]).reduce((s,x)=>[s[0]+x.a,s[1]+x.b],[0,0]);
   const e1=g([2000,2005]),e2=g([2006,2011]),last=YR[YR.length-1];
-  $('yearNote').textContent=`Almost every new system now comes with a battery (${pc(last.b/last.a)} in 2026, until 1 Oct). Systems from 2000–2005 have left the 20-year EEG tariff: ${pc(e1[1]/e1[0])} of them have a battery today, twice the rate of 2006–2011 (${pc(e2[1]/e2[0])}). Owners retrofit once feed-in stops paying.`;
+  $('yearNote').textContent=`Almost every new system now comes with a battery (${pc(last.b/last.a)} in 2026, until 1 Oct).`;$('yearNote2').textContent=`Systems from 2000–2005 have left the 20-year EEG tariff: ${pc(e1[1]/e1[0])} of them have a battery today, twice the rate of 2006–2011 (${pc(e2[1]/e2[0])}). Owners retrofit once feed-in stops paying.`;
   chart($('fYear'),(s,W,H)=>{
     const m={l:44,r:4,t:8,b:22},w=W-m.l-m.r,h=H-m.t-m.b,mx=Math.max(...YR.map(x=>x.a)),bw=w/YR.length,gap=Math.min(2,bw*.2);
     const yv=v=>m.t+h-v/mx*h;let o='';
@@ -873,7 +900,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('map.json').then(r=>r.js
   const slT=SL.reduce((t,x)=>[t[0]+x.a,t[1]+x.b],[0,0]);
   $('ovSL').innerHTML='<div style="color:var(--grey);font-size:12px"><span></span><span>Grid operator</span><span class="v">with battery</span><span class="s">share</span></div>'+
     SL.slice(0,10).map((x,i)=>`<div><span class="t">${i+1}</span><span>${esc(short(x.nm))} <span style="color:var(--grey)">${esc(ABR[x.st]||'')}</span></span><span class="v">${n0(x.b)}</span><span class="s">${pc(x.b/x.a)}</span></div>`).join('');
-  $('ovSLn').innerHTML=`${SL.length} Stadtwerke with ${n0(PF.min)}–${n0(PF.max)} systems outside the four large groups, ranked by battery pool, battery share, growth and household share. The register does not show who runs their own IT; check that before the first call. <a href="#shortlist">Full ranking and map →</a>`;
+  $('ovSLn').textContent=`${SL.length} Stadtwerke with ${n0(PF.min)}–${n0(PF.max)} systems outside the four large groups.`;$('ovSLn2').textContent=`Ranked by battery pool, battery share, growth and household share. The register does not show who runs their own IT; check that before the first call.`;
 
   /* ---------- retail ---------- */
   const GS=GR.map(g=>{const r=OPS.filter(x=>x.g===g);return{g,n:r.length,a:r.reduce((t,x)=>t+x.a,0),b:r.reduce((t,x)=>t+x.b,0)}});
@@ -890,7 +917,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('map.json').then(r=>r.js
     $('rImp').innerHTML=[`E.ON, EnBW and Yello already sell their own HEMS (E.ON Home Energiemanager, EnBW Mavi, Yello Hub in the HEMS-Finder list). They are competitors more than partners.`,
       `Vattenfall and EWE do not fight over the same customers as incumbents: each has a home turf. In PV terms both are small: ${k(G['Vattenfall'].a)} small systems in Berlin and Hamburg, ${k(G['EWE'].a)} in EWE's grid areas.`,
       `Half of all small PV (${(G['Municipal & regional'].a/1e6).toFixed(1)} million systems) sits in municipal and regional grid areas. That is the partner space we target: Stadtwerke without their own IT. <a href="#shortlist">The partner shortlist ranks them →</a>`,
-      `There is room for a small player. The partner space has no gatekeeper: the median of its ${n0(mu.length)} operators has ${n0(med)} systems, only ${big.length} have more than 20,000, the largest (${esc(short(top.nm))}) ${n0(top.a)}. No single operator controls access to the segment.`].map(s=>`<li>${s}</li>`).join('')}
+      `There is room for a small player. The partner space has no gatekeeper: the median of its ${n0(mu.length)} operators has ${n0(med)} systems, only ${big.length} have more than 20,000, the largest (${esc(short(top.nm))}) ${n0(top.a)}. No single operator controls access to the segment.`].map(s=>`<li>${s.replace(/^(.*?[.:])\s/,'<b>$1</b> ')}</li>`).join('')}
   const dom=n=>{const t=STT[n];const e=Object.entries(t.g).sort((a,b)=>b[1]-a[1])[0];return{g:e[0],sh:e[1]/t.a}};
   $('rKeys').innerHTML=GR.map(g=>`<span><i style="background:${GC[g]}"></i>${esc(g)}</span>`).join('');
   mapChart($('rMap'),(T,U,sc,W)=>{const under=MP.states.map(p=>`<path class="stp" data-n="${esc(p.n)}" d="${p.d}" fill="${GC[dom(p.n).g]}" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join('');
@@ -1034,7 +1061,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('map.json').then(r=>r.js
   const t10=SL.slice(0,10).reduce((t,x)=>[t[0]+x.a,t[1]+x.b],[0,0]);
   const ovA=()=>{const y9=k=>mkData[k][9],r=y9(MS.s),lv=torFor(9).slice(0,2).map(t=>LV[t.k]||TL[t.k]);
     const G=Object.fromEntries(GS.map(x=>[x.g,x])),gp=g=>pc(G[g].a/T.a);
-    const ans=(q,a,d,href,l)=>`<div class="wc c4 ans"><h3>${q}</h3><p class="a">${a}</p><p class="note">${d}</p><a class="go" href="${href}">${l} →</a></div>`;
+    const ans=(q,a,d,href,l)=>`<div class="wc c4 ans"><h3>${q}</h3><p class="a">${a}</p><details class="xp"><summary>Details</summary><p class="note">${d}</p></details><a class="go" href="${href}">${l} →</a></div>`;
     $('ovA').innerHTML=
       ans('Which small grid operators are interesting?',`${SL.length} Stadtwerke fit the partner profile. ${esc(city(SL[0].nm))}, ${esc(city(SL[1].nm))} and ${esc(city(SL[2].nm))} lead.`,
         `In the top ten, ${pc(t10[1]/t10[0])} of small PV systems have a battery, against ${pc(avgB)} in Germany. All ${SL.length} together hold ${n0(slT[1])} systems with a battery.`,'#shortlist','Partner ranking')+
@@ -1074,7 +1101,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('map.json').then(r=>r.js
    ['Reality check and costs','Four reality-check inputs make the model more conservative and differ by scenario (Low strict, High mild). Homes tied to another HEMS shrink the partner space; the Stadtwerk\'s cut is taken off our revenue; the flex value falls with every million flex-ready homes; cancellations shrink our customer base each year. Costs: one-off integration per new Stadtwerk partner plus a running cost per customer home, shown as revenue after these costs. All values are team assumptions.'],
    ['Market model sources','BCG "Energy Management Systems" (Nov 2025): flex pool €15 M (2025), €350 M (2030), €1,250 M (2035); about 0.5 M price-optimising HEMS (2025) and 10 M (2035). Bundesnetzagentur: 23.3 % of mandatory smart-meter cases equipped at end 2025; target over 90 % by end 2030 (ADAC). BSW: about 80 % of new home PV with battery (2025). Price research of the team\'s competitor page: software subscriptions €3–8 / month, Tibber Grid Rewards up to €150 / year; HEMS-Finder: €4–6 per home and month for Stadtwerke.'],
    ['Files','MaStR_PV_2-30kWp_nach_Netzbetreiber.xlsx, MaStR_PV_2-30kWp_Netzbetreiber_x_Bundesland.csv, MaStR_PV_2-30kWp_Bundesland_x_Jahr.csv and HEMS_Marktgroesse_Szenarien.xlsx in the team\'s MaStR folder.']];
-  $('mth').innerHTML=MT.map(m=>`<dt>${m[0]}</dt><dd>${esc(m[1])}</dd>`).join('');
+  $('mth').innerHTML=MT.map((m,i)=>`<details${i?'':' open'}><summary>${m[0]}</summary><div>${esc(m[1])}</div></details>`).join('');
 
   /* ---------- router ---------- */
   const V=['overview','bm','operators','market','retail','method'];
