@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PV market by grid operator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
+<style>
+/* VOICE: the team's HEMS results site, web view: quiet, factual, a working tool for the team.
+   IDEA: a grid operator register you can sort and filter, like the Flexibility Manager's web app.
+   PICTURE: the commissioning-year bars and the small-operator scatter carry the findings.
+   COLOUR and TYPE: white, black hairlines, neutral greys, yellow as the only accent; Geist.
+   LAYOUT: header bar, left navigation, cards with a black top rule on a 12-column grid. */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--grey:#8f8f8f;--muted:#6e6e6e;--line:#e8e8e8;--panel:#f4f4f4;--pl:#e1e1e1;--yellow:#ffcf22;--ydark:#c99a00;--soft:#f0f0ed;--wl:#e6e6e3;--page:#fafaf8;--bar0:#d4d4cf;
+--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.head{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--ink);display:flex;align-items:center;gap:18px;height:56px;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;padding-right:18px;border-right:1px solid var(--line);height:100%;white-space:nowrap}
+.brand small{color:var(--grey);font-weight:400;font-size:12px}
+.hbtn{border:1px solid var(--line);background:var(--bg);padding:5px 10px;font-size:12px;text-decoration:none;color:inherit;white-space:nowrap}
+.hbtn:hover{border-color:var(--ink)}
+.src{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.web{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.wside{background:#fff;border-right:1px solid var(--wl);padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:56px;height:calc(100vh - 56px)}
+.wside .logo{display:flex;align-items:center;gap:9px;font-weight:600;padding:2px 10px 16px;font-size:15px}
+.wside a{flex:none;display:flex;align-items:center;gap:10px;padding:9px 10px;font-size:13.5px;color:#3a3a3a;text-decoration:none;white-space:nowrap}
+.wside a svg{width:17px;height:17px;color:#8a8a86;flex:none}
+.wside a:hover{background:var(--soft)}
+.wside a[aria-current=page]{background:var(--ink);color:#fff}
+.wside a[aria-current=page] svg{color:var(--yellow)}
+.wside .sep{height:1px;background:var(--wl);margin:10px 4px}
+.wside .foot{margin-top:auto;border-top:1px solid var(--ink);padding:10px 10px 0;font-size:12px;color:var(--muted);display:grid;gap:2px}
+.wside .foot b{font-weight:500;color:var(--ink);display:flex;gap:7px;align-items:center}
+.wside .foot b i{width:8px;height:8px;background:var(--yellow);outline:1px solid var(--ink)}
+.wmain{background:var(--page);padding:28px 36px 56px;display:grid;gap:22px;align-content:start}
+.view[hidden]{display:none}
+.view{display:grid;gap:22px}
+.wtop h2{margin:0;font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;max-width:42ch}
+.wtop p{margin:8px 0 0;color:var(--muted);font-size:13.5px;max-width:78ch}
+.wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.wc{background:#fff;border-top:1px solid var(--ink);padding:16px 20px 20px;display:grid;gap:12px;align-content:start}
+.wc h3{margin:0;font-size:13px;font-weight:500;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.wc h3 .r{font-weight:400;color:var(--grey);font-size:12px;text-align:right}
+.kpi{display:grid;gap:4px}
+.kpi .n{font-size:clamp(30px,3.2vw,38px);font-weight:300;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .n small{font-size:14px;color:var(--grey);letter-spacing:0;margin-left:4px;font-weight:400}
+.kpi .d{font-size:12px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{width:12px;height:10px;display:inline-block}
+.keys i.l{height:3px}
+.fig{position:relative;height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.tall{height:470px}
+#fYear{height:auto}#fBy{height:300px}
+.yc{grid-template-rows:auto auto minmax(330px,1fr) auto}
+svg text{font-family:var(--sans);font-size:11px;fill:#8a8a86}
+.tip{position:fixed;z-index:30;pointer-events:none;background:#111;color:#fff;padding:8px 10px;font-size:12px;line-height:1.4;max-width:280px;display:none}
+.tip b{font-weight:600;display:block}
+.tip span{color:#bdbdb8}
+.split{display:flex;height:34px;gap:2px}
+.split div{background:var(--bar0);display:flex;align-items:center;padding:0 8px;font-size:12px;white-space:nowrap;overflow:hidden}
+.split div:first-child{background:var(--ink);color:#fff}
+.split div:nth-child(2){background:#8f8f8f;color:#fff}
+.splitl{display:flex;gap:2px;font-size:12px;color:var(--muted)}
+.splitl div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.list{display:grid}
+.list>div{display:grid;grid-template-columns:28px minmax(0,1fr) auto 64px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--wl);font-size:13px}
+.list>div:first-child{border-top:0;padding-top:0}
+.list .t{color:var(--grey);font-variant-numeric:tabular-nums;font-size:12px}
+.list .v{font-variant-numeric:tabular-nums;text-align:right}
+.list .s{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.hrow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.6fr) 56px 56px;gap:10px;align-items:center;font-size:13px;padding:6px 0;border-top:1px solid var(--wl)}
+.hrow:first-child{border-top:0}
+.hrow .trk{height:12px;background:var(--soft)}
+.hrow .trk i{display:block;height:100%;background:var(--ink)}
+.hrow.hl .trk i{background:var(--ydark)}
+.hrow .v{text-align:right;font-variant-numeric:tabular-nums}
+.hrow .s{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.hrow.hd{color:var(--grey);font-size:12px;border-top:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.ctl input[type=search],.ctl select{height:38px;border:1px solid var(--pl);background:#fff;padding:0 10px;font-size:14px;border-radius:0}
+.ctl input[type=search]{width:min(280px,100%)}
+.ctl label{display:inline-flex;gap:8px;align-items:center;font-size:13px;cursor:pointer;min-height:38px}
+.ctl input[type=checkbox]{width:16px;height:16px;accent-color:#000}
+.seg{display:inline-flex;border:1px solid var(--pl);background:#fff}
+.seg button{border:0;background:none;padding:0 12px;height:36px;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--pl)}
+#eMode{display:grid;grid-template-columns:1fr 1fr}#eMode button{border-left:0!important;border-top:1px solid var(--pl)}#eMode button:nth-child(even){border-left:1px solid var(--pl)!important}#eMode button:nth-child(-n+2){border-top:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.count{font-size:12px;color:var(--muted);margin-left:auto}
+.tw{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-top:1px solid var(--wl);vertical-align:middle;white-space:nowrap}
+table.t th{border-top:0;font-weight:400;color:var(--grey);font-size:12px;cursor:pointer;user-select:none;vertical-align:bottom;white-space:normal}
+table.t th[aria-sort]{color:var(--ink)}
+table.t th[aria-sort=descending]::after{content:" ↓"}
+table.t th[aria-sort=ascending]::after{content:" ↑"}
+table.t th.n,table.t td.n{text-align:right}
+table.t td.nm{white-space:normal;min-width:200px}
+table.t td:first-child,table.t th:first-child{padding-left:0}
+table.t tr.hl td{background:#fff8d9}
+table.t td .mb{display:inline-block;width:46px;height:8px;background:var(--soft);margin-left:8px;vertical-align:0}
+table.t td .mb i{display:block;height:100%;background:var(--ink)}
+.more{justify-self:start;border:1px solid var(--pl);background:#fff;height:38px;padding:0 14px;font-size:13px;cursor:pointer}
+.more:hover{border-color:var(--ink)}
+.mth{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;font-size:13.5px}
+.mth dt{font-weight:500}.mth dd{margin:0;color:#333;max-width:80ch}
+.load{color:var(--muted);font-size:13px}
+.ain{display:grid;grid-template-columns:minmax(0,1fr) 92px 64px;gap:8px;align-items:center;font-size:13px}
+.ain input{height:34px;border:1px solid var(--pl);padding:0 8px;font-size:14px;width:100%;text-align:right;border-radius:0;background:#fff}
+.ain.big input{background:#fff8d9}
+.ain span{color:var(--muted);font-size:12px}
+.ain.sec{grid-template-columns:1fr;margin-top:6px;font-size:12px;font-weight:500;color:var(--muted)}
+.fpanel .seg{justify-self:start}
+.ctl2{display:flex;flex-wrap:wrap;gap:12px 28px}.ctl2>div{display:grid;gap:8px;align-content:start}
+.ahead{display:flex;justify-content:space-between;align-items:baseline}
+.lnk{border:0;background:none;padding:0;font-size:12.5px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;color:var(--ink)}
+.agrps{display:grid;border-top:1px solid var(--pl)}
+.agrp{border-bottom:1px solid var(--pl)}
+.agrp>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) 14px;gap:10px;align-items:baseline;padding:10px 0;font-size:13px}
+.agrp>summary::-webkit-details-marker{display:none}
+.agrp>summary::after{content:'+';color:var(--muted);text-align:right}
+.agrp[open]>summary::after{content:'–'}
+.agrp>summary .pv{color:var(--muted);font-size:12px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.agrp>summary .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ydark);margin-left:6px;vertical-align:1px}
+.agrp .dot[hidden]{display:none}
+.klev{display:grid;gap:10px}
+.yr{flex:1;min-width:150px}.yr h3 b{margin-left:6px;font-weight:600}
+.yr input{width:100%;accent-color:#000;margin:6px 0 0}.yr small{display:flex;justify-content:space-between;color:var(--grey);font-size:11px}
+#mkC .hit{cursor:pointer}
+.kl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px}
+.kl b{font-weight:600;font-variant-numeric:tabular-nums}
+.kl input[type=range]{grid-column:1/-1;width:100%;accent-color:#000;margin:0}
+.kl small{grid-column:1/-1;color:var(--grey);font-size:11px;display:flex;justify-content:space-between}
+.at{margin:0;font-size:16px;font-weight:500;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty;max-width:68ch}
+.sub{margin:-6px 0 0;font-size:12px;color:var(--muted)}
+.c6,.c8,.c4{min-width:0}
+.src{overflow-wrap:anywhere;white-space:normal;margin:0;font-size:11px;color:var(--grey);border-top:1px solid var(--wl);padding-top:8px}
+.agrp .abody{display:grid;gap:6px;padding:0 0 12px}
+
+.figmap{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:390/506}
+.figmap>svg{position:absolute;inset:0;width:100%;height:100%}
+.fpanel{display:grid;gap:14px;align-content:start}
+.fpanel h4{margin:0;font-size:12px;font-weight:500;color:var(--muted)}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 22px;gap:10px;align-items:center;font-size:13px}
+.wrow input[type=range]{width:100%;accent-color:#000;height:28px}
+.wrow output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.nrow{display:flex;gap:8px;align-items:center;font-size:13px;flex-wrap:wrap}
+.nrow input[type=number]{width:96px;height:38px;border:1px solid var(--pl);padding:0 8px;font-size:14px;border-radius:0}
+.chk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.chk label{display:inline-flex;gap:7px;align-items:center;min-height:32px;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:#000}
+.chk i{width:10px;height:10px;display:inline-block}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;height:38px;padding:0 14px;font-size:13px;cursor:pointer}
+.btn.o{background:#fff;color:var(--ink);border-color:var(--pl)}
+.btn.o:hover{border-color:var(--ink)}
+textarea.csv{width:100%;height:120px;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--pl);padding:8px}
+.gtab td:first-child{white-space:nowrap}
+table.t.rt td{white-space:normal;vertical-align:top}
+table.t.rt td:first-child{white-space:nowrap}
+.rt td a{color:inherit}
+.seg2{display:flex;height:30px;gap:2px}
+.seg2 div{min-width:2px}
+.imp{margin:0;padding-left:18px;display:grid;gap:8px;font-size:13.5px;max-width:90ch}
+.wmain a{color:inherit;text-underline-offset:2px}
+.ans{grid-template-rows:auto auto 1fr auto}
+.ans h3{color:var(--muted);font-weight:400}
+.ans .a{margin:0;font-size:19px;font-weight:500;line-height:1.28;letter-spacing:-.012em;text-wrap:pretty}
+.ans .go{font-size:13px;font-weight:500;justify-self:start}
+.stack{display:grid;gap:16px;align-content:start}
+.tor{display:grid}
+.tor>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.75fr) 74px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0;border-top:1px solid var(--wl)}
+.tor>div:first-child{border-top:0}
+.tor .tk{position:relative;height:14px}
+.tor .tk i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.tor .tk b{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--ydark)}
+.tor .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+.tor .hd{color:var(--grey);font-size:12px}
+@media(max-width:560px){
+  #kpis .c3,#mkK .c3,#rkpis .c3{grid-column:span 6;padding:14px 14px 16px}
+  #kpis,#mkK,#rkpis{gap:10px}
+  .kpi .n{font-size:28px}
+  table.t.rt{min-width:720px}
+  .tor>div{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+  .tor .tk{grid-column:1/-1;grid-row:2}
+  .tor .hd span:nth-child(2){display:none}
+  .ans .a{font-size:18px}
+}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) 100px 22px}}
+
+@media(max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}}
+@media(max-width:860px){.web{grid-template-columns:minmax(0,1fr)}.wside{position:static;height:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--wl);padding:8px}.wside .sep,.wside .foot,.wside .logo{display:none}.wmain{padding:20px 16px 40px}.src{display:none}.mth{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.c3,.c6{grid-column:span 12}.brand small{display:none}.wtop h2{font-size:24px}.hrow{grid-template-columns:minmax(0,1fr) 70px 48px}.hrow .trk{display:none}.ctl input,.ctl select{font-size:16px}}
+.fpanel input[type=search],.fpanel select{height:38px;border:1px solid var(--pl);background:#fff;padding:0 10px;font-size:14px;border-radius:0;width:100%}
+details summary{cursor:pointer;font-size:12px;font-weight:500;color:var(--muted)}
+#eSel .wgrid{gap:12px}
+#eSel .list>div{grid-template-columns:28px minmax(0,1fr) auto 56px}
+/* drivers and business models */
+.mvp{--mc:#000}.mems{--mc:#c99a00}
+.go{font-size:13px;font-weight:500;justify-self:start}
+.wtop.s2{border-top:1px solid var(--ink);padding-top:22px;margin-top:8px}
+.wtop.s2 h2{font-size:22px}
+.hk{width:100%;min-height:200px}
+.hk svg{display:block;overflow:visible}
+.hk a{cursor:pointer}
+.hkr{cursor:default}
+.steps{display:grid}
+.steps>div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--wl);position:relative}
+.steps>div:first-child{border-top:0;padding-top:0}
+.steps b{font-size:38px;font-weight:300;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;grid-row:1/3}
+.steps span{font-size:13.5px;font-weight:500}.steps small{color:var(--muted);font-size:12px}
+.steps>div+div::before{content:'';position:absolute;left:20px;top:-7px;width:11px;height:11px;background:#fff;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg)}
+.pick{display:grid;gap:6px}
+.pick a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--pl);background:#fff;text-decoration:none;font-size:13px}
+.pick a:hover{border-color:var(--ink)}
+.pick a i{width:12px;height:12px;background:var(--mc);outline:1px solid #000}
+.pick a.mems i{background:var(--yellow)}
+.pick a span:last-child{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:minmax(130px,.62fr) minmax(0,1fr) minmax(0,1fr);font-size:13px;column-gap:2px}
+.vs>div{padding:9px 12px;border-top:1px solid var(--wl)}
+.vs .rl{color:var(--muted);font-size:12px;padding-left:0}
+.vs .gh{grid-column:1/-1;padding:18px 0 6px;border-top:0;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.vs .hd0{border-top:0}
+.vs .mh{border:0;padding:14px 14px 12px;display:grid;gap:2px;cursor:pointer;text-align:left;align-content:start}
+.vs .mh.mvp{background:#000;color:#fff}.vs .mh.mems{background:var(--yellow);color:#000}
+.vs .mh b{font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.vs .mh small{font-size:12px;opacity:.72}
+.vs .mh em{font-style:normal;font-size:11.5px;margin-top:8px;text-decoration:underline;text-underline-offset:2px}
+.vs .c{display:flex;gap:8px;align-items:center}
+.vs .sc{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.vs .lead{font-size:11px;font-weight:500;background:#fff3c4;padding:0 5px}
+.vs .tot{display:flex;align-items:center;gap:10px}.vs .tot b{font-weight:500;white-space:nowrap}
+.vs .tot .trk{flex:1;height:10px;background:var(--soft);max-width:160px}.vs .tot .trk i{display:block;height:100%;background:var(--mc)}
+.dstrip{display:flex;gap:3px;flex-wrap:wrap}
+.dstrip i{width:13px;height:13px;background:var(--soft);outline:1px solid var(--wl)}
+.dstrip i.on{background:var(--mc);outline-color:var(--mc)}
+.dnm{display:block;margin-top:5px;color:var(--muted);font-size:11.5px}
+.bmtabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--pl);background:#fff}
+.bmtabs button{border:0;background:none;padding:12px 16px;text-align:left;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 12px;align-items:center}
+.bmtabs button+button{border-left:1px solid var(--pl)}
+.bmtabs button i{grid-row:1/3;width:14px;height:14px;background:var(--mc);outline:1px solid #000}
+.bmtabs button.mems i{background:var(--yellow)}
+.bmtabs button b{font-weight:500;font-size:14.5px}
+.bmtabs button small{color:var(--muted);font-size:12px}
+.bmtabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.bmtabs button[aria-selected=true] small{color:#bdbdb8}
+.bmtabs button[aria-selected=true] i{outline-color:#fff}
+.bmtabs button:not([aria-selected=true]):hover{background:var(--soft)}
+.bmp{display:grid;gap:26px;padding-top:6px}
+.bmhead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+.bml,.bmr{display:grid;gap:12px;align-content:start}
+.wc h3.h5x{margin:0;font-size:11px;font-weight:500;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;display:block}
+.tag{font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;background:#000;color:#fff;justify-self:start}
+.mems .tag{color:#000;background:var(--yellow)}
+.wc h3.bmname{margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.15;display:block}
+.bmde{color:var(--grey);font-size:12px;margin:3px 0 0}
+.bmdesc{margin:0;font-size:14px;line-height:1.55;max-width:62ch}
+.canvas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--wl);border:1px solid var(--wl)}
+.canvas div{background:#fff;padding:10px 12px;display:grid;gap:3px;align-content:start}
+.canvas h5{margin:0;font-size:11px;font-weight:500;color:var(--grey);text-transform:uppercase;letter-spacing:.05em}
+.canvas p{margin:0;font-size:13px}
+.proof{display:flex;gap:12px;align-items:baseline;border-left:3px solid var(--mc);padding:4px 0 4px 12px}
+.proof b{flex:none;font-size:28px;font-weight:300;letter-spacing:-.03em;white-space:nowrap;line-height:1}
+.proof span{font-size:12.5px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.fn{border:1px solid var(--ink);background:#fff;padding:12px 8px;text-align:center;display:grid;gap:4px;justify-items:center;min-height:124px;align-content:center}
+.fn svg{width:24px;height:24px}
+.fn b{font-weight:500;font-size:13px;line-height:1.25}
+.fn span{font-size:11.5px;color:var(--muted);line-height:1.35}
+.fn.us{background:var(--ink);color:#fff}.fn.us span{color:#bdbdb8}.fn.us svg{color:var(--yellow)}
+.fa{display:grid;gap:16px;padding:0 6px}
+.ar{display:grid;gap:4px;font-size:11px;line-height:1.3;text-align:center;color:#333}
+.ar i{display:block;height:1.5px;background:#000;position:relative}
+.ar.f i::after,.ar.b i::before{content:'';position:absolute;top:-4px;border-top:4.75px solid transparent;border-bottom:4.75px solid transparent}
+.ar.f i::after{right:-1px;border-left:7px solid #000}
+.ar.b i::before{left:-1px;border-right:7px solid #000}
+.ar.m i{background:var(--ydark)}.ar.m.f i::after{border-left-color:var(--ydark)}.ar.m.b i::before{border-right-color:var(--ydark)}
+.ar.m span{background:#fff3c4;padding:1px 4px;justify-self:center;color:#000}
+.ar.b span{order:2}
+.fnote{font-size:12px;color:var(--muted);margin:0;padding-top:8px;border-top:1px dashed var(--pl)}
+.mini{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
+.mini span{display:inline-flex;gap:6px;align-items:center}.mini b{font-weight:600;font-variant-numeric:tabular-nums}
+.mini .mt{margin-left:auto}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.ft{border-top:3px solid var(--mc);padding:14px 0 0;display:grid;gap:8px;align-content:start}
+.mems .ft{border-top-color:var(--yellow)}
+.ft .fh{display:flex;align-items:center;gap:10px}
+.ft .no{font-size:34px;font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ft svg{width:24px;height:24px;margin-left:auto;color:#8a8a86}
+.ft h4{margin:0;font-size:15.5px;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.ft p{margin:0;font-size:13px;color:#333;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:11px;border:1px solid var(--pl);padding:2px 7px;color:var(--muted)}
+.drv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--wl);border:1px solid var(--wl);margin-top:10px}
+.drv3 div{background:var(--page);padding:12px 14px;display:grid;gap:5px;align-content:start}
+.drv3 b{font-weight:500;font-size:13px}.drv3 span{font-size:12px;color:var(--muted)}.drv3 em{font-style:normal;font-size:12.5px}
+.drv3 em::before{content:'→ ';color:var(--ydark);font-weight:600}
+table.mx{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.mx th,table.mx td{padding:6px 5px;border-top:1px solid var(--wl);text-align:center;vertical-align:middle}
+table.mx th{border-top:0;font-weight:400;color:var(--grey);font-size:11.5px;vertical-align:bottom}
+table.mx th.v{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;padding:4px 3px;height:122px}
+table.mx td.nm,table.mx th.nm{text-align:left;white-space:normal;min-width:200px}
+table.mx td.k,table.mx th.k{color:var(--grey);text-align:left;padding-left:0;width:22px}
+table.mx .d,table.mx .d0{display:inline-block;width:12px;height:12px;background:#000;vertical-align:middle}
+table.mx .d0{background:var(--soft)}
+table.mx .hb{vertical-align:middle}
+table.mx .sep{border-left:1px solid var(--pl)}
+table.mx tr.sel td{background:#fff8d9}
+table.mx tr.sel td.nm{font-weight:500}
+table.mx td.nm a{color:inherit}
+table.mx .sq{display:inline-block;width:10px;height:10px;outline:1px solid #000;margin-right:8px;vertical-align:0}
+table.mx .tt{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-weight:500}
+table.mx .tt i{display:block;height:8px}
+table.mx tr.cnt td{color:var(--muted);font-size:12px;border-top:1px solid var(--pl)}
+.drvt{display:grid}
+.drvt>div{display:grid;grid-template-columns:minmax(0,1.35fr) 18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--wl);font-size:13px}
+.drvt>div:first-child{border-top:0;padding-top:0}
+.drvt b{font-weight:500;display:block}.drvt small{color:var(--muted);font-size:12px;display:block}
+.drvt .arr{color:var(--ydark);font-size:15px;text-align:center}
+.drvt .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:500;white-space:nowrap}
+.drvt .hd{color:var(--grey);font-size:12px}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.bmhead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.fn{min-height:0;grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:start;column-gap:10px;padding:10px 12px}.fn svg{grid-row:1/3}
+  .fa{grid-template-columns:1fr 1fr;padding:4px 0;gap:10px}.ar{grid-template-columns:auto minmax(0,1fr);text-align:left;align-items:center}.ar i{width:1.5px;height:34px;margin:0 6px 0 14px}.ar.b span{order:0}.ar i{order:-1}.ar.m span{justify-self:start}
+  .ar.f i::after{right:auto;top:auto;bottom:-1px;left:-4px;border-left:4.75px solid transparent;border-right:4.75px solid transparent;border-top:7px solid #000;border-bottom:0}
+  .ar.b i::before{left:-4px;top:-1px;border-left:4.75px solid transparent;border-right:4.75px solid transparent;border-bottom:7px solid #000;border-top:0}
+  .ar.m.f i::after{border-top-color:var(--ydark);border-left-color:transparent}.ar.m.b i::before{border-bottom-color:var(--ydark);border-right-color:transparent}
+  .drv3{grid-template-columns:minmax(0,1fr)}.mini .mt{margin-left:0}}
+@media(max-width:620px){.vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs .rl{grid-column:1/-1;padding:12px 0 2px}.vs .rl+div,.vs .rl+div+div{border-top:0;padding-top:4px}.vs .hd0{display:none}.vs>div{padding-left:8px;padding-right:8px}.vs>div.rl{padding-left:0}.vs .mh{padding:12px 10px}.vs .mh b{font-size:14px}
+  .bmtabs button{padding:10px 12px}.bmtabs button small{display:none}.canvas{grid-template-columns:minmax(0,1fr)}
+  .drvt>div{grid-template-columns:minmax(0,1fr) auto}.drvt .arr{display:none}.drvt>div>span:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="brand"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#000"/><rect x="11" y="3" width="6" height="6" fill="#ffcf22"/><rect x="3" y="13" width="14" height="2" fill="#fff"/></svg>HEMS <small>PV market · Marktstammdatenregister 1 Oct 2026</small></div>
+  <a class="hbtn" href="../">← Results</a>
+  <span class="src">Drivers, business models, MaStR analysis, retail split and market model</span>
+</header>
+<div class="web">
+  <nav class="wside" aria-label="Sections">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#000"/><rect x="11" y="3" width="6" height="6" fill="#ffcf22"/><rect x="3" y="13" width="14" height="2" fill="#fff"/></svg>PV market</div>
+    <a href="#overview" data-v="overview"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l7-6 7 6v8H3z"/></svg>Overview</a>
+    <a href="#bm" data-v="bm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.25"/><path d="M12.6 7.4a3.3 3.3 0 1 0 0 5.2M6.2 9.2h4.6M6.2 10.8h4.6"/></svg>Business models</a>
+    <a href="#operators" data-v="operators"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h9M15 5h2M3 10h3M9 10h8M3 15h7M13 15h4"/><circle cx="13.5" cy="5" r="1.5"/><circle cx="7.5" cy="10" r="1.5"/><circle cx="11.5" cy="15" r="1.5"/></svg>Grid operators</a>
+    <a href="#market" data-v="market"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17V3M3 17h14M6 13l3-4 3 2 4-6"/></svg>Market size</a>
+    <a href="#retail" data-v="retail"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l2-4h10l2 4M3 8v9h14V8M3 8h14M8 17v-5h4v5"/></svg>Retail market</a>
+    <div class="sep"></div>
+    <a href="#method" data-v="method"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 6v.5"/></svg>Method</a>
+    <div class="foot"><b><i></i>Source</b>MaStR full export, 1 Oct 2026. Systems in operation, balcony PV excluded.</div>
+  </nav>
+  <main class="wmain">
+    <p class="load" id="load">Loading data …</p>
+<section class="view" id="v-overview" hidden>
+      <div class="wtop"><h2>New rules open the door to new HEMS business models. From 12 drivers and 13 ideas we distilled the two most promising.</h2>
+        <p>Since 2025 a wave of regulation and market change, from the solar peak law and MiSpeL to AgNes and the grid-connection squeeze, creates problems someone will pay to solve. We mapped 12 drivers, screened 13 business ideas against them and took two forward: a white-label virtual power plant for utilities without their own flexibility product, and a building energy management system for the housing industry. The PV market further down sizes the first.</p></div>
+      <div class="wgrid">
+        <div class="wc c8"><p class="at">Twelve drivers feed 13 business ideas. Our two picks rest on six of them and share none</p>
+          <p class="sub">Driver → number of ideas it enables → the model it feeds · hover a driver for its status</p>
+          <div class="keys"><span><i class="l" style="background:#000"></i>White-label VPP</span><span><i class="l" style="background:var(--ydark)"></i>Building EMS</span><span><i class="l" style="background:#c9c9c4"></i>Other ideas</span></div>
+          <div class="hk" id="hkF"></div>
+          <p class="src">Source: team driver list and screening (HEMS_Geschäftsmodelle.xlsx), status 30 Nov 2026.</p></div>
+        <div class="wc c4"><h3>From drivers to two models <span class="r">screening funnel</span></h3>
+          <div class="steps"><div><b>12</b><span>regulatory and market drivers</span><small>laws, BNetzA rulings, rollouts, price signals</small></div>
+            <div><b>13</b><span>business ideas screened</span><small>each scored 1–5 on revenue, growth, market, capital efficiency and moat</small></div>
+            <div><b>2</b><span>models taken forward</span><small>they share no driver, so a delay in one rule hits only one of them</small></div></div>
+          <div class="pick"><a class="mvp" href="#bm-vpp"><i></i><span>White-label VPP for utilities</span><span>17/25 →</span></a><a class="mems" href="#bm-ems"><i></i><span>Building EMS for the housing industry</span><span>15/25 →</span></a></div>
+          <a class="go" href="#bm">Compare the two models →</a></div>
+      </div>
+      <div class="wtop s2"><h2 id="ovT">2.6 million small PV systems already have a battery. Half of them sit in municipal and regional grids, the partner space.</h2>
+        <p>Private-sized rooftop PV (2–30 kWp) in operation, from the Marktstammdatenregister export of 1 October 2026, each system assigned to the grid operator of its connection point. The three cards answer the guiding questions of this task; the sections on the left hold the detail.</p></div>
+      <div class="wgrid" id="kpis"></div>
+      <div class="wgrid" id="ovA"></div>
+      <div class="wgrid">
+        <div class="wc c8 yc"><h3>Systems in operation by year of commissioning <span class="r">bar = systems, black = with battery today</span></h3>
+          <div class="keys"><span><i style="background:#000"></i>With battery</span><span><i style="background:var(--bar0)"></i>Without battery</span><span>2026* = until 1 Oct</span></div>
+          <div class="fig" id="fYear"></div>
+          <p class="note" id="yearNote"></p></div>
+        <div class="wc c4"><h3>Partner shortlist <span class="r">preset “Flex partner”</span></h3>
+          <div class="list" id="ovSL"></div>
+          <p class="note" id="ovSLn"></p></div>
+      </div>
+      <div class="wc"><h3>Grid operators by size <span class="r">operators grouped by their number of 2–30 kWp systems</span></h3>
+        <div class="split" id="split"></div><div class="splitl" id="splitl"></div>
+        <div class="tw"><table class="t" id="tSize"></table></div>
+        <p class="note">Twelve operators serve half of all systems. The long tail below 20,000 systems has slightly more batteries and faster growth than the big regional operators; this is where the partner idea looks. <a href="#operators">Filter and rank all operators →</a></p></div>
+    </section>
+    <section class="view" id="v-bm" hidden>
+      <div class="wtop"><h2>Two B2B models that complement each other: a white-label VPP sold to utilities and a building EMS sold to landlords</h2>
+        <p>Both came out of the driver screening on the overview. First the head-to-head contrast, then each model on one page (switch with the tabs), then the full screening of all 13 ideas.</p></div>
+      <div class="wc"><p class="at">Utilities pay a monthly fee for the VPP, landlords a licence per apartment for the EMS. The two share no driver</p>
+        <p class="sub">Team assessment, 1–5 per criterion · Harvey ball = score out of 5 · the VPP was scored as a household VPP with revenue sharing and still needs re-scoring as a white-label model</p>
+        <div class="vs" id="bmVs"></div>
+        <p class="src">Source: team screening, HEMS_Geschäftsmodelle.xlsx.</p></div>
+      <div class="wc" id="bmOne"><div class="bmtabs" role="tablist" aria-label="Business model" id="bmTabs"></div><div id="bmPane" role="tabpanel"></div></div>
+      <div class="wc"><p class="at">13 ideas screened: the VPP idea tied for the top score (17 of 25); the building EMS (15) draws on a different set of drivers</p>
+        <p class="sub">■ = the idea depends on this driver · scores 1–5 by the team · sorted by total</p>
+        <div class="tw"><table class="mx" id="bmMx"></table></div>
+        <p class="src">Source: HEMS_Geschäftsmodelle.xlsx, drivers as of 30 Nov 2026. Idea numbers as in the team's list. Idea 1 was screened as a household VPP with revenue sharing and has since become the white-label VPP; its scores are not yet updated.</p></div>
+    </section>
+    <section class="view" id="v-operators" hidden>
+      <div class="wtop"><h2>Find partner candidates among 821 grid operators</h2>
+        <p>Choose a state, narrow the list with the filters, and rank it with a preset or your own weights. The preset “Flex partner” gives the shortlist on the overview.</p></div>
+      <div class="wgrid">
+        <div class="wc c4 fpanel">
+          <h3>Filters</h3>
+          <select id="eSt" aria-label="State"></select>
+          <div class="nrow"><span>Systems</span><input type="number" id="eMin" min="0" step="500" placeholder="from" aria-label="Minimum systems"><span>to</span><input type="number" id="eMax" min="0" step="500" placeholder="to" aria-label="Maximum systems"></div>
+          <input type="search" id="eQ" placeholder="Search operator or town" aria-label="Search">
+          <h4>Who owns the grid</h4>
+          <div class="chk" id="eG"></div>
+          <p class="note">Untick E.ON, EnBW, EWE and Vattenfall to keep only independent municipal and regional operators, the partner space.</p>
+          <div class="chk"><label><input type="checkbox" id="eMu"> Only names with Stadtwerke or Gemeindewerke</label></div>
+          <p class="note">A rough check by name. Many municipal utilities run their grid under another name.</p>
+          <h4>Rank</h4>
+          <span class="seg" id="eMode"><button type="button" data-m="size">Largest first</button><button type="button" data-m="flex">Flex partner</button><button type="button" data-m="retro">Retrofit</button><button type="button" data-m="grow">Growth</button></span>
+          <p class="note" id="eNote"></p>
+          <details id="eWd"><summary>Weights</summary><div id="eW" style="display:grid;gap:4px;margin-top:8px"></div></details>
+          <div class="btnrow"><button class="btn" type="button" id="eCopy">Copy list as CSV</button><button class="btn o" type="button" id="eReset">Reset</button></div>
+          <textarea class="csv" id="eCsv" hidden readonly aria-label="CSV"></textarea>
+        </div>
+        <div class="wc c8"><h3><span id="eMapT">Where these operators' systems are</span><span class="r" id="eN"></span></h3>
+          <div class="keys" id="eKeys"></div>
+          <div class="figmap" id="eMap"></div>
+          <p class="note">Shade = share of the listed operators' systems in each state. Click a state to choose it, click a dot to see one operator's footprint. Dots sit at the head office.</p></div>
+      </div>
+      <div class="wc" id="eSel"></div>
+      <div class="wc"><h3>Operators <span class="r" id="eTabR"></span></h3>
+        <div class="tw"><table class="t" id="eTab"></table></div>
+        <button class="more" id="eMore" type="button">Show all</button></div>
+    </section>
+
+<section class="view" id="v-market" hidden>
+      <div class="wtop"><h2 id="mkT">Market size and scenarios</h2>
+        <p>Bottom-up from the register: PV homes (2–30 kWp) → with a battery → with a smart meter (iMSys) → using a HEMS that optimises on prices. Value per HEMS home = software fee × 12 + the platform's share of the flexibility value. Change any assumption; everything recalculates. Same model as HEMS_Marktgroesse_Szenarien.xlsx.</p></div>
+      <div class="wgrid">
+        <div class="wc c8"><p class="at">This model sizes the white-label VPP: Stadtwerk partners × homes × monthly fee. Its three drivers and the smart-meter rollout set the key levers</p>
+          <p class="sub">Driver and status → the assumption it moves → its value in the selected scenario</p>
+          <div class="drvt" id="mkD"></div>
+          <p class="src">Driver status: team driver list, 30 Nov 2026. Values follow the scenario and inputs below.</p></div>
+        <div class="wc c4"><p class="at">The building EMS is not sized here yet: the register covers PV, not apartment buildings</p>
+          <div class="proof mems"><b>≈ 6 M</b><span>apartments with about 3,000 housing companies and cooperatives in the GdW, about 30 % of German rental housing</span></div>
+          <p class="note">Its drivers differ from the VPP's: the grid-connection squeeze, AgNes capacity prices from 2029, and shared building supply (GGV) and tenant power. A bottom-up model would start from apartment buildings with heat pumps or chargers.</p>
+          <a class="go" href="#bm-ems">Building EMS on one page →</a>
+          <p class="src">Source: <a href="https://www.haufe.de/thema/wohnungswirtschaft/" target="_blank" rel="noopener">Haufe, Wohnungswirtschaft</a> (GdW figures).</p></div>
+      </div>
+      <div class="wgrid" id="mkK"></div>
+      <div class="wgrid">
+        <div class="wc c4 fpanel">
+          <div class="ctl2"><div><h3>Scenario</h3>
+            <span class="seg" id="mkS"><button type="button" data-s="lo">Low</button><button type="button" data-s="mid">Mid</button><button type="button" data-s="hi">High</button></span></div>
+            <div class="yr"><h3>Year <b id="mkYv"></b></h3><input type="range" id="mkY" min="2026" max="2035" step="1"><small><span>2026</span><span>2035</span></small></div></div>
+          <h4>Key levers</h4><div id="mkL" class="klev"></div>
+          <div class="ahead"><h4 id="mkAh">Assumptions</h4><button type="button" class="lnk" id="mkX">Open all</button></div>
+          <div id="mkA" class="agrps"></div>
+          <div class="btnrow"><button class="btn o" type="button" id="mkR">Reset to defaults</button></div>
+          <p class="note">Drag the key levers or open a group for every input. Yellow = the five assumptions that move our revenue most (see “What moves our revenue”). Changes apply to the selected scenario and stay in this browser.</p>
+        </div>
+        <div class="c8 stack">
+          <div class="wc"><p class="at" id="mkCt"></p><p class="sub" id="mkCs"></p>
+            <div class="keys"><span><i style="background:#000"></i>Software fee</span><span><i style="background:var(--yellow)"></i>Our share of the flexibility value</span></div>
+            <div class="fig" id="mkC" style="height:300px"></div>
+            <p class="src">Source: Marktstammdatenregister 1 Oct 2026 for the 2026 stock; growth and prices are team assumptions (inputs on the left).</p></div>
+          <div class="wc"><p class="at" id="mkTt"></p><p class="sub" id="mkTr"></p>
+            <div class="tor" id="mkTo"></div>
+            <p class="note" id="mkTn"></p></div>
+        </div>
+      </div>
+      <div class="wgrid">
+        <div class="wc c6"><p class="at" id="mkW1t"></p><p class="sub" id="mkW1s"></p>
+          <div class="fig" id="mkW1" style="height:290px"></div>
+          <p class="src">Source: Marktstammdatenregister 1 Oct 2026 (PV homes, batteries, partner space); smart meter, HEMS use and partner numbers are team assumptions.</p></div>
+        <div class="wc c6"><p class="at" id="mkW2t"></p><p class="sub" id="mkW2s"></p>
+          <div class="fig" id="mkW2" style="height:290px"></div>
+          <p class="src">Reality check and costs are team assumptions; set them in the groups “Reality check” and “Costs” on the left.</p></div>
+      </div>
+      <div class="wc"><h3>Revenue per year at platform level <span class="r">M€ · software fee plus platform share of flexibility value</span></h3>
+        <div class="tw"><table class="t" id="mkTab"></table></div>
+        <p class="note">BCG counts all homes with a HEMS, also those with a heat pump or EV but no PV, and assumes more flexibility per home. A model value well below 100 % of BCG is expected. Not included: commercial buildings, apartment blocks, hardware and installation revenue.</p></div>
+    </section>
+
+<section class="view" id="v-retail" hidden>
+      <div class="wtop"><h2>Retailers split Germany by home turf. Half of small PV lies outside the four large groups, with 803 municipal and regional operators.</h2>
+        <p>Guiding question: how retailers such as Vattenfall and EWE divide the market. By law the supplier with the most households in a grid area becomes its default supplier (Grundversorger, § 36 EnWG). Every household can still choose freely. So the split is regional home turf plus a national contest for switchers.</p></div>
+      <div class="wgrid" id="rkpis"></div>
+      <div class="wgrid">
+        <div class="wc c6"><h3>Who owns the grid where <span class="r">owner group with the most small PV in each state · label = its share</span></h3>
+          <div class="keys" id="rKeys"></div>
+          <div class="figmap" id="rMap"></div>
+          <p class="note">Berlin and Hamburg: the city owns the grid, Vattenfall is the default supplier. Bremen: wesernetz belongs to swb, part of EWE.</p></div>
+        <div class="c6 stack">
+          <div class="wc"><h3>Small PV systems by owner group <span class="r">2–30 kWp, in operation</span></h3>
+            <div class="seg2" id="rBar"></div>
+            <div class="tw"><table class="t gtab" id="rTab"></table></div>
+            <p class="note">Group = owner of the grid operator, or the default supplier where the city owns the grid. In parts of these grid areas a local Stadtwerk is the default supplier.</p></div>
+          <div class="wc"><h3>What this means for our business model</h3>
+            <ol class="imp" id="rImp"></ol></div>
+        </div>
+      </div>
+      <div class="wc"><h3>The large retailers <span class="r">customer numbers as each source reports them, not comparable one to one</span></h3>
+        <div class="tw"><table class="t rt" id="rRet"></table></div></div>
+    </section>
+    <section class="view" id="v-method" hidden>
+      <div class="wtop"><h2>How the numbers were made</h2>
+        <p>Full tables: MaStR_PV_2-30kWp_nach_Netzbetreiber.xlsx and two CSV files in the team's MaStR folder.</p></div>
+      <div class="wc"><dl class="mth" id="mth"></dl></div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+/* ---------- drivers and business models: static content from HEMS_Geschäftsmodelle.xlsx (status 30 Nov 2026) ---------- */
+{
+const $=id=>document.getElementById(id);
+const DRV=[
+ {k:'§14a',s:'§14a EnWG',n:'§14a EnWG, modules 1–3',t:'Controllable loads over 4.2 kW can be dimmed since 2024; time-variable grid fees (module 3) since April 2025, only with module 1 and a smart meter',m:'Execute dimming signals and plan around module-3 time windows'},
+ {k:'Solar peak law',s:'Solar peak law',n:'Solar peak law (Solarspitzengesetz)',t:'Since 25 Feb 2025: new PV without a control box feeds in at most 60 % and earns nothing at negative prices',m:'Move battery charging and loads into negative-price hours'},
+ {k:'Dynamic tariffs',s:'Dynamic tariffs §41a',n:'Dynamic tariffs, §41a EnWG',t:'Mandatory for every supplier since 2025; only the exchange part of the price varies',m:'Savings only with large shiftable loads and automation'},
+ {k:'Smart meter',s:'Smart-meter rollout',n:'Smart-meter rollout',t:'30 Jun 2026: 5.9 % of all meter points have an iMSys, about 26 % of mandatory cases',m:'Models that need an iMSys scale slowly'},
+ {k:'Energy sharing',s:'Energy sharing §42c',n:'Energy sharing, §42c EnWG',t:'Since 1 Jun 2026 within the balancing area; neighbouring areas of the same control zone from 1 Jun 2028',m:'Raise the overlap of generation and consumption'},
+ {k:'GGV / tenant power',s:'Shared building supply (GGV)',n:'Shared building supply §42b, tenant power §42a',t:'PV power inside the building without a full-supply duty; metering is often uneconomic',m:'Building EMS plus allocation and billing'},
+ {k:'MiSpeL',s:'MiSpeL ruling (BNetzA)',n:'MiSpeL ruling (BNetzA)',t:'Decided 1 Oct 2026: batteries and bidirectional chargers may mix solar and grid power; the flat-rate option awaits EU approval',m:'Arbitrage with home batteries becomes economic'},
+ {k:'AgNes',s:'AgNes grid-fee reform',n:'AgNes grid-fee reform',t:'Ruling end of 2026, applies from 2029: above 100,000 kWh a year a capacity price plus a surcharge for overruns replaces the demand charge',m:'Ordering the right capacity and avoiding overruns needs forecasts'},
+ {k:'§14c',s:'§14c EnWG',n:'§14c EnWG',t:'Grid operators must buy flexibility through market-based procedures since July 2022; concrete products are still missing',m:'Medium-term revenue source for grid-friendly control'},
+ {k:'KWKG',s:'CHP Act (KWKG)',n:'CHP Act (KWKG)',t:'Extended to end of 2030; subsidy only for 3,300 full-load hours a year (2026), falling to 2,500 (2030); none at prices ≤ 0',m:'Run CHP and heat pump hour by hour on power, gas and CO₂ prices'},
+ {k:'CO₂ price',s:'CO₂ price for heat',n:'CO₂ price for heat (BEHG, ETS2 from 2028)',t:'2026 price corridor €55–65 per tonne; ETS2 starts on 1 Jan 2028',m:'Heat from the heat pump instead of gas whenever power is cheap enough'},
+ {k:'Grid connection',s:'Grid-connection squeeze',n:'Grid-connection squeeze',t:'Chargers and heat pumps hit the connection limit in commercial and apartment buildings; demand charges about €150–250 per kW a year; flexible connection agreements since 2025 (§17(2b) EnWG)',m:'Cap peaks instead of upgrading the connection; stay within agreed limits'}];
+const CRIT=['Revenue strength','Growth speed','Reachable market','Capital efficiency','Moat'];
+/* [no, name, drivers (DRV order), scores (CRIT order), key] */
+const MOD=[
+ [1,'White-label VPP for utilities (screened as household VPP with revenue sharing)',[0,1,0,0,0,0,1,0,1,0,0,0],[4,4,4,3,2],'vpp'],
+ [2,'Flex platform for grid operators',[1,0,0,1,1,0,0,0,1,0,0,0],[3,4,3,3,3]],
+ [3,'Optimisation engine as an API',[1,0,1,0,0,0,1,0,0,0,0,0],[2,4,4,4,2]],
+ [5,'Peak and capacity optimisation for SMEs',[0,0,0,0,0,0,0,1,0,0,0,1],[3,4,2,4,2]],
+ [6,'Building EMS for the housing industry',[0,0,0,0,0,1,0,1,0,0,0,1],[3,3,3,3,3],'ems'],
+ [7,'Energy-sharing orchestrator',[0,0,0,0,1,0,0,0,0,0,0,0],[2,2,4,4,4]],
+ [8,'Energy flat rate with savings guarantee',[1,1,1,0,0,0,1,0,0,0,0,0],[4,3,4,4,1]],
+ [9,'HEMS package for installers',[1,1,0,0,0,0,0,0,0,0,0,0],[1,3,4,3,3]],
+ [10,'Forecasting as a service',[0,0,1,1,0,0,0,0,0,0,0,0],[2,2,2,4,1]],
+ [11,'Neutral Flexibility Manager with tariff brokerage',[1,1,1,0,0,0,1,0,0,0,0,0],[4,4,3,3,3]],
+ [12,'Heat-pump cost coach (no PV)',[1,0,1,1,0,0,0,0,0,0,0,0],[2,4,2,4,2]],
+ [13,'Hybrid heat optimisation (CHP + heat pump + storage)',[1,0,1,0,0,0,0,0,0,1,1,0],[3,2,2,4,3]],
+ [14,'FCA manager for flexible connection agreements',[1,0,0,0,0,0,0,1,0,0,0,1],[4,3,2,4,3]]];
+const sum=a=>a.reduce((t,v)=>t+v,0);
+const MD={vpp:MOD.find(m=>m[4]==='vpp'),ems:MOD.find(m=>m[4]==='ems')};
+const ON=m=>m[2].map((v,i)=>v?i:-1).filter(i=>i>=0);
+const COL={vpp:'#000',ems:'#c99a00'},CL={vpp:'mvp',ems:'mems'};
+const I=p=>`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={home:I('<path d="M3 9l7-6 7 6v8H3z"/><path d="M8 17v-4h4v4"/>'),core:I('<rect x="5" y="5" width="10" height="10"/><path d="M8 2v3M12 2v3M8 15v3M12 15v3M2 8h3M2 12h3M15 8h3M15 12h3"/>'),
+ mkt:I('<path d="M3 17V3M3 17h14M6 13l3-4 3 2 4-6"/>'),bldg:I('<path d="M4 17V4h8v13M12 8h4v9M2 17h16M7 7h2M7 10h2M7 13h2"/>'),org:I('<rect x="3" y="7" width="14" height="10"/><path d="M7 7V4h6v3M3 11h14"/>'),
+ share:I('<circle cx="10" cy="10" r="7"/><path d="M10 3v7l5 5"/>'),sun:I('<circle cx="10" cy="7" r="3"/><path d="M10 1.5V2.5M4.5 3l.8.8M15.5 3l-.8.8M3 7h1.2M15.8 7H17M3 17h14M7 13.5l3 3 3-3"/>'),
+ pool:I('<circle cx="5" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="5" cy="15" r="2"/><circle cx="15" cy="15" r="2"/><circle cx="10" cy="10.5" r="2.2"/><path d="M6.5 7.3l2 2M13.5 7.3l-2 2M6.5 13.7l2-1.8M13.5 13.7l-2-1.8"/>'),
+ gauge:I('<path d="M3 15a7 7 0 0 1 14 0"/><path d="M10 15l3.5-5"/><path d="M3 17.5h14"/>'),pvt:I('<path d="M2 9l8-6 8 6"/><path d="M5 7.5l3-2.2h4l3 2.2"/><path d="M4 9v8h12V9M8 17v-4h4v4"/>'),cal:I('<rect x="3" y="4" width="14" height="13"/><path d="M3 8h14M7 2v4M13 2v4M7 12h2M11 12h2"/>')};
+const BM={
+ vpp:{name:'White-label VPP for utilities',short:'White-label VPP',de:'White-Label-VPP für Versorger ohne eigenes Flexibilitätsprodukt',tag:'White label · B2B SaaS',
+  desc:'Utilities without their own flexibility product run our platform under their brand. They use our forecasts, their customers\' household data and the flexibility of batteries, heat pumps and EVs, aggregated into a virtual power plant, to buy energy when it is cheap and to relieve their grid: less redispatch, less grid expansion. They pay us a monthly fee.',
+  cv:[['Customer','Stadtwerke and other utilities without their own flexibility product'],['We sell','A white-label platform: forecasts, household data and households aggregated into a VPP'],['We earn','A monthly fee from the utility'],['Why now','Solar peak law, MiSpeL, §14c']],
+  pf:['2.6 M','small PV systems in Germany already have a battery, half of them in municipal and regional grids, where our utility customers are (Marktstammdatenregister, 1 Oct 2026)'],
+  fl:{n:[{t:'Utility',d:'Stadtwerk or supplier, its own brand',ic:'org'},{t:'Our platform',d:'forecasts, household data, VPP',ic:'core',us:1},{t:'Households',d:'PV, battery, heat pump or EV',ic:'home'}],
+   a:[[{d:'f',t:'€ monthly fee',m:1},{d:'b',t:'forecasts, household data, pooled flexibility'}],[{d:'f',t:'control of battery, heat pump, EV'},{d:'b',t:'meter data and flexibility'}]],
+   note:'The utility uses the pool to buy energy in cheap hours and, where it also runs the grid, to avoid redispatch and grid expansion. Households only see the utility\'s brand.'},
+  ft:[{ic:'share',h:'Their brand, our engine',t:'Many Stadtwerke have no flexibility product and no IT to build one. They launch ours under their own name; we run forecasts, the data platform and the VPP behind it for a monthly fee.',c:['White label','Monthly fee']},
+   {ic:'sun',h:'Buy energy when it is cheap',t:'Forecasts of household load and PV plus pooled batteries move demand into cheap and negative-price hours, which the solar peak law makes more frequent. Since MiSpeL, batteries may also charge from the grid in those hours.',c:['Solar peak law','MiSpeL']},
+   {ic:'pool',h:'Relieve the grid instead of expanding it',t:'The pool reacts to local bottlenecks, so the grid needs less redispatch and less expansion. Once §14c products exist, grid operators can also pay for this flexibility through market-based procedures.',c:['§14c','Redispatch','Grid expansion']}]},
+ ems:{name:'Building EMS for the housing industry',short:'Building EMS',de:'Gebäude-EMS für die Wohnungswirtschaft',tag:'B2B SaaS · operator service',
+  desc:'One energy management system per apartment building: it keeps heat pumps and chargers within the grid connection, shares rooftop PV among tenants and does the allocation. Housing companies pay a licence per apartment plus a fee for the shared-supply (GGV) allocation.',
+  cv:[['Customer','Housing companies, cooperatives, condominium (WEG) managers, developers'],['We sell','Building energy management plus GGV allocation as a service'],['We earn','Licence per apartment plus a fee for GGV allocation'],['Why now','Grid-connection squeeze, AgNes, GGV / tenant power']],
+  pf:['≈ 6 M','apartments are managed by about 3,000 housing companies and cooperatives in the GdW, about 30 % of German rental housing (Haufe)'],
+  fl:{n:[{t:'Housing company',d:'housing company, cooperative or WEG manager',ic:'org'},{t:'Our building EMS',d:'one controller per building',ic:'core',us:1},{t:'Building and tenants',d:'PV, heat pumps, chargers behind one grid connection',ic:'bldg'}],
+   a:[[{d:'f',t:'€ licence per apartment + GGV fee',m:1},{d:'b',t:'no connection upgrade, PV allocation done'}],[{d:'f',t:'control: cap peaks, share PV'},{d:'b',t:'meter data, loads, PV output'}]],
+   note:'The grid operator sets the connection limit and, from 2029 under AgNes, the capacity price the building has to stay within.'},
+  ft:[{ic:'gauge',h:'Caps peaks instead of upgrading the connection',t:'Heat pumps and chargers in existing buildings push against the connection limit. The EMS shifts and caps loads, so the landlord avoids an upgrade and demand charges of about €150–250 per kW a year.',c:['Grid connection','Flexible connection agreements']},
+   {ic:'pvt',h:'Rooftop PV for tenants, allocation included',t:'Shared building supply (§42b) and tenant power (§42a) let tenants use the building\'s PV, but metering and allocation often do not pay off. We run the allocation as a service and charge a fee per building.',c:['GGV','Tenant power']},
+   {ic:'cal',h:'Ready for capacity prices from 2029',t:'Under the AgNes reform, connections above 100,000 kWh a year order capacity and pay a surcharge for overruns. Forecasts in the EMS order the right capacity and keep the building below it.',c:['AgNes','Forecasting']}]}};
+const hb=(v,s,col)=>{const r=s/2-1,c=s/2,f=v/5;let p='';if(f>=1)p=`<circle cx="${c}" cy="${c}" r="${r}" fill="${col}"/>`;else if(f>0){const a=2*Math.PI*f,x=c+r*Math.sin(a),y=c-r*Math.cos(a);p=`<path d="M${c} ${c}L${c} ${c-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z" fill="${col}"/>`}
+  return`<svg class="hb" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-label="${v} of 5"><circle cx="${c}" cy="${c}" r="${r}" fill="#fff" stroke="${col}" stroke-width="1.2"/>${p}</svg>`};
+
+/* overview: drivers -> models */
+const tip=$('tip');
+const sTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;tip.style.left=x+'px';tip.style.top=y+'px'};
+const hTip=()=>{tip.style.display='none'};
+const CNT=DRV.map((d,i)=>MOD.filter(m=>m[2][i]).length);
+const ORD=[[...ON(MD.vpp)],[...ON(MD.ems)]];ORD.push(DRV.map((d,i)=>i).filter(i=>!ORD[0].includes(i)&&!ORD[1].includes(i)));
+const hk=$('hkF');
+const drawHk=()=>{const W=hk.clientWidth;if(W<60)return;const nar=W<560,rh=nar?28:30,top=24,gap=12;
+  const Lw=nar?Math.min(118,W*.36):Math.min(250,W*.36),bx=Lw+10,bw=nar?0:84,x0=bx+bw+(nar?0:12),Bw=nar?Math.min(122,W*.34):Math.min(210,W*.3),Bx=W-Bw;
+  let rows=[],r=0;ORD.forEach((g,gi)=>g.forEach((d,j)=>{rows.push({d,gi,j,y:top+r*rh+gi*gap+rh/2});r++}));
+  const H=top+r*rh+2*gap+4;let o='';
+  o+=`<text x="0" y="12" style="fill:#8f8f8f">Driver</text>`+(nar?'':`<text x="${bx}" y="12" style="fill:#8f8f8f">Ideas it feeds</text>`)+`<text x="${Bx}" y="12" style="fill:#8f8f8f">Model</text>`;
+  const LBL=[['White-label VPP',(nar?'':'for utilities · ')+sum(MD.vpp[3])+'/25','#bm-vpp','#000','#fff','#bdbdb8'],['Building EMS',(nar?'':'housing industry · ')+sum(MD.ems[3])+'/25','#bm-ems','#ffcf22','#000','#5a4a00'],[`${MOD.length-2} other ideas`,nar?'screening':'see the screening','#bm','#f4f4f4','#6e6e6e','#8f8f8f']];
+  ORD.forEach((g,gi)=>{const rs=rows.filter(x=>x.gi===gi),mid=(rs[0].y+rs[rs.length-1].y)/2,bh=gi<2?rh*2.1:rh*2.6,y0=mid-bh/2,col=gi===0?'#000':gi===1?'#c99a00':'#c9c9c4',sw=gi<2?1.8:1.1;
+    rs.forEach((x,j)=>{const ey=mid+(j-(rs.length-1)/2)*(bh-14)/Math.max(1,rs.length-1),cx=(x0+Bx)/2;
+      o+=`<path d="M${x0} ${x.y}C${cx} ${x.y} ${cx} ${ey} ${Bx} ${ey}" fill="none" stroke="${col}" stroke-width="${sw}"/>`});
+    const L=LBL[gi];o+=`<a href="${L[2]}"><rect x="${Bx}" y="${y0}" width="${Bw}" height="${bh}" fill="${L[3]}" ${gi===2?'stroke="#e1e1e1"':''}/><text x="${Bx+12}" y="${mid-2}" style="fill:${L[4]};font-size:${nar?12:13.5}px;font-weight:500">${L[0]}</text><text x="${Bx+12}" y="${mid+14}" style="fill:${L[5]};font-size:${nar?10.5:11.5}px">${L[1]}</text></a>`});
+  rows.forEach(x=>{const d=DRV[x.d],sel=x.gi<2,n=CNT[x.d];
+    o+=`<g class="hkr" data-d="${x.d}"><rect x="0" y="${x.y-rh/2}" width="${x0}" height="${rh}" fill="transparent"/><text x="0" y="${x.y+4}" style="fill:${sel?'#000':'#6e6e6e'};font-size:${nar?11.5:12.5}px;${sel?'font-weight:500':''}">${nar?d.k:d.s}</text>`;
+    if(!nar)o+=`<rect x="${bx}" y="${x.y-4}" width="${bw-26}" height="8" fill="#f0f0ed"/><rect x="${bx}" y="${x.y-4}" width="${(bw-26)*n/MOD.length}" height="8" fill="${sel?'#000':'#8f8f8f'}"/><text x="${bx+bw-4}" y="${x.y+4}" text-anchor="end" style="fill:#000">${n}</text>`;
+    o+=`<circle cx="${x0}" cy="${x.y}" r="2.5" fill="${x.gi===0?'#000':x.gi===1?'#c99a00':'#c9c9c4'}"/></g>`});
+  hk.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Twelve drivers linked to the two chosen business models">${o}</svg>`};
+if(hk){new ResizeObserver(drawHk).observe(hk);
+  hk.addEventListener('mousemove',e=>{const g=e.target.closest('.hkr');if(!g)return hTip();const i=+g.dataset.d,d=DRV[i];sTip(e,`<b>${d.n}</b>${d.t}<br><span>Feeds ${CNT[i]} of ${MOD.length} ideas</span>`)});
+  hk.addEventListener('mouseleave',hTip)}
+
+/* business models view */
+const cell=(v,o,col)=>`<span class="c">${hb(v,18,col)}<span class="sc">${v} / 5</span>${v>o?'<span class="lead">higher</span>':''}</span>`;
+const strip=m=>`<span class="dstrip">${m[2].map((v,i)=>`<i class="${v?'on':''}" title="${DRV[i].n}"></i>`).join('')}</span><small class="dnm">${ON(m).map(i=>DRV[i].k).join(' · ')}</small>`;
+const tot=m=>{const s=sum(m[3]);return`<span class="tot"><b>${s} / 25</b><span class="trk"><i style="width:${s/25*100}%"></i></span></span>`};
+const row=(l,a,b)=>`<div class="rl">${l}</div><div class="mvp">${a}</div><div class="mems">${b}</div>`;
+const grp=t=>`<div class="gh">${t}</div>`;
+const v=MD.vpp,m6=MD.ems;
+$('bmVs').innerHTML=`<div class="hd0"></div>`+['vpp','ems'].map(k=>`<button type="button" class="mh ${CL[k]}" data-k="${k}"><b>${BM[k].name}</b><small>${BM[k].de}</small><em>Open the one-pager ↓</em></button>`).join('')+
+  grp('Business model')+row('Type','White label, B2B SaaS','B2B SaaS plus operator service')+row('Customer',BM.vpp.cv[0][1],BM.ems.cv[0][1])+row('How we earn','Monthly fee from the utility','Licence per apartment plus a fee for GGV allocation')+row('What the customer gains','Cheaper energy purchasing; less redispatch and grid expansion','No connection upgrade; tenant PV allocation done')+
+  row('Revenue character','Recurring: monthly fee per utility','Recurring: contracted per apartment')+row('Who decides','The utility; households use it under the utility\'s brand','The landlord; tenants are not the buyer')+
+  grp('Why now')+row('Main driver','Solar peak law','Grid-connection squeeze')+row('Trigger','Negative prices and the 60 % feed-in cap make household flexibility valuable, and since MiSpeL batteries may charge from the grid; many utilities have no product to use it','Heat pumps and chargers in existing buildings hit the connection; GGV and tenant power suffer from expensive metering')+row('Drivers used (of 12)',strip(v),strip(m6))+
+  grp('Assessment')+CRIT.map((c,i)=>row(c,cell(v[3][i],m6[3][i],COL.vpp),cell(m6[3][i],v[3][i],COL.ems))).join('')+row('Total',tot(v),tot(m6));
+let cur='vpp';try{const s=localStorage.getItem('bmSel');if(s==='vpp'||s==='ems')cur=s}catch(e){}
+$('bmTabs').innerHTML=['vpp','ems'].map(k=>`<button type="button" role="tab" class="${CL[k]}" data-k="${k}" id="bmT-${k}" aria-controls="bmPane"><i></i><b>${BM[k].short}</b><small>${BM[k].tag}</small></button>`).join('');
+const flow=f=>{const nd=n=>`<div class="fn${n.us?' us':''}">${IC[n.ic]}<b>${n.t}</b><span>${n.d}</span></div>`;
+  const ar=a=>`<div class="fa">${a.map(x=>`<div class="ar ${x.d}${x.m?' m':''}"><span>${x.t}</span><i></i></div>`).join('')}</div>`;
+  return`<div class="flow">${nd(f.n[0])}${ar(f.a[0])}${nd(f.n[1])}${ar(f.a[1])}${nd(f.n[2])}</div>`};
+const pane=k=>{const m=BM[k],mo=MD[k];
+  return`<div class="bmp ${CL[k]}"><div class="bmhead"><div class="bml"><span class="tag">${m.tag}</span><div><h3 class="bmname">${m.name}</h3><p class="bmde">${m.de}</p></div><p class="bmdesc">${m.desc}</p>
+    <div class="canvas">${m.cv.map(([h,t])=>`<div><h5>${h}</h5><p>${t}</p></div>`).join('')}</div><div class="proof"><b>${m.pf[0]}</b><span>${m.pf[1]}</span></div></div>
+    <div class="bmr"><h3 class="h5x">How value flows</h3><div class="keys"><span><i class="l" style="background:#000"></i>Energy, control, data</span><span><i class="l" style="background:var(--ydark)"></i>Money</span><span><i style="background:#000"></i>Us</span></div>${flow(m.fl)}<p class="fnote">${m.fl.note}</p>
+    <h3 class="h5x" style="margin-top:6px">Team assessment</h3><div class="mini">${CRIT.map((c,i)=>`<span>${hb(mo[3][i],16,COL[k])}${c} <b>${mo[3][i]}</b></span>`).join('')}<span class="mt">Total <b>${sum(mo[3])} / 25</b></span></div></div></div>
+    <div><h3 class="h5x">Three key features</h3><div class="feat">${m.ft.map((f,i)=>`<div class="ft"><div class="fh"><span class="no">0${i+1}</span>${IC[f.ic]}</div><h4>${f.h}</h4><p>${f.t}</p><div class="chips">${f.c.map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('')}</div></div>
+    <div><h3 class="h5x">Why now: the three drivers behind it</h3><div class="drv3">${ON(mo).map(i=>`<div><b>${DRV[i].n}</b><span>${DRV[i].t}</span><em>${DRV[i].m}</em></div>`).join('')}</div></div></div>`};
+const bmSet=k=>{if(!BM[k])return;cur=k;for(const b of $('bmTabs').children)b.setAttribute('aria-selected',b.dataset.k===k);$('bmPane').innerHTML=pane(k);$('bmPane').setAttribute('aria-labelledby','bmT-'+k);try{localStorage.setItem('bmSel',k)}catch(e){}};
+window.bmSet=bmSet;
+$('bmTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)bmSet(b.dataset.k)});
+$('bmTabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=cur==='vpp'?'ems':'vpp';bmSet(k);$('bmT-'+k).focus();e.preventDefault()}});
+$('bmVs').addEventListener('click',e=>{const b=e.target.closest('.mh');if(!b)return;bmSet(b.dataset.k);$('bmOne').scrollIntoView({behavior:'smooth',block:'start'})});
+bmSet(cur);
+/* screening matrix */
+const SRT=[...MOD].sort((a,b)=>sum(b[3])-sum(a[3])||a[0]-b[0]);
+$('bmMx').innerHTML='<thead><tr><th class="k">#</th><th class="nm">Business idea</th>'+DRV.map((d,i)=>`<th class="v${i===0?' sep':''}" title="${d.n}">${d.k}</th>`).join('')+CRIT.map((c,i)=>`<th class="v${i===0?' sep':''}">${c}</th>`).join('')+'<th class="sep">Total</th></tr></thead><tbody>'+
+  SRT.map(m=>`<tr class="${m[4]?'sel':''}"><td class="k">${m[0]}</td><td class="nm">${m[4]?`<i class="sq" style="background:${m[4]==='vpp'?'#000':'#ffcf22'}"></i>`:''}${m[4]?`<a href="#bm-${m[4]}">${m[1]}</a>`:m[1]}</td>`+
+    m[2].map((x,i)=>`<td class="${i===0?'sep':''}">${x?'<span class="d"></span>':'<span class="d0"></span>'}</td>`).join('')+m[3].map((x,i)=>`<td class="${i===0?'sep':''}">${hb(x,14,'#000')}</td>`).join('')+
+    `<td class="sep"><span class="tt"><i style="width:${sum(m[3])*2.4}px;background:${m[4]==='ems'?'#c99a00':m[4]?'#000':'#8f8f8f'}"></i>${sum(m[3])}</span></td></tr>`).join('')+
+  `<tr class="cnt"><td></td><td class="nm">Ideas per driver</td>${CNT.map((n,i)=>`<td class="${i===0?'sep':''}">${n}</td>`).join('')}<td class="sep" colspan="6"></td></tr></tbody>`;
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n0=x=>Math.round(x).toLocaleString('en-US');
+const pc=(x,d=0)=>(x*100).toFixed(d)+'\u00a0%';
+const mio=x=>(x/1e6).toFixed(2);
+const ST={'Bayern':'Bavaria','Nordrhein-Westfalen':'North Rhine-Westphalia','Baden-Württemberg':'Baden-Württemberg','Niedersachsen':'Lower Saxony','Hessen':'Hesse','Rheinland-Pfalz':'Rhineland-Palatinate','Schleswig-Holstein':'Schleswig-Holstein','Sachsen':'Saxony','Brandenburg':'Brandenburg','Sachsen-Anhalt':'Saxony-Anhalt','Thüringen':'Thuringia','Mecklenburg-Vorpommern':'Mecklenburg-Vorpommern','Saarland':'Saarland','Berlin':'Berlin','Hamburg':'Hamburg','Bremen':'Bremen','(unbekannt)':'unknown'};
+const st=s=>ST[s]||s;
+const tip=$('tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;tip.style.left=x+'px';tip.style.top=y+'px'};
+const hideTip=()=>{tip.style.display='none'};
+const BW='SNB940352624434';
+const isMuni=nm=>/stadtwerk|gemeindewerk/i.test(nm);
+const sizeClass=a=>a>=100000?'≥ 100,000':a>=20000?'20,000–99,999':a>=5000?'5,000–19,999':a>=1000?'1,000–4,999':'< 1,000';
+const CLS=['≥ 100,000','20,000–99,999','5,000–19,999','1,000–4,999','< 1,000'];
+
+/* generic sortable table: cols {l,f(row),n(numeric),fmt,cls} */
+function table(el,cols,rows,opt){
+  let sk=opt.sort??0,dir=-1,lim=opt.limit||50;const more=opt.more;
+  const draw=()=>{
+    const c=cols[sk];const r=[...rows()].sort((a,b)=>{const x=c.f(a),y=c.f(b);return (x>y?1:x<y?-1:0)*dir});
+    const shown=r.slice(0,lim);
+    el.innerHTML='<thead><tr>'+cols.map((c,i)=>`<th class="${c.n?'n':''}" ${i===sk?`aria-sort="${dir<0?'descending':'ascending'}"`:''} data-i="${i}">${c.l}</th>`).join('')+'</tr></thead><tbody>'+
+      shown.map(x=>`<tr class="${opt.hl&&opt.hl(x)?'hl':''}" data-k="${esc(opt.key?opt.key(x):'')}">`+cols.map(c=>`<td class="${c.n?'n':''} ${c.cls||''}">${c.fmt?c.fmt(x):esc(c.f(x))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+    if(more){more.hidden=r.length<=lim;more.textContent=`Show all ${n0(r.length)}`}
+    if(opt.count)opt.count(r.length);
+  };
+  el.addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const i=+th.dataset.i;if(i===sk)dir=-dir;else{sk=i;dir=cols[i].n?-1:1}draw()});
+  if(more)more.addEventListener('click',()=>{lim=1e6;draw()});
+  draw();return{draw,reset:()=>{lim=opt.limit||50},setSort:(i,d)=>{sk=i;dir=d}};
+}
+const bar=v=>`${pc(v)}<span class="mb"><i style="width:${Math.max(0,Math.min(1,v))*100}%"></i></span>`;
+
+function chart(el,fn){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(s);const d=()=>{const W=s.clientWidth,H=s.clientHeight;if(W>60&&H>60)fn(s,W,H)};const ro=new ResizeObserver(d);ro.observe(s);return d}
+
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('map.json').then(r=>r.json())]).then(([D,MP])=>{
+  $('load').remove();
+  /* nb: rank,name,mastr,town,state,sys,mwp,bat,mwh,new23,ss25,old10,hh,est */
+  const NB=D.nb.map(r=>({rk:r[0],nm:r[1],id:r[2],town:r[3],st:r[4],a:r[5],mwp:r[6],b:r[7],mwh:r[8],nw:r[9],ss:r[10],old:r[11],hh:r[12],est:r[13],lat:r[14],lon:r[15],g:r[16]}));
+  const OPS=NB.filter(x=>x.id);
+  const T=NB.reduce((s,x)=>{for(const k of ['a','mwp','b','mwh','nw','ss','old','est'])s[k]+=x[k];return s},{a:0,mwp:0,b:0,mwh:0,nw:0,ss:0,old:0,est:0});
+  const avgB=T.b/T.a,avgN=T.nw/T.a;
+  let cum=0,k50=0,k80=0;OPS.forEach((x,i)=>{cum+=x.a;if(!k50&&cum>=T.a*.5)k50=i+1;if(!k80&&cum>=T.a*.8)k80=i+1});
+  const kpi=(l,v,u,d)=>`<div class="wc c3"><h3>${l}</h3><div class="kpi"><div class="n">${v}<small>${u}</small></div><div class="d">${d}</div></div></div>`;
+  $('kpis').innerHTML=kpi('Small PV systems',mio(T.a),'million',`${(T.mwp/1000).toFixed(1)} GWp · Ø ${(T.mwp*1000/T.a).toFixed(1)} kWp per system`)+
+    kpi('With a battery',(avgB*100).toFixed(0),'%',`${mio(T.b)} million systems · ${(T.mwh/1000).toFixed(1)} GWh usable`)+
+    kpi('Built since 2023',(avgN*100).toFixed(0),'%',`${pc(T.ss/T.a)} under the Solarspitzengesetz (since 25 Feb 2025)`)+
+    kpi('Grid operators',n0(OPS.length),'',`${k50} serve half of all systems, ${k80} serve 80 %`);
+
+  /* year chart */
+  const YR=D.yr.map(r=>({y:r[0]==='vor 2000'?'<2000':r[0],a:r[1],mwp:r[2],b:r[3],by:r[4],byb:r[5],bw:r[6],bwb:r[7]}));
+  const g=k=>YR.filter(x=>+x.y>=k[0]&&+x.y<=k[1]).reduce((s,x)=>[s[0]+x.a,s[1]+x.b],[0,0]);
+  const e1=g([2000,2005]),e2=g([2006,2011]),last=YR[YR.length-1];
+  $('yearNote').textContent=`Almost every new system now comes with a battery (${pc(last.b/last.a)} in 2026, until 1 Oct). Systems from 2000–2005 have left the 20-year EEG tariff: ${pc(e1[1]/e1[0])} of them have a battery today, twice the rate of 2006–2011 (${pc(e2[1]/e2[0])}). Owners retrofit once feed-in stops paying.`;
+  chart($('fYear'),(s,W,H)=>{
+    const m={l:44,r:4,t:8,b:22},w=W-m.l-m.r,h=H-m.t-m.b,mx=Math.max(...YR.map(x=>x.a)),bw=w/YR.length,gap=Math.min(2,bw*.2);
+    const yv=v=>m.t+h-v/mx*h;let o='';
+    for(const t of [0,200000,400000,600000,800000]){if(t>mx*1.02)break;o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yv(t)}" y2="${yv(t)}" stroke="#eee"/><text x="${m.l-6}" y="${yv(t)+4}" text-anchor="end">${t?t/1000+'k':'0'}</text>`}
+    YR.forEach((x,i)=>{const X=m.l+i*bw+gap/2,bwi=bw-gap;
+      o+=`<rect x="${X}" y="${yv(x.a)}" width="${bwi}" height="${yv(x.b)-yv(x.a)}" fill="var(--bar0)"/><rect x="${X}" y="${yv(x.b)}" width="${bwi}" height="${m.t+h-yv(x.b)}" fill="#000"/>`;
+      const lab=(+x.y%5===0&&x.y!=='2025')||x.y==='2026';if(lab&&(W>520||+x.y%10===0||x.y==='2026'))o+=`<text x="${X+bwi/2}" y="${H-6}" text-anchor="middle">${x.y==='2026'?'2026*':x.y}</text>`;
+      o+=`<rect class="hit" data-i="${i}" x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${h}" fill="transparent"/>`});
+    s.innerHTML=o;
+  });
+  $('fYear').addEventListener('mousemove',e=>{const r=e.target.closest('.hit');if(!r)return hideTip();const x=YR[+r.dataset.i];showTip(e,`<b>${x.y==='2026'?'2026 (until 1 Oct)':x.y}</b>${n0(x.a)} systems · ${n0(x.mwp)} MWp<br>${n0(x.b)} with battery <span>(${pc(x.b/x.a)})</span>`)});
+  $('fYear').addEventListener('mouseleave',hideTip);
+
+  /* split */
+  const s1=OPS.slice(0,k50).reduce((s,x)=>s+x.a,0),s2=OPS.slice(k50,k80).reduce((s,x)=>s+x.a,0),s3=T.a-s1-s2;
+  const parts=[[s1,`Top ${k50}`],[s2,`Next ${k80-k50}`],[s3,`Other ${OPS.length-k80}`]];
+  $('split').innerHTML=parts.map(p=>`<div style="flex:${p[0]}">${pc(p[0]/T.a)}</div>`).join('');
+  $('splitl').innerHTML=parts.map(p=>`<div style="flex:${p[0]}">${p[1]} operators</div>`).join('');
+
+  /* size classes */
+  const SC=CLS.map(c=>{const r=OPS.filter(x=>sizeClass(x.a)===c);const s=r.reduce((t,x)=>[t[0]+x.a,t[1]+x.b,t[2]+x.nw,t[3]+x.mwp],[0,0,0,0]);return{c,n:r.length,a:s[0],b:s[1],nw:s[2],mwp:s[3]}});
+  $('tSize').innerHTML='<thead><tr><th>Systems per operator</th><th class="n">Operators</th><th class="n">Systems</th><th class="n">Share of systems</th><th class="n">MWp</th><th class="n">Battery share</th><th class="n">Built since 2023</th></tr></thead><tbody>'+
+    SC.map(x=>`<tr><td>${x.c}</td><td class="n">${n0(x.n)}</td><td class="n">${n0(x.a)}</td><td class="n">${pc(x.a/T.a,1)}</td><td class="n">${n0(x.mwp)}</td><td class="n">${bar(x.b/x.a)}</td><td class="n">${pc(x.nw/x.a)}</td></tr>`).join('')+'</tbody>';
+
+  
+  /* ---------- per-state numbers ---------- */
+  const SN=['Baden-Württemberg','Bayern','Berlin','Brandenburg','Bremen','Hamburg','Hessen','Mecklenburg-Vorpommern','Niedersachsen','Nordrhein-Westfalen','Rheinland-Pfalz','Saarland','Sachsen','Sachsen-Anhalt','Schleswig-Holstein','Thüringen'];
+  const ABR={'Baden-Württemberg':'BW','Bayern':'BY','Berlin':'BE','Brandenburg':'BB','Bremen':'HB','Hamburg':'HH','Hessen':'HE','Mecklenburg-Vorpommern':'MV','Niedersachsen':'NI','Nordrhein-Westfalen':'NW','Rheinland-Pfalz':'RP','Saarland':'SL','Sachsen':'SN','Sachsen-Anhalt':'ST','Schleswig-Holstein':'SH','Thüringen':'TH'};
+  const byId={};OPS.forEach(x=>{byId[x.id]=x;x.S={}});
+  const STT={};
+  for(const r of D.ns){const o={a:r[2],mwp:r[3],b:r[4],nw:r[5],ss:r[6],old:r[7],hh:r[8],est:r[9],mwh:r[10]};if(byId[r[0]])byId[r[0]].S[r[1]]=o;
+    const t=STT[r[1]]||(STT[r[1]]={a:0,b:0,nw:0,g:{}});t.a+=o.a;t.b+=o.b;t.nw+=o.nw;const g=byId[r[0]]?byId[r[0]].g:'';if(g)t.g[g]=(t.g[g]||0)+o.a}
+  const SY={};for(const r of D.sy){(SY[r[0]]||(SY[r[0]]={}))[r[1]]={a:r[2],b:r[3]}}
+  const YRD=D.yr.map(r=>({y:r[0],a:r[1],b:r[3]}));
+
+  /* ---------- map ---------- */
+  const GC={'E.ON':'#000','EnBW':'#3d7be0','EWE':'#e8850c','Vattenfall':'#7a5cc4','Municipal & regional':'#c8c8c3'};
+  const GR=Object.keys(GC);
+  const PJ=(lon,lat)=>[(lon-MP.LON0)*MP.C*MP.K,(MP.LAT1-lat)*MP.K];
+  const [mx0,my0]=PJ(5.6,55.1),[mx1]=PJ(15.3,47.2);
+  const OFF={'Brandenburg':[30,22]};
+  const mapChart=(el,fn)=>chart(el,(s,W,H)=>{const sc=W/(mx1-mx0);const T=(lon,lat)=>{const p=PJ(lon,lat);return[(p[0]-mx0)*sc,(p[1]-my0)*sc]};
+    const U=(n)=>{const p=MP.states.find(q=>q.n===n);const o=OFF[n]||[0,0];return[(p.cx-mx0)*sc+o[0]*sc/1.6,(p.cy-my0)*sc+o[1]*sc/1.6]};
+    const base=MP.base.map(p=>`<path d="${p.d}" fill="${p.c==='DE'?'#f4f4f4':'#fff'}" stroke="${p.c==='DE'?'#8f8f8f':'#e6e6e3'}" stroke-width="${p.c==='DE'?1:.7}" vector-effect="non-scaling-stroke"/>`).join('');
+    const r=fn(T,U,sc,W);s.innerHTML=`<g transform="translate(${-mx0*sc},${-my0*sc}) scale(${sc})">${base}${r.under||''}</g>${r.over||''}`});
+  const lab=(x,y,t,W)=>`<text x="${x}" y="${y}" text-anchor="middle" style="fill:#000;font-size:${W<420?10:11.5}px;font-weight:500;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none">${t}</text>`;
+  const ramp=t=>{const a=[244,244,244],b=[201,154,0];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`};
+
+  /* ---------- explorer ---------- */
+  const WK=[['bat','Battery share',m=>m.b/m.a],['pool','Systems with battery',m=>Math.log(1+m.b)],['grow','Built since 2023',m=>m.nw/m.a],['old','Built until 2010 (EEG ends)',m=>m.old/m.a],['size','Number of systems',m=>Math.log(m.a)],['hh','Household share',m=>m.hh/m.a]];
+  const W0={bat:0,pool:0,grow:0,old:0,size:0,hh:0};
+  const MODE={size:{note:'No score: operators sorted by number of systems.'},
+    flex:{w:{bat:2,pool:3,grow:1,old:0,size:0,hh:1},min:1000,max:20000,g:['Municipal & regional'],mu:true,note:'Sets filters to independent operators with 1,000–20,000 systems and Stadtwerke in the name, then ranks by battery pool, battery share and growth. Partner for flexibility marketing.'},
+    retro:{w:{bat:0,pool:0,grow:0,old:3,size:1,hh:1},min:1000,max:0,g:[...GR],mu:false,note:'Ranks by the share of systems built until 2010. Their EEG tariff ends by 2030, so owners look for self-consumption and storage.'},
+    grow:{w:{bat:1,pool:0,grow:3,old:0,size:1,hh:0},min:1000,max:0,g:[...GR],mu:false,note:'Ranks by the share of systems built since 2023: customers who just bought PV and batteries.'},
+    custom:{note:'Your own weights.'}};
+  const E0={st:'',min:0,max:0,q:'',g:[...GR],mu:false,mode:'size',w:{...W0},sel:''};
+  let E=null;try{E=JSON.parse(localStorage.getItem('pvExplorer')||'null')}catch(e){}
+  if(!E||!E.w)E=JSON.parse(JSON.stringify(E0));
+  const save=()=>{try{localStorage.setItem('pvExplorer',JSON.stringify(E))}catch(e){}};
+  const M=x=>E.st?x.S[E.st]:x;
+  $('eSt').innerHTML='<option value="">Germany (all states)</option>'+SN.map(s=>`<option value="${esc(s)}">${esc(st(s))}</option>`).join('');
+  $('eG').innerHTML=GR.map(g=>`<label><input type="checkbox" data-g="${esc(g)}"><i style="background:${GC[g]}"></i>${esc(g)}</label>`).join('');
+  $('eW').innerHTML=WK.map(([k,l])=>`<div class="wrow"><label for="w-${k}">${l}</label><input type="range" id="w-${k}" min="0" max="5" step="1"><output id="o-${k}"></output></div>`).join('');
+  const scoring=()=>E.mode!=='size';
+  const setUI=()=>{$('eSt').value=E.st;$('eMin').value=E.min||'';$('eMax').value=E.max||'';$('eQ').value=E.q||'';$('eMu').checked=!!E.mu;
+    for(const c of $('eG').querySelectorAll('input'))c.checked=E.g.includes(c.dataset.g);
+    for(const b of $('eMode').children)b.setAttribute('aria-pressed',b.dataset.m===E.mode);
+    for(const [k] of WK){$('w-'+k).value=E.w[k]||0;$('o-'+k).textContent=E.w[k]||0}
+    $('eNote').textContent=MODE[E.mode].note};
+  const pr=(s,v)=>{let lo=0,hi=s.length;while(lo<hi){const m=(lo+hi)>>1;if(s[m]<v)lo=m+1;else hi=m}const a=lo;hi=s.length;while(lo<hi){const m=(lo+hi)>>1;if(s[m]<=v)lo=m+1;else hi=m}return(a+lo-1)/2};
+  let R=[];
+  const compute=()=>{const g=new Set(E.g),q=(E.q||'').trim().toLowerCase();
+    R=OPS.filter(x=>{const m=M(x);return m&&m.a>=(+E.min||0)&&(!(+E.max)||m.a<=+E.max)&&g.has(x.g)&&(!E.mu||isMuni(x.nm))&&(!q||(x.nm+' '+x.town).toLowerCase().includes(q))});
+    R.forEach(x=>x.sc=null);
+    if(scoring()){const ws=WK.filter(k=>+E.w[k[0]]>0),tw=ws.reduce((t,k)=>t+(+E.w[k[0]]),0),n=R.length;
+      if(tw){R.forEach(x=>x.sc=0);for(const [k,,f] of ws){const v=R.map(x=>f(M(x))),srt=[...v].sort((a,b)=>a-b);R.forEach((x,i)=>{x.sc+=(n>1?pr(srt,v[i])/(n-1):1)*E.w[k]/tw})}}}
+    R.sort((a,b)=>(scoring()&&a.sc!=null?(b.sc-a.sc):0)||M(b).a-M(a).a);R.forEach((x,i)=>x.fr=i+1)};
+  const where=()=>E.st?`in ${st(E.st)}`:'in Germany';
+  const drawE=mapChart($('eMap'),(T,U,sc,W)=>{
+    const so=E.sel&&byId[E.sel];const fp={};let tot=0;
+    for(const x of (so?[so]:R))for(const s in x.S){fp[s]=(fp[s]||0)+x.S[s].a;tot+=x.S[s].a}
+    const mxs=Math.max(1e-9,...Object.values(fp).map(v=>v/tot));
+    const paths=MP.states.map(p=>{const v=(fp[p.n]||0)/Math.max(1,tot);return`<path class="stp" data-n="${esc(p.n)}" d="${p.d}" fill="${v?ramp(Math.sqrt(v/mxs)):'#f4f4f4'}" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke" style="cursor:pointer"/>`}).join('');
+    const selp=E.st?MP.states.filter(p=>p.n===E.st).map(p=>`<path d="${p.d}" fill="none" stroke="#000" stroke-width="2.6" vector-effect="non-scaling-stroke" style="pointer-events:none"/>`).join(''):'';
+    let over='';
+    for(const p of MP.states){const v=(fp[p.n]||0)/Math.max(1,tot);if(v>=.04&&!['Berlin','Hamburg','Bremen'].includes(p.n)){const [x,y]=U(p.n);over+=lab(x,y,`${ABR[p.n]} ${pc(v)}`,W)}}
+    const top=scoring()?R.slice(0,10):[];const topIds=new Set(top.map(x=>x.id));
+    for(const x of R){if(x.lat==null||topIds.has(x.id))continue;const [px,py]=T(x.lon,x.lat);const r=Math.max(1.8,Math.min(8,1.4+Math.sqrt(M(x).a/20000)*4.5))*(W<420?.8:1);const on=x.id===E.sel;
+      over+=`<circle data-k="${esc(x.id)}" cx="${px}" cy="${py}" r="${on?r+3:r}" fill="${on?'#000':'#6e6e6e'}" fill-opacity="${on?1:.55}" stroke="#fff" stroke-width=".8" style="cursor:pointer"/>`}
+    for(const x of [...top].reverse()){if(x.lat==null)continue;const [px,py]=T(x.lon,x.lat);const r=W<420?8:10;const on=x.id===E.sel;
+      over+=`<g data-k="${esc(x.id)}" style="cursor:pointer"><circle cx="${px}" cy="${py}" r="${on?r+3:r}" fill="#ffcf22" stroke="#000" stroke-width="${on?2.5:1.2}"/><text x="${px}" y="${py+4}" text-anchor="middle" style="fill:#000;font-size:11px;font-weight:600">${x.fr}</text></g>`}
+    return{under:paths+selp,over}});
+  const mini=(l,v,d)=>`<div class="kpi" style="border-top:1px solid var(--wl);padding-top:10px"><div class="d">${l}</div><div class="n" style="font-size:30px">${v}</div><div class="d">${d}</div></div>`;
+  const yChart=()=>{const el=$('eY');if(!el)return;const S=SY[E.st]||{};const ys=[];for(let y=2010;y<=2026;y++)ys.push(y);
+    const de=ys.map(y=>{const r=YRD.find(z=>z.y===String(y));return r?r.b/r.a:0}),sv=ys.map(y=>S[y]&&S[y].a?S[y].b/S[y].a:null);
+    chart(el,(s,W,H)=>{const m={l:36,r:70,t:8,b:20},w=W-m.l-m.r,h=H-m.t-m.b,X=i=>m.l+i/(ys.length-1)*w,Y=v=>m.t+h-v*h;let o='';
+      for(const t of [0,.5,1])o+=`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(t)}" y2="${Y(t)}" stroke="#eee"/><text x="${m.l-6}" y="${Y(t)+4}" text-anchor="end">${t*100} %</text>`;
+      ys.forEach((y,i)=>{if(y%4===2||i===ys.length-1)o+=`<text x="${X(i)}" y="${H-4}" text-anchor="middle">${y}</text>`});
+      o+=`<polyline fill="none" stroke="#8f8f8f" stroke-width="2" points="${de.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+      o+=`<polyline fill="none" stroke="#000" stroke-width="2" points="${sv.map((v,i)=>v==null?'':X(i)+','+Y(v)).filter(Boolean).join(' ')}"/>`;
+      const y1=Y(de[de.length-1]),y2=Y(sv[sv.length-1]??0);const ys2=y2<=y1?[y2-6,y1+8]:[y2+8,y1-6];
+      o+=`<text x="${m.l+w+6}" y="${ys2[0]}" style="fill:#000">${ABR[E.st]}</text><text x="${m.l+w+6}" y="${ys2[1]}" style="fill:#8f8f8f">Germany</text>`;
+      s.innerHTML=o})};
+  const drawSel=()=>{const tot=R.reduce((t,x)=>{const m=M(x);t.a+=m.a;t.b+=m.b;t.nw+=m.nw;return t},{a:0,b:0,nw:0});
+    const base=E.st?STT[E.st]:{a:T.a,b:T.b,nw:T.nw};const so=E.sel&&byId[E.sel];
+    let h=`<h3>${so?esc(so.nm):(E.st?esc(st(E.st)):'Germany')} <span class="r">${so?'selected operator · <a href="#" id="eClr">clear</a>':'your current list'}</span></h3>`;
+    if(so){const m=M(so)||so;const sts=Object.entries(so.S).sort((a,b)=>b[1].a-a[1].a);
+      h+=`<div class="wgrid"><div class="c4">${mini('Systems '+where(),n0(m.a),`${pc(m.b/m.a)} with battery · Germany ${pc(avgB)}`)}</div><div class="c4">${mini('Built since 2023',pc(m.nw/m.a),`built until 2010: ${pc(m.old/m.a)}`)}</div><div class="c4">${mini('Owner group',esc(so.g),`head office ${esc(so.town)}`)}</div></div>`;
+      h+=`<h4 style="margin:4px 0 0;font-size:12px;font-weight:500;color:var(--muted)">Systems by state · share of the operator's total</h4><div class="list">${sts.slice(0,6).map(([s,v])=>`<div><span class="t">${ABR[s]||''}</span><span>${esc(st(s))}</span><span class="v">${n0(v.a)}</span><span class="s">${pc(v.a/so.a)}</span></div>`).join('')}</div>`}
+    else{h+=`<div class="wgrid"><div class="c3">${mini('Operators',n0(R.length),E.st?`of ${n0(OPS.filter(x=>x.S[E.st]).length)} with systems ${where()}`:`of ${n0(OPS.length)}`)}</div><div class="c3">${mini('Systems',n0(tot.a),`${pc(tot.a/Math.max(1,base.a))} of all small PV ${where()}`)}</div><div class="c3">${mini('Battery share',pc(tot.b/Math.max(1,tot.a)),E.st?`all of ${esc(st(E.st))}: ${pc(base.b/base.a)} · Germany ${pc(avgB)}`:`all of Germany: ${pc(avgB)}`)}</div><div class="c3">${mini('Built since 2023',pc(tot.nw/Math.max(1,tot.a)),`all of ${E.st?esc(st(E.st)):'Germany'}: ${pc(base.nw/base.a)}`)}</div></div>`;
+      if(E.st){const lead=OPS.filter(x=>x.S[E.st]).sort((a,b)=>b.S[E.st].a-a.S[E.st].a).slice(0,6);
+        h+=`<div class="wgrid"><div class="c6"><h4 style="margin:4px 0 6px;font-size:12px;font-weight:500;color:var(--muted)">Battery share by year of commissioning</h4><div class="fig" id="eY" style="height:210px"></div></div>
+          <div class="c6"><h4 style="margin:4px 0 6px;font-size:12px;font-weight:500;color:var(--muted)">Largest operators in ${esc(st(E.st))} (all, not only your list)</h4><div class="list">${lead.map((x,i)=>`<div><span class="t">${i+1}</span><span>${esc(x.nm)}</span><span class="v">${pc(x.S[E.st].a/STT[E.st].a,1)}</span><span class="s">${pc(x.S[E.st].b/x.S[E.st].a)}</span></div>`).join('')}</div><p class="note">Share of the state's systems · battery share</p></div></div>`}}
+    $('eSel').innerHTML=h;if(E.st&&!so)yChart();const c=$('eClr');if(c)c.addEventListener('click',ev=>{ev.preventDefault();E.sel='';upd()})};
+  const sc$=x=>x.sc==null?'–':`${Math.round(x.sc*100)}<span class="mb"><i style="width:${x.sc*100}%;background:${x.fr<=10?'var(--ydark)':'#000'}"></i></span>`;
+  const tE=table($('eTab'),[
+    {l:'#',f:x=>x.fr,n:1,fmt:x=>x.fr},{l:'Grid operator',f:x=>x.nm,cls:'nm',fmt:x=>esc(x.nm)+(x.town?` <span style="color:var(--grey)">${esc(x.town)}</span>`:'')},
+    {l:'Main state',f:x=>st(x.st)},{l:'Owner group',f:x=>x.g,fmt:x=>`<span style="display:inline-block;width:9px;height:9px;margin-right:6px;background:${GC[x.g]}"></span>${esc(x.g)}`},
+    {l:'Systems',f:x=>M(x).a,n:1,fmt:x=>n0(M(x).a)},{l:'With battery',f:x=>M(x).b,n:1,fmt:x=>n0(M(x).b)},{l:'Battery share',f:x=>M(x).b/M(x).a,n:1,fmt:x=>bar(M(x).b/M(x).a)},
+    {l:'Built since 2023',f:x=>M(x).nw/M(x).a,n:1,fmt:x=>pc(M(x).nw/M(x).a)},{l:'Built until 2010',f:x=>M(x).old/M(x).a,n:1,fmt:x=>pc(M(x).old/M(x).a)},
+    {l:'Grid operator estimated',f:x=>M(x).est/M(x).a,n:1,fmt:x=>pc(M(x).est/M(x).a)},
+    {l:'Score',f:x=>x.sc??-1,n:1,fmt:sc$}],
+    ()=>R,{sort:0,limit:25,more:$('eMore'),key:x=>x.id,hl:x=>x.id===E.sel});
+  tE.setSort(0,1);
+    const upd=(scroll)=>{compute();$('eN').textContent=`${n0(R.length)} operators`;$('eTabR').textContent=`numbers ${where()}`+(scoring()?' · score 0–100 within this list':'');
+    $('eMapT').textContent=E.sel&&byId[E.sel]?`Footprint of ${byId[E.sel].nm}`:'Where these operators\' systems are';
+    $('eKeys').innerHTML=`<span><i style="background:linear-gradient(90deg,#f4f4f4,#c99a00)"></i>Share of systems by state</span>`+(scoring()?'<span><i style="background:var(--yellow);border-radius:50%;width:10px;outline:1px solid #000"></i>Top 10 (number = rank)</span>':'')+'<span><i style="background:#6e6e6e;border-radius:50%;width:8px"></i>Operator head office</span>';
+    drawE();drawSel();tE.draw();save();$('eCsv').hidden=true;
+    if(scroll&&E.sel){const tr=$('eTab').querySelector(`tr[data-k="${E.sel}"]`);if(tr)tr.scrollIntoView({block:'center',behavior:'smooth'})}};
+  const toCustom=()=>{if(E.mode!=='custom'){E.mode='custom';setUI()}};
+  $('eSt').addEventListener('input',e=>{E.st=e.target.value;tE.reset();upd()});
+  $('eMin').addEventListener('change',e=>{E.min=+e.target.value||0;tE.reset();upd()});
+  $('eMax').addEventListener('change',e=>{E.max=+e.target.value||0;tE.reset();upd()});
+  $('eQ').addEventListener('input',e=>{E.q=e.target.value;tE.reset();upd()});
+  $('eMu').addEventListener('input',e=>{E.mu=e.target.checked;tE.reset();upd()});
+  $('eG').addEventListener('input',()=>{E.g=[...$('eG').querySelectorAll('input:checked')].map(c=>c.dataset.g);tE.reset();upd()});
+  for(const [k] of WK)$('w-'+k).addEventListener('input',e=>{E.w[k]=+e.target.value;$('o-'+k).textContent=E.w[k];toCustom();upd()});
+  $('eMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m,P=MODE[m];E.mode=m;
+    if(P.w){E.w={...P.w};E.min=P.min;E.max=P.max;E.g=[...P.g];E.mu=P.mu}else E.w={...W0};
+    setUI();$('eWd').open=m!=='size';tE.reset();tE.setSort(0,1);upd()});
+  $('eReset').addEventListener('click',()=>{E=JSON.parse(JSON.stringify(E0));setUI();$('eWd').open=false;tE.reset();tE.setSort(0,1);upd()});
+  $('eMap').addEventListener('mousemove',e=>{const c=e.target.closest('[data-k]');if(c){const x=byId[c.dataset.k],m=M(x)||x;return showTip(e,`<b>${x.fr?'#'+x.fr+' · ':''}${esc(x.nm)}</b>${esc(x.town)} · ${esc(x.g)}<br>${n0(m.a)} systems ${where()} · battery ${pc(m.b/m.a)}`+(x.sc!=null?`<br>Score ${Math.round(x.sc*100)}`:''))}
+    const p=e.target.closest('.stp');if(!p)return hideTip();const n=p.dataset.n,t=STT[n];const so=E.sel&&byId[E.sel];let v=0,tt=0;for(const x of (so?[so]:R))for(const s in x.S){tt+=x.S[s].a;if(s===n)v+=x.S[s].a}
+    showTip(e,`<b>${esc(st(n))}</b>${n0(v)} of the ${so?'operator\'s':'listed'} systems (${pc(v/Math.max(1,tt))})<br>${n0(t.a)} small PV systems in the state · battery ${pc(t.b/t.a)}<br><span>click to ${E.st===n?'show all states':'choose this state'}</span>`)});
+  $('eMap').addEventListener('mouseleave',hideTip);
+  $('eMap').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){E.sel=E.sel===c.dataset.k?'':c.dataset.k;return upd(true)}
+    const p=e.target.closest('.stp');if(!p)return;E.st=E.st===p.dataset.n?'':p.dataset.n;E.sel='';setUI();tE.reset();upd()});
+  $('eTab').addEventListener('click',e=>{const tr=e.target.closest('tbody tr');if(!tr)return;E.sel=E.sel===tr.dataset.k?'':tr.dataset.k;upd()});
+  $('eCopy').addEventListener('click',()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+    const csv=['rank;operator;mastr_nr;town;main_state;owner_group;scope;systems;with_battery;battery_share_pct;built_since_2023_pct;built_until_2010_pct;score']
+      .concat(R.map(x=>{const m=M(x);return[x.fr,q(x.nm),x.id,q(x.town),q(x.st),q(x.g),q(E.st||'Germany'),m.a,m.b,Math.round(m.b/m.a*100),Math.round(m.nw/m.a*100),Math.round(m.old/m.a*100),x.sc==null?'':Math.round(x.sc*100)].join(';')})).join('\n');
+    const ta=$('eCsv');const fb=()=>{ta.value=csv;ta.hidden=false;ta.focus();ta.select()};
+    try{navigator.clipboard.writeText(csv).then(()=>{$('eCopy').textContent='Copied ✓';setTimeout(()=>$('eCopy').textContent='Copy list as CSV',1800)},fb)}catch(e){fb()}});
+  setUI();$('eWd').open=E.mode!=='size';upd();
+
+  /* ---------- overview: partner shortlist = preset "Flex partner" for Germany, same filter and score as the ranking ---------- */
+  const short=nm=>nm.replace(/\s+(GmbH|AG|mbH|KG|eG)\b.*$/,'');
+  const PF=MODE.flex,PFg=new Set(PF.g);
+  const SL=OPS.filter(x=>x.a>=PF.min&&x.a<=PF.max&&PFg.has(x.g)&&(!PF.mu||isMuni(x.nm)));
+  {const ws=WK.filter(k=>PF.w[k[0]]>0),tw=ws.reduce((t,k)=>t+PF.w[k[0]],0),n=SL.length;SL.forEach(x=>x.sl=0);
+    for(const [k,,f] of ws){const v=SL.map(x=>f(x)),srt=[...v].sort((a,b)=>a-b);SL.forEach((x,i)=>{x.sl+=pr(srt,v[i])/Math.max(1,n-1)*PF.w[k]/tw})}}
+  SL.sort((a,b)=>b.sl-a.sl||b.a-a.a);
+  const slT=SL.reduce((t,x)=>[t[0]+x.a,t[1]+x.b],[0,0]);
+  $('ovSL').innerHTML='<div style="color:var(--grey);font-size:12px"><span></span><span>Grid operator</span><span class="v">with battery</span><span class="s">share</span></div>'+
+    SL.slice(0,10).map((x,i)=>`<div><span class="t">${i+1}</span><span>${esc(short(x.nm))} <span style="color:var(--grey)">${esc(ABR[x.st]||'')}</span></span><span class="v">${n0(x.b)}</span><span class="s">${pc(x.b/x.a)}</span></div>`).join('');
+  $('ovSLn').innerHTML=`${SL.length} Stadtwerke with ${n0(PF.min)}–${n0(PF.max)} systems outside the four large groups, ranked by battery pool, battery share, growth and household share. The register does not show who runs their own IT; check that before the first call. <a href="#shortlist">Full ranking and map →</a>`;
+
+  /* ---------- retail ---------- */
+  const GS=GR.map(g=>{const r=OPS.filter(x=>x.g===g);return{g,n:r.length,a:r.reduce((t,x)=>t+x.a,0),b:r.reduce((t,x)=>t+x.b,0)}});
+  const eon=GS[0];
+  $('rkpis').innerHTML=kpi('Suppliers to choose from','139','',`per household on average in 2024 (Bundesnetzagentur)`)+
+    kpi('In default supply','22','%','of household electricity customers, 2024')+
+    kpi('Switched supplier','7.1','million','households in 2024, a record')+
+    kpi('Small PV in E.ON grid areas',(eon.a/T.a*100).toFixed(0),'%',`${mio(eon.a)} million systems in ${eon.n} grid areas`);
+  $('rBar').innerHTML=GS.map(x=>`<div style="flex:${x.a};background:${GC[x.g]}" title="${esc(x.g)}"></div>`).join('');
+  $('rTab').innerHTML='<thead><tr><th>Owner group</th><th class="n">Operators</th><th class="n">Systems</th><th class="n">Share</th><th class="n">Battery</th></tr></thead><tbody>'+
+    GS.map(x=>`<tr><td><span style="display:inline-block;width:10px;height:10px;margin-right:8px;background:${GC[x.g]}"></span>${esc(x.g)}</td><td class="n">${n0(x.n)}</td><td class="n">${n0(x.a)}</td><td class="n">${pc(x.a/T.a,1)}</td><td class="n">${pc(x.b/x.a)}</td></tr>`).join('')+'</tbody>';
+  {const G=Object.fromEntries(GS.map(x=>[x.g,x])),mu=OPS.filter(x=>x.g==='Municipal & regional').sort((a,b)=>a.a-b.a),med=mu[mu.length>>1].a,big=mu.filter(x=>x.a>20000),top=mu[mu.length-1];
+    const k=v=>n0(Math.round(v/1000)*1000);
+    $('rImp').innerHTML=[`E.ON, EnBW and Yello already sell their own HEMS (E.ON Home Energiemanager, EnBW Mavi, Yello Hub in the HEMS-Finder list). They are competitors more than partners.`,
+      `Vattenfall and EWE do not fight over the same customers as incumbents: each has a home turf. In PV terms both are small: ${k(G['Vattenfall'].a)} small systems in Berlin and Hamburg, ${k(G['EWE'].a)} in EWE's grid areas.`,
+      `Half of all small PV (${(G['Municipal & regional'].a/1e6).toFixed(1)} million systems) sits in municipal and regional grid areas. That is the partner space we target: Stadtwerke without their own IT. <a href="#shortlist">The partner shortlist ranks them →</a>`,
+      `There is room for a small player. The partner space has no gatekeeper: the median of its ${n0(mu.length)} operators has ${n0(med)} systems, only ${big.length} have more than 20,000, the largest (${esc(short(top.nm))}) ${n0(top.a)}. No single operator controls access to the segment.`].map(s=>`<li>${s}</li>`).join('')}
+  const dom=n=>{const t=STT[n];const e=Object.entries(t.g).sort((a,b)=>b[1]-a[1])[0];return{g:e[0],sh:e[1]/t.a}};
+  $('rKeys').innerHTML=GR.map(g=>`<span><i style="background:${GC[g]}"></i>${esc(g)}</span>`).join('');
+  mapChart($('rMap'),(T,U,sc,W)=>{const under=MP.states.map(p=>`<path class="stp" data-n="${esc(p.n)}" d="${p.d}" fill="${GC[dom(p.n).g]}" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`).join('');
+    const over=MP.states.filter(p=>!['Berlin','Hamburg','Bremen'].includes(p.n)).map(p=>{const [x,y]=U(p.n);return lab(x,y,`${ABR[p.n]} ${pc(dom(p.n).sh)}`,W)}).join('');
+    return{under,over}});
+  $('rMap').addEventListener('mousemove',e=>{const p=e.target.closest('.stp');if(!p)return hideTip();const n=p.dataset.n,t=STT[n];
+    showTip(e,`<b>${esc(st(n))}</b>${n0(t.a)} small PV systems<br>`+Object.entries(t.g).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`${esc(g)}: ${pc(v/t.a)}`).join('<br>'))});
+  $('rMap').addEventListener('mouseleave',hideTip);
+  const RET=[['E.ON','Grid areas of Bayernwerk, Westnetz, Avacon, E.DIS, SH Netz, MITNETZ, LEW and Syna. Calls itself the largest default supplier.','about 11.3 M electricity and 2.3 M gas customers','E.ON Home Energiemanager','https://www.zfk.de/unternehmen/vertrieb/trotz-iran-krieg-eon-verspricht-bestandskunden-fuer-dieses-jahr-stabile-gas-und-strompreise','ZfK'],
+    ['EnBW incl. Yello','Netze BW area in Baden-Württemberg; Yello sells nationwide.','about 5.5 M customers, B2C and B2B','EnBW Mavi, Yello Hub','https://www.enbw.com/unternehmen/fakten/','EnBW'],
+    ['Thüga group','About 100 municipal partner utilities, each with its own home turf.','5.4 M electricity customers (2024)','via individual Stadtwerke','https://www.thuega.de/app/uploads/Thuega/documents/01_Thuega_GB_24_Daten_Fakten_Thüga_Gruppe.pdf','Thüga'],
+    ['Vattenfall','Default supplier in Berlin and Hamburg, where the cities own the grids.','more than 5 M electricity and gas customers','none listed; sells heat pumps through its own installers','https://group.vattenfall.com/de/siteassets/germany/vattenfall-in-deutschland/260326_vf_in_deutschland_a4_de.pdf','Vattenfall'],
+    ['EWE','Ems-Weser-Elbe region in Lower Saxony; Bremen through swb.','more than 1.4 M customers for power, gas and telecom (third-party profile)','none listed','https://www.stromauskunft.de/de/stromanbieter/ewe.html','StromAuskunft'],
+    ['Octopus Energy','No home turf; national challenger since 2020.','more than 1 M customers (Sept 2025)','none listed','https://www.pv-magazine.de/unternehmensmeldungen/eine-million-mal-vertrauen-octopus-energy-wird-einer-der-groessten-versorger-deutschlands/','pv magazine']];
+  $('rRet').innerHTML='<thead><tr><th>Retailer</th><th>Home turf</th><th>Customers in Germany</th><th>Own HEMS (HEMS-Finder list)</th><th>Source</th></tr></thead><tbody>'+
+    RET.map(r=>`<tr><td><b style="font-weight:500">${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><a href="${esc(r[4])}" target="_blank" rel="noopener">${esc(r[5])}</a></td></tr>`).join('')+'</tbody>';
+
+
+  /* ---------- market size model ---------- */
+  const MB={pv:T.a,bat:T.b,ptn:OPS.filter(x=>x.g==='Municipal & regional').reduce((t,x)=>t+x.b,0)/T.b};
+  const MDEF={lo:{zub:300000,att:.80,ret:.01,abg:.005,im26:.25,im30:.40,im35:.70,ad26:.20,ad30:.35,ad35:.50,fee:3,fx26:30,fx35:80,shr:.20,p30:5,p35:30,lock:.30,swm:.40,cann:.08,churn:.10,cpp:400,onb:60000,opx:20},
+    mid:{zub:380000,att:.88,ret:.02,abg:.005,im26:.25,im30:.60,im35:.85,ad26:.20,ad30:.50,ad35:.70,fee:5,fx26:30,fx35:125,shr:.30,p30:20,p35:100,lock:.20,swm:.30,cann:.05,churn:.06,cpp:600,onb:40000,opx:15},
+    hi:{zub:460000,att:.92,ret:.03,abg:.005,im26:.25,im30:.75,im35:.95,ad26:.20,ad30:.65,ad35:.85,fee:8,fx26:30,fx35:150,shr:.40,p30:40,p35:200,lock:.10,swm:.20,cann:.02,churn:.03,cpp:800,onb:30000,opx:10}};
+  const MA=[['sec','PV and batteries (from 2027)'],['zub','New PV systems per year','systems',0,1,1],['att','New systems with battery','%',1],['ret','Battery retrofit per year','% of PV w/o battery',1],['abg','Removed per year','% of stock',1],
+    ['sec','Smart meters (iMSys) in battery homes'],['im26','2026','%',1],['im30','2030','%',1,1],['im35','2035','%',1],
+    ['sec','HEMS use with smart meter'],['ad26','2026','%',1],['ad30','2030','%',1,1],['ad35','2035','%',1,1],
+    ['sec','Value per HEMS home'],['fee','Software fee','€ / month',0,1],['fx26','Flex value 2026','€ / year'],['fx35','Flex value 2035','€ / year',0,1],['shr','Platform share of flex value','%',1,1],
+    ['sec','Our Stadtwerk partners'],['p30','Partners by 2030','Stadtwerke'],['p35','Partners by 2035','Stadtwerke'],['cpp','Customer homes per partner','homes'],['sec','Reality check'],['lock','Partner-space homes already tied to another HEMS','%',1],['swm','Stadtwerk keeps of our revenue','%',1],['cann','Flex value drop per million flex-ready homes','%',1],['churn','Customers who cancel per year','%',1],['sec','Costs'],['onb','One-off integration per new partner','€'],['opx','Running cost per customer home','€ / year']];
+  const STRESS={},COST=new Set(['onb','opx']);
+  const BCG={30:350,35:1250},BCGN=10000000,FEE=25,SN3={lo:'Low',mid:'Mid',hi:'High'};
+  let MS=null;try{MS=JSON.parse(localStorage.getItem('pvMarket3')||'null')}catch(e){}
+  if(!MS||!MS.p)MS={s:'mid',y:2035,p:JSON.parse(JSON.stringify(MDEF))};
+  for(const k of ['lo','mid','hi']){MS.p[k]=MS.p[k]||{};for(const [q,v] of Object.entries(MDEF[k]))if(typeof MS.p[k][q]!=='number')MS.p[k][q]=v}
+  const msave=()=>{try{localStorage.setItem('pvMarket3',JSON.stringify(MS))}catch(e){}};
+  const run=p=>{const out=[];let pv=MB.pv,bat=MB.bat,cust=0,won=0,prt=0;for(let y=2026;y<=2035;y++){
+      if(y>2026){const pv0=pv,b0=bat;pv=pv0*(1-p.abg)+p.zub;bat=b0*(1-p.abg)+p.zub*p.att+p.ret*(pv0-b0)}
+      const ip=(a,b,c)=>y<=2030?a+(b-a)*(y-2026)/4:b+(c-b)*(y-2030)/5;
+      const im=ip(p.im26,p.im30,p.im35),ad=ip(p.ad26,p.ad30,p.ad35),bim=bat*im,hh=bim*ad,fx=(p.fx26+(p.fx35-p.fx26)*(y-2026)/9)*Math.max(0,1-p.cann*hh/1e6);
+      const val=p.fee*12+fx*p.shr,ptnHH=hh*MB.ptn*(1-p.lock),pt=y<=2030?p.p30*(y-2026)/4:p.p30+(p.p35-p.p30)*(y-2030)/5,w=Math.min(ptnHH,pt*p.cpp);
+      cust=cust*(1-p.churn)+Math.max(0,w-won);won=Math.max(won,w);const our=cust,keep=1-p.swm;
+      const np=Math.round(pt),newp=Math.max(0,np-prt);prt=Math.max(prt,np);const cOnb=newp*p.onb/1e6,cRun=our*p.opx/1e6,cost=cOnb+cRun,som=our*val*keep/1e6,feeR=our*p.fee*12*keep/1e6,flxR=our*fx*p.shr*keep/1e6;
+      out.push({y,pv,bat,bim,hh,fx,val,flex:hh*fx/1e6,plat:hh*val/1e6,ptnHH,sam:ptnHH*val/1e6,our,som,som25:our*(FEE*12+fx*p.shr)*keep/1e6,tam:pv*val/1e6,np,cost,cOnb,cRun,feeR,flxR,dbm:som-cost})}return out};
+  const meur=v=>{if(Math.abs(v)<.05)v=0;const sg=v<0?'−':'',a=Math.abs(v);return a>=100?`${sg}€${n0(a)} M`:`${sg}€${a.toFixed(1)} M`};
+  const mio2=v=>v>=1e6?`${(v/1e6).toFixed(1)} M`:n0(v);
+  const isPct=k=>!!MA.find(a=>a[0]===k)[3];
+  const TL={zub:'New PV systems a year',att:'New systems with battery',ret:'Battery retrofit a year',abg:'Removed a year',im26:'Smart meters 2026',im30:'Smart meters 2030',im35:'Smart meters 2035',ad26:'HEMS use 2026',ad30:'HEMS use 2030',ad35:'HEMS use 2035',fee:'Software fee a month',fx26:'Flex value 2026',fx35:'Flex value 2035',shr:'Platform share of flex value',p30:'Partners by 2030',p35:'Partners by 2035',cpp:'Customers per partner',lock:'Homes tied to another HEMS',swm:'Stadtwerk keeps',cann:'Flex value drop per M homes',churn:'Cancellations a year'};
+  const torFor=yi=>{const P0=MS.p[MS.s],s0=run(P0)[yi].som;
+    return MA.filter(a=>a[0]!=='sec'&&!COST.has(a[0])).map(a=>{const k=a[0],v=STRESS[k]||['lo','hi'].map(s=>MS.p[s][k]),o=v.map(x=>run({...P0,[k]:x})[yi].som);return{k,v,o,lo:Math.min(...o,s0),hi:Math.max(...o,s0)}})
+      .filter(t=>t.hi-t.lo>.005).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo))};
+  const GRP=(()=>{const g=[];for(const a of MA){if(a[0]==='sec')g.push({n:a[1],it:[]});else g[g.length-1].it.push(a)}return g})();
+  const fmtIn=(k,v)=>isPct(k)?+(v*100).toFixed(1)+' %':k==='zub'?n0(v/1000)+'k':{fee:'€'+v,fx26:'€'+v,fx35:'€'+v,onb:'€'+n0(v),opx:'€'+v}[k]||n0(v);
+  const gPrev=g=>{const p=MS.p[MS.s];return g.it.map(a=>(/^20\d\d$/.test(a[1])?a[1]+' ':'')+fmtIn(a[0],p[a[0]])).join(' · ')};
+  if(!Array.isArray(MS.open))MS.open=[];
+  const mkInputs=()=>{const p=MS.p[MS.s];$('mkAh').textContent=`Assumptions · ${SN3[MS.s]} scenario`;
+    $('mkA').innerHTML=GRP.map((g,i)=>`<details class="agrp" data-g="${i}" ${MS.open.includes(i)?'open':''}><summary><span>${g.n}<i class="dot" hidden></i></span><span class="pv"></span></summary><div class="abody">`+
+      g.it.map(a=>`<label class="ain" data-k="${a[0]}"><span style="color:var(--ink);font-size:13px">${a[1]}</span><input type="number" data-k="${a[0]}" step="${a[3]?0.5:({zub:10000,onb:5000,cpp:50,p30:5,p35:5}[a[0]]||1)}" value="${a[3]?+(p[a[0]]*100).toFixed(2):p[a[0]]}"><span>${a[2]}</span></label>`).join('')+'</div></details>').join('');
+    mkX();mkLev()};
+  const KL=[['p35','Stadtwerk partners by 2035',0,300,5],['cpp','Customer homes per partner',100,2000,50],['fee','Software fee per month',0,15,.5],['swm','Stadtwerk keeps of our revenue',0,.6,.05],['im35','Smart meters in battery homes 2035',.3,1,.05],['fx35','Flex value per home 2035 (€/year)',20,250,5],['churn','Customers who cancel per year',0,.2,.01]];
+  const klFmt=(k,v)=>isPct(k)?+(v*100).toFixed(1)+' %':(k==='p35'||k==='cpp')?n0(v):'€'+v;
+  const mkLev=()=>{const p=MS.p[MS.s];$('mkL').innerHTML=KL.map(([k,l,a,b,st])=>`<label class="kl"><span>${l}</span><b data-v="${k}">${klFmt(k,p[k])}</b><input type="range" data-kl="${k}" min="${a}" max="${b}" step="${st}" value="${p[k]}"><small><span>${klFmt(k,MS.p.lo[k])} Low</span><span>Mid ${klFmt(k,MS.p.mid[k])}</span><span>High ${klFmt(k,MS.p.hi[k])}</span></small></label>`).join('')};
+  $('mkL').addEventListener('input',e=>{const k=e.target.dataset.kl;if(!k)return;const v=parseFloat(e.target.value);MS.p[MS.s][k]=v;
+    $('mkL').querySelector(`[data-v="${k}"]`).textContent=klFmt(k,v);const inp=$('mkA').querySelector(`input[data-k="${k}"]`);if(inp)inp.value=isPct(k)?+(v*100).toFixed(2):v;mkUpd()});
+  const mkPrev=big=>{for(const d of $('mkA').querySelectorAll('details')){const g=GRP[+d.dataset.g];d.querySelector('.pv').textContent=gPrev(g);d.querySelector('.dot').hidden=!g.it.some(a=>big.has(a[0]))}};
+  const mkX=()=>{const all=MS.open.length===GRP.length;$('mkX').textContent=all?'Close all':'Open all'};
+  $('mkA').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details'))return;const i=+d.dataset.g;MS.open=MS.open.filter(x=>x!==i);if(d.open)MS.open.push(i);mkX();msave()},true);
+  $('mkX').addEventListener('click',()=>{const open=MS.open.length!==GRP.length;MS.open=open?GRP.map((g,i)=>i):[];for(const d of $('mkA').querySelectorAll('details'))d.open=open;mkX();msave()});
+  let mkData={};
+  const em=v=>v>=100?v.toFixed(0):v>=10?v.toFixed(1):v>=1?v.toFixed(1):v.toFixed(2);
+  const mkDraw=chart($('mkC'),(s,W,H)=>{const d=mkData[MS.s],m={l:8,r:8,t:28,b:22},w=W-m.l-m.r,h=H-m.t-m.b,mx=Math.max(...d.map(r=>r.som))*1.12||1;
+    const bw=w/10*.62,X=i=>m.l+w/10*(i+.5),Y=v=>m.t+h-v/mx*h;let o=`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#000"/>`;
+    d.forEach((r,i)=>{const x=X(i)-bw/2,yf=Y(r.feeR),yt=Y(r.som);
+      o+=`<rect x="${x}" y="${yf}" width="${bw}" height="${Y(0)-yf}" fill="#000"/><rect x="${x}" y="${yt}" width="${bw}" height="${Math.max(0,yf-yt)}" fill="#ffcf22"/>`;
+      if(r.som>=.05)o+=`<text x="${X(i)}" y="${yt-6}" text-anchor="middle" style="fill:#000;font-weight:500">${em(r.som)}</text>`;
+      if(W>420||i%3===0||i===9)o+=`<text x="${X(i)}" y="${H-5}" text-anchor="middle" style="${2026+i===MS.y?'fill:#000;font-weight:600':''}">${2026+i}</text>`;
+      o+=`<rect class="hit" data-i="${i}" x="${X(i)-w/20}" y="${m.t}" width="${w/10}" height="${h}" fill="transparent"/>`});
+    const a=d[4].som,z=d[9].som;if(a>0&&z>0){const cg=Math.pow(z/a,1/5)-1,x1=X(4),x2=X(9),y=m.t-14;
+      o+=`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="#8f8f8f" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="#8f8f8f"/></marker></defs>`+
+        `<rect x="${(x1+x2)/2-58}" y="${y-9}" width="116" height="18" fill="#fff"/><text x="${(x1+x2)/2}" y="${y+4}" text-anchor="middle" style="fill:#000">CAGR 2030–35: ${pc(cg)}</text>`}
+    s.innerHTML=o});
+  $('mkC').addEventListener('mousemove',e=>{const r=e.target.closest('.hit');if(!r)return hideTip();const i=+r.dataset.i,x=mkData[MS.s][i];showTip(e,`<b>${2026+i} · ${SN3[MS.s]}</b>Revenue ${meur(x.som)}: fee ${meur(x.feeR)}, flexibility ${meur(x.flxR)}<br>${n0(x.our)} customer homes · ${n0(x.np)} partners<br>`+['lo','mid','hi'].filter(k=>k!==MS.s).map(k=>`${SN3[k]}: ${meur(mkData[k][i].som)}`).join(' · '))});
+  $('mkC').addEventListener('mouseleave',hideTip);
+  /* waterfall: items {l, v, t:'tot'|'hl'|'neg'} */
+  const wfall=(s,W,H,it,fmt)=>{const nar=W<520,m={l:6,r:6,t:20,b:nar?52:40},w=W-m.l-m.r,h=H-m.t-m.b,n=it.length,mx=Math.max(...it.map(x=>x.v))*1.05||1;
+    const bw=w/n*.64,X=i=>m.l+w/n*(i+.5),Y=v=>m.t+h-v/mx*h;let o='',run=0;
+    it.forEach((x,i)=>{let y0,y1;if(x.t==='neg'){y0=run-x.v;y1=run;run=y0}else{y0=0;y1=x.v;run=x.v}
+      const fill=x.t==='hl'?'#ffcf22':x.t==='tot'?'#000':'#c9c9c4',top=Y(y1),ht=Math.max(1,Y(y0)-Y(y1));
+      o+=`<rect x="${X(i)-bw/2}" y="${top}" width="${bw}" height="${ht}" fill="${fill}"${x.t==='hl'?' stroke="#000" stroke-width="1"':''}/>`;
+      if(i<n-1){const yn=x.t==='neg'?Y(y0):Y(y1);o+=`<line x1="${X(i)+bw/2}" x2="${X(i+1)-bw/2}" y1="${yn}" y2="${yn}" stroke="#8f8f8f" stroke-dasharray="2 2"/>`}
+      o+=`<text x="${X(i)}" y="${top-5}" text-anchor="middle" style="fill:#000;${nar?'font-size:10px;':''}${x.t!=='neg'?'font-weight:600':''}">${x.t==='neg'?'−':''}${fmt(x.v)}</text>`;
+      const ws=x.l.split(' '),half=Math.ceil(ws.length/2),ln=nar?[ws[0],ws[1]||'',ws.slice(2).join(' ')]:[ws.length>2?ws.slice(0,half).join(' '):ws[0],ws.length>2?ws.slice(half).join(' '):(ws[1]||'')];
+      ln.forEach((t,j)=>{o+=`<text x="${X(i)}" y="${H-(ln.length-j)*12+1}" text-anchor="middle" style="${nar?'font-size:9.5px':''}">${t}</text>`})});
+    s.innerHTML=o};
+  let W1=[],W2=[];
+  const mkW1=chart($('mkW1'),(s,W,H)=>wfall(s,W,H,W1,v=>v>=1e6?(v/1e6).toFixed(1)+' M':v>=1e3?Math.round(v/1e3)+'k':n0(v)));
+  const mkW2=chart($('mkW2'),(s,W,H)=>wfall(s,W,H,W2,v=>v.toFixed(1)));
+  const mkUpd=()=>{for(const k of ['lo','mid','hi'])mkData[k]=run(MS.p[k]);const r=mkData[MS.s][MS.y-2026];
+    for(const b of $('mkS').children)b.setAttribute('aria-pressed',b.dataset.s===MS.s);$('mkY').value=MS.y;$('mkYv').textContent=MS.y;
+    $('mkT').textContent=`${SN3[MS.s]} scenario: ${mio2(r.hh)} flex-ready HEMS homes by ${MS.y}, a ${meur(r.plat)} platform market a year, ${meur(r.som)} of it ours`;
+    $('mkK').innerHTML=kpi('Flex-ready HEMS homes',(r.hh/1e6).toFixed(2),'million',`${pc(r.hh/r.pv)} of ${mio2(r.pv)} PV homes · BCG ${MS.y===2035?'10 M (all homes)':'n/a for 2030'}`)+
+      kpi('Platform market',r.plat>=100?n0(r.plat):r.plat.toFixed(1),'M€ / year',`€${n0(r.val)} per HEMS home a year`)+
+      kpi('Partner space (SAM)',r.sam>=100?n0(r.sam):r.sam.toFixed(1),'M€ / year',`${mio2(r.ptnHH)} HEMS homes in municipal and regional grids`)+
+      kpi('Our revenue (SOM)',r.som.toFixed(1),'M€ / year',`${n0(r.our)} customer homes · ${n0(r.np)} Stadtwerke partners · ${meur(r.dbm)} after onboarding and running costs`);
+    const F=[['PV homes 2–30 kWp (TAM)',r.pv],['with battery',r.bat],['with smart meter',r.bim],['using a HEMS (flex-ready)',r.hh],['in the partner space (SAM)',r.ptnHH],['our customers (SOM)',r.our]];
+    const lost=[['no battery',r.pv-r.bat],['no smart meter',r.bat-r.bim],['no HEMS',r.bim-r.hh],['in other grids',r.hh-r.ptnHH],['not won',r.ptnHH-r.our]];
+    W1=[{l:'PV homes',v:r.pv,t:'tot'},...lost.map(([l,v])=>({l,v,t:'neg'})),{l:'Our customers',v:r.our,t:'hl'}];
+    const bigL=[...lost].sort((a,b)=>b[1]-a[1])[0];
+    $('mkW1t').textContent=`Of ${mio2(r.pv)} PV homes, ${n0(r.our)} become our customers (${pc(r.our/r.pv,1)}); most are lost to “${bigL[0]}”`;
+    $('mkW1s').textContent=`Homes · ${SN3[MS.s]} scenario · ${MS.y}`;
+    const P0=MS.p[MS.s],yi=MS.y-2026,z={lock:0,cann:0,churn:0,swm:0};let acc={...P0,...z},prev=run(acc)[yi].som;const st=[];
+    for(const [k,l] of [['lock','tied to other HEMS'],['cann','lower flex value'],['churn','cancel- lations'],['swm','Stadtwerk cut']]){acc={...acc,[k]:P0[k]};const v=run(acc)[yi].som;if(prev-v>.005)st.push({l,v:prev-v,t:'neg'});prev=v}
+    const base=run({...P0,...z})[yi].som;
+    W2=[{l:st.length?'Revenue before reality check':'Our revenue',v:base,t:'tot'},...st,...(st.length?[{l:'Revenue after check',v:r.som,t:'tot'}]:[]),{l:'new partners',v:r.cOnb,t:'neg'},{l:'running costs',v:r.cRun,t:'neg'},{l:'After these costs',v:Math.max(0,r.dbm),t:'hl'}];
+    $('mkW2t').textContent=`${meur(r.som)} revenue leaves ${meur(r.dbm)} after onboarding ${n0(r.np)} Stadtwerk partners and running costs`+(st.length?`; the reality check removes ${meur(base-r.som)}`:'');
+    $('mkW2s').textContent=`M€ · ${SN3[MS.s]} scenario · ${MS.y}`;
+    const d=mkData[MS.s],r9=d[9];$('mkCt').textContent=`Our revenue grows to ${meur(r9.som)} by 2035; ${pc(r9.feeR/Math.max(1e-9,r9.som))} comes from the software fee, the rest from flexibility`;
+    $('mkCs').textContent=`M€ a year · ${SN3[MS.s]} scenario · 2035 range: Low ${meur(mkData.lo[9].som)}, High ${meur(mkData.hi[9].som)}`;
+    const C=[[2030,'lo'],[2030,'mid'],[2030,'hi'],[2035,'lo'],[2035,'mid'],[2035,'hi']];const g=(y,k)=>mkData[k][y-2026];
+    const RW=[['TAM: every PV home, if all used a HEMS',(y,k)=>meur(g(y,k).tam)],['Platform market: all flex-ready HEMS homes',(y,k)=>meur(g(y,k).plat)],['SAM: flex-ready homes in municipal and regional grids',(y,k)=>meur(g(y,k).sam)],['SOM: our revenue',(y,k)=>`<b style="font-weight:600">${meur(g(y,k).som)}</b>`],
+      ['SOM with a €25 monthly fee (working assumption)',(y,k)=>meur(g(y,k).som25)],['Stadtwerk partners',(y,k)=>n0(g(y,k).np)],['Costs: new partners + running cost per home',(y,k)=>meur(g(y,k).cost)],['Revenue after these costs',(y,k)=>`<b style="font-weight:600">${meur(g(y,k).dbm)}</b>`],['Flex pool gross (model)',(y,k)=>meur(g(y,k).flex)],['… as share of BCG flex pool',(y,k)=>pc(g(y,k).flex/BCG[y-2000])],['HEMS homes as share of BCG 2035 (10 M)',(y,k)=>y===2035?pc(g(y,k).hh/BCGN):'–']];
+    $('mkTab').innerHTML='<thead><tr><th></th>'+C.map(([y,k])=>`<th class="n" ${k===MS.s&&y===MS.y?'aria-sort="none" style="color:var(--ink)"':''}>${y} ${SN3[k]}</th>`).join('')+'</tr></thead><tbody>'+
+      RW.map(([l,f])=>`<tr><td>${l}</td>${C.map(([y,k])=>`<td class="n" style="${k===MS.s&&y===MS.y?'background:#fff8d9':''}">${f(y,k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+    /* sensitivity: each assumption at its Low and its High value, all others at the selected scenario */
+    const s0=r.som,mkTor=torFor(MS.y-2026);
+    const big=new Set(mkTor.slice(0,5).map(t=>t.k));for(const l of $('mkA').querySelectorAll('label.ain'))l.classList.toggle('big',big.has(l.dataset.k));mkPrev(big);
+    const x0=Math.min(...mkTor.map(t=>t.lo)),x1=Math.max(...mkTor.map(t=>t.hi)),XP=v=>(v-x0)/Math.max(1e-9,x1-x0)*100;
+    const fv=(k,v)=>isPct(k)?+(v*100).toFixed(1)+' %':k==='zub'?n0(v/1000)+'k':['p30','p35','cpp'].includes(k)?n0(v):'€'+v;
+    $('mkTr').textContent=`Our revenue ${MS.y} in M€ · each assumption from its Low to its High value`;
+    $('mkTo').innerHTML=`<div class="hd"><span>Assumption · Low → High</span><span></span><span class="v">range</span></div>`+mkTor.map(t=>`<div><span>${TL[t.k]} <span style="color:var(--grey);white-space:nowrap">${fv(t.k,t.v[0])} → ${fv(t.k,t.v[1])}</span></span><span class="tk"><i style="left:${XP(t.lo)}%;width:${Math.max(.6,XP(t.hi)-XP(t.lo))}%"></i><b style="left:${XP(s0)}%"></b></span><span class="v">${t.lo.toFixed(1)}–${t.hi.toFixed(1)}</span></div>`).join('');
+    const OWN=new Set(['p30','p35','cpp','fee','shr']),t2=mkTor.slice(0,2);
+    $('mkTn').innerHTML=`${t2.every(t=>OWN.has(t.k))?'Both are our own sales and pricing, not the market. ':''}Each bar sets one assumption to its Low and its High value and keeps all others at ${SN3[MS.s]}. Yellow line = ${SN3[MS.s]} result, ${meur(s0)}. Assumptions that are the same in all scenarios are left out.`;
+    $('mkTt').textContent=`What moves our revenue most: ${t2.map(t=>LV[t.k]||TL[t.k]).join(' and ')}`;
+    ovA();drvM();mkDraw();mkW1();mkW2();msave()};
+  $('mkS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MS.s=b.dataset.s;mkInputs();mkUpd()});
+  $('mkY').addEventListener('input',e=>{MS.y=+e.target.value;mkUpd()});
+  $('mkC').addEventListener('click',e=>{const r=e.target.closest('.hit');if(!r)return;MS.y=2026+(+r.dataset.i);mkUpd()});
+  $('mkA').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value);if(isNaN(v))return;MS.p[MS.s][k]=isPct(k)?v/100:v;const sl=$('mkL').querySelector(`[data-kl="${k}"]`);if(sl){sl.value=MS.p[MS.s][k];$('mkL').querySelector(`[data-v="${k}"]`).textContent=klFmt(k,MS.p[MS.s][k])}mkUpd()});
+  $('mkR').addEventListener('click',()=>{MS.p=JSON.parse(JSON.stringify(MDEF));mkInputs();mkUpd()});
+  /* overview answers: built from the retail split, the shortlist and the market model in its current state */
+  const LV={p35:'the number of Stadtwerk partners',p30:'partners by 2030',cpp:'customers per partner',fee:'the software fee',shr:'the platform share of flex value',fx35:'the flex value per home',ad35:'HEMS use',ad30:'HEMS use by 2030',im35:'the smart-meter rollout',im30:'smart meters by 2030',zub:'new PV',lock:'homes already tied to another HEMS',swm:'the Stadtwerk\'s cut',cann:'falling flex value',churn:'cancellations',att:'the battery attach rate',ret:'battery retrofits'};
+  const city=nm=>short(nm).replace(/^Stadtwerke\s+/,'').replace(/\s+Netz(e|service)?$/,'');
+  const t10=SL.slice(0,10).reduce((t,x)=>[t[0]+x.a,t[1]+x.b],[0,0]);
+  const ovA=()=>{const y9=k=>mkData[k][9],r=y9(MS.s),lv=torFor(9).slice(0,2).map(t=>LV[t.k]||TL[t.k]);
+    const G=Object.fromEntries(GS.map(x=>[x.g,x])),gp=g=>pc(G[g].a/T.a);
+    const ans=(q,a,d,href,l)=>`<div class="wc c4 ans"><h3>${q}</h3><p class="a">${a}</p><p class="note">${d}</p><a class="go" href="${href}">${l} →</a></div>`;
+    $('ovA').innerHTML=
+      ans('Which small grid operators are interesting?',`${SL.length} Stadtwerke fit the partner profile. ${esc(city(SL[0].nm))}, ${esc(city(SL[1].nm))} and ${esc(city(SL[2].nm))} lead.`,
+        `In the top ten, ${pc(t10[1]/t10[0])} of small PV systems have a battery, against ${pc(avgB)} in Germany. All ${SL.length} together hold ${n0(slT[1])} systems with a battery.`,'#shortlist','Partner ranking')+
+      ans('How do Vattenfall, EWE and the others split the market?',`By home turf. Each is default supplier where its group owns or runs the grid; outside it they compete for switchers.`,
+        `Share of small PV by grid area: E.ON ${gp('E.ON')}, EnBW ${gp('EnBW')}, EWE ${gp('EWE')}, Vattenfall ${gp('Vattenfall')}. The other ${gp('Municipal & regional')} sits with ${n0(G['Municipal & regional'].n)} municipal and regional operators.`,'#retail','Retail market')+
+      ans('How big can the white-label VPP get?',`${SN3[MS.s]} scenario: ${meur(r.som)} revenue a year by 2035, from ${n0(r.our)} homes`,
+        `Low ${meur(y9('lo').som)}, High ${meur(y9('hi').som)}. ${r.som<50?'Under €50 M a year: Mittelstand size by the IfM Bonn definition, which is explicitly in scope.':'Over €50 M a year: beyond Mittelstand size by the IfM Bonn definition.'} Biggest levers: ${lv.join(' and ')}.`,'#market','Market size')};
+  /* market size: drivers behind the VPP levers */
+  const drvM=()=>{const p=MS.p[MS.s];
+    const R=[['Solar peak law','since 25 Feb 2025: no pay at negative prices, 60 % feed-in cap without a control box','New systems with battery',pc(p.att)],
+      ['Smart-meter rollout','30 Jun 2026: 5.9 % of meter points, about 26 % of mandatory cases','Smart meters in battery homes 2026 → 2030 → 2035',`${pc(p.im26)} → ${pc(p.im30)} → ${pc(p.im35)}`],
+      ['MiSpeL ruling','since 1 Oct 2026 batteries may mix solar and grid power, so arbitrage pays','Flex value per home 2026 → 2035',`€${p.fx26} → €${p.fx35} / year`],
+      ['§14c EnWG','market-based grid flexibility; products still missing','Upside on top of the flex value','not in the model']];
+    $('mkD').innerHTML=`<div class="hd"><span>Driver · status</span><span></span><span>Lever in the model</span><span class="v" style="font-weight:400">${SN3[MS.s]} scenario</span></div>`+
+      R.map(r=>`<div><span><b>${r[0]}</b><small>${r[1]}</small></span><span class="arr">→</span><span>${r[2]}</span><span class="v"${r[3]==='not in the model'?' style="color:var(--grey);font-weight:400"':''}>${r[3]}</span></div>`).join('')};
+  mkInputs();mkUpd();
+
+  /* ---------- method ---------- */
+  const MT=[['Drivers and business models','HEMS_Geschäftsmodelle.xlsx: 12 regulatory and market drivers (status 30 Nov 2026) and 13 business ideas, each marked with the drivers it depends on and scored 1–5 by the team on revenue strength, growth speed, reachable market, capital efficiency and moat. The team took idea 1 (household VPP with revenue sharing, since reshaped as a white-label VPP for utilities with a monthly fee; scores not yet updated) and the building EMS for the housing industry forward. Harvey balls show the score out of 5.'],
+   ['Housing market','About 3,000 housing companies and cooperatives in the GdW manage about 6 million apartments, about 30 % of German rental housing (Haufe, Wohnungswirtschaft). Not yet part of the market model.'],
+   ['Source','Marktstammdatenregister (Bundesnetzagentur), full export of 1 October 2026, from the Market-Data folder.'],
+   ['Filter','Solar units with 2 to 30 kWp gross (module) power, status in operation. Counted per unit, not per address.'],
+   ['Excluded','38,221 units in planning, 28,595 shut down, and 216,189 balcony systems with exactly 2 kWp of modules. Balcony PV is no HEMS target.'],
+   ['Grid operator','Unit → location → grid connection point → grid operator. 4,075,364 systems are assigned directly.'],
+   ['Estimated operator','377,088 systems (8.5 %) have no connection point yet, mostly 2025–26 systems the operator has not checked. They go to the operator with the most systems in their municipality (else postcode). Column "Grid operator estimated" shows the share.'],
+   ['State','Location of the system. An operator\'s numbers for a state count only its systems in that state.'],
+   ['Battery','A battery in operation at the same MaStR location, or a battery of the same owner in the same postcode. Some operators register batteries under a separate location: for Netze BW the location match alone gives 18 %, with the owner match 54 %.'],
+   ['Cross-check','Battery share in Germany: 40.5 % by location only, 57.9 % with owner match (used), 47.7 % by the owner\'s own answer "battery at the same site".'],
+   ['Owner group','E.ON: the grid operators named in E.ON\'s joint statements (Avacon, Bayernwerk, E.DIS, LEW, MITNETZ, SH Netz, Syna, Westnetz, plus energis and NEW Netz). EnBW: Netze BW, Netze ODR, Netzgesellschaft Düsseldorf. EWE: EWE NETZ and wesernetz (swb). Vattenfall: Berlin and Hamburg, where it is default supplier. Joint ventures with municipalities count as municipal and regional.'],
+   ['Stadtwerke filter','By name only ("Stadtwerk", "Gemeindewerk").'],
+   ['Score','Percentile rank of each operator on each weighted criterion, within the current list and state, averaged by weight. Systems and systems with battery use a log scale.'],
+   ['Partner shortlist','Preset "Flex partner" for all of Germany: operators outside E.ON, EnBW, EWE and Vattenfall, 1,000–20,000 small PV systems, "Stadtwerk" or "Gemeindewerk" in the name. Score weights: systems with battery 3, battery share 2, built since 2023 1, household share 1. The register does not say whether an operator runs its own IT.'],
+   ['Map','Outline and projection from the team\'s competitor map; state borders from deutschlandGeoJSON (GADM). Dots sit at the operator\'s head office, geocoded from the town name.'],
+   ['Retail figures','Bundesnetzagentur and Bundeskartellamt, Monitoringbericht 2025 (data for 2024); customer numbers from the sources linked in the table.'],
+   ['Market model','Chain per year: PV homes → with battery → with smart meter (iMSys) → using a price-optimising HEMS. Stock grows by new systems, battery attach rate and retrofits, minus removals. Smart-meter share, HEMS use and the number of Stadtwerk partners move linearly between 2026, 2030 and 2035. Our customers = partners × customer homes per partner, capped at the free flex-ready homes in the partner space; there is no percentage market share.'],
+   ['Sensitivity','"What moves our revenue": each assumption is set to its value in the Low and in the High scenario while all others keep the selected scenario. Bars show the resulting range of our revenue in the selected year; the five widest are marked yellow in the inputs.'],
+   ['Reality check and costs','Four reality-check inputs make the model more conservative and differ by scenario (Low strict, High mild). Homes tied to another HEMS shrink the partner space; the Stadtwerk\'s cut is taken off our revenue; the flex value falls with every million flex-ready homes; cancellations shrink our customer base each year. Costs: one-off integration per new Stadtwerk partner plus a running cost per customer home, shown as revenue after these costs. All values are team assumptions.'],
+   ['Market model sources','BCG "Energy Management Systems" (Nov 2025): flex pool €15 M (2025), €350 M (2030), €1,250 M (2035); about 0.5 M price-optimising HEMS (2025) and 10 M (2035). Bundesnetzagentur: 23.3 % of mandatory smart-meter cases equipped at end 2025; target over 90 % by end 2030 (ADAC). BSW: about 80 % of new home PV with battery (2025). Price research of the team\'s competitor page: software subscriptions €3–8 / month, Tibber Grid Rewards up to €150 / year; HEMS-Finder: €4–6 per home and month for Stadtwerke.'],
+   ['Files','MaStR_PV_2-30kWp_nach_Netzbetreiber.xlsx, MaStR_PV_2-30kWp_Netzbetreiber_x_Bundesland.csv, MaStR_PV_2-30kWp_Bundesland_x_Jahr.csv and HEMS_Marktgroesse_Szenarien.xlsx in the team\'s MaStR folder.']];
+  $('mth').innerHTML=MT.map(m=>`<dt>${m[0]}</dt><dd>${esc(m[1])}</dd>`).join('');
+
+  /* ---------- router ---------- */
+  const V=['overview','bm','operators','market','retail','method'];
+  const go=()=>{let h=location.hash.slice(1);if(h==='bavaria'){E.st='Bayern';setUI();upd();h='operators'}if(['finder','small'].includes(h))h='operators';if(/^bm-(vpp|ems)$/.test(h)){if(window.bmSet)window.bmSet(h.slice(3));h='bm'}
+    if(h==='shortlist'){const P=MODE.flex;E={...JSON.parse(JSON.stringify(E0)),mode:'flex',w:{...P.w},min:P.min,max:P.max,g:[...P.g],mu:P.mu};setUI();$('eWd').open=true;tE.reset();tE.setSort(0,1);upd();h='operators'}
+    const v=V.includes(h)?h:'overview';for(const x of V)$('v-'+x).hidden=x!==v;
+    for(const a of document.querySelectorAll('.wside a')){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}hideTip()};
+  addEventListener('hashchange',()=>{go();scrollTo(0,0)});go();
+}).catch(err=>{$('load').textContent='Could not load data: '+err.message});
+}
+</script>
+</body>
+</html>
