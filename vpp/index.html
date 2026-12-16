@@ -697,6 +697,77 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 @media(max-width:900px){.pf-io{grid-template-columns:1fr}.pf-dv{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.pf-dv small{grid-column:1/-1}}
 @media(max-width:700px){.pf-m .hm{display:none}.pf-bar{grid-template-columns:minmax(0,1fr) 56px}.pf-bar .trk{display:none}}
 .keys .pf-d{width:12px;height:12px}.keys .pf-d.x{width:auto;height:auto}
+
+/* Graphics: house diagram, example day, app and cockpit mock-ups */
+.pf-svg{display:block;width:100%;height:auto;position:static;overflow:visible;color:inherit}
+.pf-svg text{font-family:var(--sans)}
+.pf-svg .pf-t{font-size:12.5px;fill:#000}.pf-svg .pf-tm{font-size:11px;fill:#6e6e6e}
+.pf-svg .pf-tk{font-size:10px;fill:#8f8f8f;letter-spacing:.08em;font-weight:500}.pf-svg .pf-th{font-size:17px;font-weight:500;fill:#000;letter-spacing:-.01em}
+.pf-bdg circle{fill:#000}.pf-bdg text{fill:#fff;font-size:11px;font-weight:600;text-anchor:middle}
+.pf-scroll{overflow-x:auto}.pf-scroll>svg{min-width:760px}.pf-scroll.pf-s5>svg{min-width:520px}
+.pf-leg{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;counter-reset:pf}
+.pf-leg li{counter-increment:pf;display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:8px;font-size:12.5px;border-top:1px solid var(--wl);padding-top:8px}
+.pf-leg li::before{content:counter(pf);grid-row:span 2;width:20px;height:20px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.pf-leg b{font-weight:500}.pf-leg small{color:var(--muted);font-size:11.5px;grid-column:2}
+.pf-app{--pf-b:#ffcf22}
+.pf-app>input{position:absolute;opacity:0;pointer-events:none}
+.pf-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}
+.pf-chips label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--pl);padding:5px 10px;cursor:pointer;user-select:none}
+.pf-chips label i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pf-chips span{color:var(--muted);margin-left:auto}
+#pf-br1:checked~.pf-chips label[for=pf-br1],#pf-br2:checked~.pf-chips label[for=pf-br2],#pf-br3:checked~.pf-chips label[for=pf-br3]{border-color:#000;background:#000;color:#fff}
+.pf-app>input:focus-visible~.pf-chips{outline:2px solid #000;outline-offset:3px}
+#pf-br2:checked~.pf-phones{--pf-b:#0f766e}#pf-br3:checked~.pf-phones{--pf-b:#d9480f}
+.pf-brand::after{content:"Flex"}
+#pf-br2:checked~.pf-phones .pf-brand::after{content:"Utility A · Flex"}#pf-br3:checked~.pf-phones .pf-brand::after{content:"Utility B · Flex"}
+.pf-phones{display:flex;gap:36px;justify-content:center;overflow-x:auto;padding:10px 4px 6px;scroll-snap-type:x proximity}
+.pf-phones figure{margin:0;flex:none;display:grid;gap:10px;justify-items:center;scroll-snap-align:center}
+.pf-phones figcaption{font-size:12px;color:var(--muted);text-align:center;max-width:236px}.pf-phones figcaption b{color:#000;font-weight:500;margin-right:4px}
+.pf-ph{width:244px;background:#000;border-radius:34px;padding:7px}
+.pf-phones figure,.pf-scr{white-space:normal}
+.pf-scr{background:#fff;border-radius:28px;height:468px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;font-size:12px;line-height:1.35}
+.pf-scr small{color:var(--muted);font-size:11px}.pf-scr b{font-weight:500}
+.pf-sb{display:flex;justify-content:space-between;padding:10px 18px 2px;font-size:10.5px;font-weight:600}
+.pf-hd{display:flex;align-items:center;gap:8px;padding:8px 16px 10px;border-bottom:1px solid var(--wl);font-size:12.5px}
+.pf-logo{width:18px;height:18px;border-radius:5px;background:var(--pf-b);display:inline-block;flex:none}
+.pf-bd{padding:14px 16px;display:grid;gap:10px;align-content:start}
+.pf-big{font-size:38px;font-weight:300;letter-spacing:-.03em;line-height:1.05;margin-top:2px}.pf-big span{font-size:16px;color:var(--muted)}
+.pf-box{border:1px solid var(--wl);border-radius:12px;padding:10px 12px;display:grid;gap:5px}
+.pf-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pf-row u{font-size:11px;color:var(--muted);text-underline-offset:2px}
+.pf-bat{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.pf-bat i{display:block;height:100%;background:var(--pf-b)}
+.pf-foot{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.pf-tb{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--wl);font-size:10.5px;text-align:center;color:var(--grey)}
+.pf-tb span{padding:9px 0 12px;border-top:2px solid transparent;margin-top:-1px}.pf-tb .on{color:#000;font-weight:600;border-top-color:var(--pf-b)}
+.pf-steps{list-style:none;margin:0;padding:0;display:grid}
+.pf-steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--wl)}
+.pf-steps em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px;padding-top:1px}
+.pf-steps span{display:grid;gap:1px}.pf-steps li.nx b::after{content:"next";font-size:9.5px;font-weight:500;margin-left:6px;padding:0 5px;border:1px solid #000;border-radius:8px;vertical-align:1px}
+.pf-tg{width:36px;height:21px;border-radius:11px;background:var(--pf-b);position:relative;display:inline-block;flex:none}
+.pf-tg::after{content:"";position:absolute;right:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.pf-btn{border:1px solid #000;border-radius:12px;padding:10px;text-align:center;font-weight:500}
+.pf-sl{height:4px;border-radius:2px;background:var(--soft);position:relative;margin:6px 0 4px}
+.pf-sl i{position:absolute;left:0;top:0;height:100%;width:10%;background:var(--pf-b);border-radius:2px}
+.pf-sl::after{content:"";position:absolute;left:10%;top:-5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #000}
+.pf-ck{border:1.5px solid #000;border-radius:10px;overflow:hidden;background:#fff}
+.pf-ckb{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #000;font-size:12.5px}
+.pf-ckb i{width:9px;height:9px;border-radius:50%;background:var(--pl);display:inline-block}.pf-ckb i:nth-child(3){margin-right:8px}
+.pf-ckb b{font-weight:500}.pf-ckb span{color:var(--muted)}.pf-ckb em{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted);border:1px solid var(--pl);padding:1px 7px}
+.pf-ckk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--wl)}
+.pf-ckk>div{padding:14px 16px;display:grid;gap:3px;border-left:1px solid var(--wl);align-content:start}.pf-ckk>div:first-child{border-left:0}
+.pf-ckk small{font-size:11.5px;color:var(--muted)}.pf-ckk b{font-size:28px;font-weight:300;letter-spacing:-.03em;line-height:1.1}.pf-ckk span{font-size:11.5px;color:var(--muted)}
+.pf-ckk .y{background:#fff8dc}
+.pf-ck2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.pf-ck2>div{padding:14px 16px;min-width:0}.pf-ck2>div+div{border-left:1px solid var(--wl)}
+.pf-ckt{margin:0 0 8px;font-size:12.5px;font-weight:500}
+.pf-ckl{border-collapse:collapse;width:100%;font-size:12px}
+.pf-ckl td{padding:7px 8px 7px 0;border-top:1px solid var(--wl);white-space:nowrap}.pf-ckl td:nth-child(2){color:var(--muted)}.pf-ckl td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.pf-ckl td:last-child{white-space:normal}
+.pf-ckl i{display:inline-block;width:8px;height:8px;margin-right:6px;outline:1px solid #000}.pf-ckl .s1{background:var(--yellow)}.pf-ckl .s2{background:#fff}.pf-ckl .s3{background:#bdbdb8;outline-color:#8f8f8f}
+.pf-ckl .mo{color:var(--muted);font-size:11.5px}
+@media(max-width:1100px){.pf-leg{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-ck2{grid-template-columns:1fr}.pf-ck2>div+div{border-left:0;border-top:1px solid var(--wl)}.pf-ckk{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-ckk>div:nth-child(3){border-left:0}.pf-ckk>div:nth-child(n+3){border-top:1px solid var(--wl)}}
+@media(max-width:860px){.pf-phones{justify-content:flex-start;gap:20px}.pf-chips span{margin-left:0;flex-basis:100%}}
+@media(max-width:560px){.pf-leg{grid-template-columns:1fr}.pf-ckb span{display:none}}
 </style>
 </head>
 <body>
@@ -798,6 +869,110 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
       <div class="wtop s2" id="p-teile"><h2>Three parts, one product</h2>
         <p data-x>Built for one house so far; the utility side does not exist yet.</p></div>
       <div class="wgrid">
+        <div class="wc c12"><p class="at">The devices in the home stay as they are; what changes is who tells the battery when to charge</p>
+          <div class="pf-scroll"><svg class="pf-svg pf-haus" viewBox="0 104 1000 380" role="img" aria-label="A home with PV, inverter, battery, smart meter and app, connected to our planner, the utility cockpit and the grid operator">
+            <defs>
+              <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c99a00"/></marker>
+              <marker id="pf-ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker>
+              <marker id="pf-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f8f8f"/></marker>
+            </defs>
+            <!-- ground, grid pole -->
+            <line x1="0" y1="360" x2="490" y2="360" stroke="#bdbdb8"/>
+            <path d="M30 284V360M17 296H43M21 308H39" fill="none" stroke="#000" stroke-width="1.5"/>
+            <text x="30" y="274" text-anchor="middle" class="pf-tm">Grid</text>
+            <!-- house -->
+            <rect x="85" y="360" width="300" height="84" fill="#f4f4f4" stroke="#000" stroke-width="1.5"/>
+            <rect x="85" y="236" width="300" height="124" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <polygon points="66,236 112,128 358,128 404,236" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- PV -->
+            <polygon points="215,222 232,142 352,142 375,222" fill="#ffcf22" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M223.5 182H363.5M262 142L255 222M292 142L295 222M322 142L335 222" fill="none" stroke="#000" stroke-width=".9"/>
+            <!-- ground floor: window, phone -->
+            <rect x="112" y="262" width="58" height="52" fill="#fafaf8" stroke="#000" stroke-width="1.2"/>
+            <path d="M141 262V314M112 288H170" stroke="#000" stroke-width=".9"/>
+            <rect x="212" y="266" width="30" height="54" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <path d="M218 279H236" stroke="#000" stroke-width="2"/><path d="M218 286H230" stroke="#bdbdb8" stroke-width="2"/>
+            <rect x="218" y="298" width="18" height="6" fill="#ffcf22" stroke="#000" stroke-width=".8"/>
+            <!-- power lines -->
+            <path d="M337 222V378M276 402H312M30 360V436H337V426M126 436V426M144 402H152" fill="none" stroke="#000" stroke-width="1.5"/>
+            <!-- smart meter + control box -->
+            <rect x="108" y="376" width="36" height="50" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <circle cx="126" cy="392" r="8" fill="none" stroke="#000" stroke-width="1.2"/><path d="M126 392L131 387" stroke="#000" stroke-width="1.2"/>
+            <rect x="114" y="408" width="24" height="8" fill="#000"/>
+            <rect x="152" y="386" width="30" height="34" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <circle cx="161" cy="397" r="2.5" fill="#ffcf22" stroke="#000" stroke-width=".8"/><circle cx="173" cy="397" r="2.5" fill="#fff" stroke="#000" stroke-width=".8"/>
+            <path d="M159 409H175" stroke="#000" stroke-width="1.2"/>
+            <!-- battery -->
+            <rect x="212" y="372" width="64" height="58" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <rect x="220" y="380" width="48" height="9" fill="#fff" stroke="#000" stroke-width=".8"/>
+            <rect x="220" y="392" width="48" height="9" fill="#ffcf22" stroke="#000" stroke-width=".8"/>
+            <rect x="220" y="404" width="48" height="9" fill="#ffcf22" stroke="#000" stroke-width=".8"/>
+            <rect x="220" y="416" width="48" height="9" fill="#ffcf22" stroke="#000" stroke-width=".8"/>
+            <!-- inverter -->
+            <rect x="312" y="378" width="50" height="48" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <rect x="320" y="386" width="22" height="10" fill="#000"/><circle cx="351" cy="391" r="3" fill="#ffcf22" stroke="#000" stroke-width=".8"/>
+            <path d="M320 406H354M320 413H354" stroke="#bdbdb8" stroke-width="1.5"/>
+            <!-- later: wallbox, heat pump -->
+            <rect x="391" y="294" width="14" height="26" rx="2" fill="#fff" stroke="#8f8f8f" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <rect x="404" y="324" width="44" height="36" rx="3" fill="#fff" stroke="#8f8f8f" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <circle cx="426" cy="342" r="11" fill="none" stroke="#8f8f8f" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="412" y="303" class="pf-tm">Wallbox,</text><text x="412" y="316" class="pf-tm">heat pump: later</text>
+            <!-- data: planner to inverter and phone -->
+            <path d="M540 200H500V390H367" fill="none" stroke="#c99a00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#pf-ar)" marker-start="url(#pf-ar)"/>
+            <path d="M500 276H247" fill="none" stroke="#c99a00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#pf-ar)"/>
+            <text x="510" y="352" class="pf-tm">plan down,</text><text x="510" y="365" class="pf-tm">measurements up</text>
+            <!-- planner -->
+            <rect x="540" y="140" width="200" height="190" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <text x="556" y="166" class="pf-tk">OUR SERVICE</text>
+            <text x="556" y="190" class="pf-th">Planner</text>
+            <text x="556" y="210" class="pf-tm">One 48-hour plan per battery,</text><text x="556" y="224" class="pf-tm">new every day</text>
+            <g>
+              <rect x="556" y="240" width="6" height="12" fill="#f0f0ed"/><rect x="563.6" y="240" width="6" height="12" fill="#ffcf22"/><rect x="571.2" y="240" width="6" height="12" fill="#ffcf22"/><rect x="578.8" y="240" width="6" height="12" fill="#f0f0ed"/><rect x="586.4" y="240" width="6" height="12" fill="#f0f0ed"/>
+              <rect x="594" y="240" width="6" height="12" fill="#000"/><rect x="601.6" y="240" width="6" height="12" fill="#000"/><rect x="609.2" y="240" width="6" height="12" fill="#000"/><rect x="616.8" y="240" width="6" height="12" fill="#000"/><rect x="624.4" y="240" width="6" height="12" fill="#000"/><rect x="632" y="240" width="6" height="12" fill="#000"/>
+              <rect x="639.6" y="240" width="6" height="12" fill="#f0f0ed"/><rect x="647.2" y="240" width="6" height="12" fill="#f0f0ed"/><rect x="654.8" y="240" width="6" height="12" fill="#f0f0ed"/>
+              <rect x="662.4" y="240" width="6" height="12" fill="#000"/><rect x="670" y="240" width="6" height="12" fill="#000"/><rect x="677.6" y="240" width="6" height="12" fill="#000"/><rect x="685.2" y="240" width="6" height="12" fill="#000"/><rect x="692.8" y="240" width="6" height="12" fill="#000"/><rect x="700.4" y="240" width="6" height="12" fill="#000"/><rect x="708" y="240" width="6" height="12" fill="#000"/><rect x="715.6" y="240" width="6" height="12" fill="#000"/>
+            </g>
+            <rect x="556" y="270" width="8" height="8" fill="#ffcf22" stroke="#000" stroke-width=".8"/><text x="570" y="278" class="pf-tm">checked against device limits</text>
+            <rect x="556" y="290" width="8" height="8" fill="#ffcf22" stroke="#000" stroke-width=".8"/><text x="570" y="298" class="pf-tm">link lost: battery runs on its own</text>
+            <!-- cockpit -->
+            <path d="M740 200H796" fill="none" stroke="#c99a00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#pf-ar)"/>
+            <rect x="800" y="140" width="176" height="110" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <path d="M888 250V264M860 264H916" stroke="#000" stroke-width="1.5"/>
+            <text x="812" y="162" class="pf-tk">UTILITY</text>
+            <text x="812" y="184" class="pf-th">Cockpit</text>
+            <g fill="#d4d4cf"><rect x="812" y="222" width="9" height="16"/><rect x="825" y="216" width="9" height="22"/><rect x="838" y="226" width="9" height="12"/><rect x="851" y="210" width="9" height="28"/><rect x="864" y="218" width="9" height="20"/><rect x="877" y="204" width="9" height="34"/><rect x="890" y="212" width="9" height="26"/><rect x="903" y="220" width="9" height="18"/></g>
+            <rect x="916" y="198" width="9" height="40" fill="#ffcf22" stroke="#000" stroke-width=".8"/><rect x="929" y="208" width="9" height="30" fill="#d4d4cf"/><rect x="942" y="214" width="9" height="24" fill="#d4d4cf"/>
+            <!-- trader (later) -->
+            <path d="M740 310H796" fill="none" stroke="#8f8f8f" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#pf-ag)"/>
+            <rect x="800" y="290" width="176" height="40" rx="6" fill="#fff" stroke="#8f8f8f" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="812" y="307" class="pf-t" fill="#6e6e6e">Trader: later</text><text x="812" y="321" class="pf-tm">pool schedules for the market</text>
+            <!-- grid operator -->
+            <rect x="800" y="352" width="176" height="44" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+            <text x="812" y="371" class="pf-t">Grid operator</text><text x="812" y="386" class="pf-tm">§ 14a power limit, Pilot A</text>
+            <path d="M800 374H770V470H167V425" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="2 3" marker-end="url(#pf-ab)"/>
+            <text x="560" y="464" class="pf-tm">limit for the whole connection, through the smart meter gateway</text>
+            <!-- number badges -->
+            <g class="pf-bdg">
+              <circle cx="293" cy="126" r="10"/><text x="293" y="130">1</text>
+              <circle cx="362" cy="376" r="10"/><text x="362" y="380">2</text>
+              <circle cx="276" cy="370" r="10"/><text x="276" y="374">3</text>
+              <circle cx="184" cy="382" r="10"/><text x="184" y="386">4</text>
+              <circle cx="210" cy="264" r="10"/><text x="210" y="268">5</text>
+              <circle cx="740" cy="140" r="10"/><text x="740" y="144">6</text>
+              <circle cx="976" cy="140" r="10"/><text x="976" y="144">7</text>
+              <circle cx="976" cy="352" r="10"/><text x="976" y="356">8</text>
+            </g>
+          </svg></div>
+          <ol class="pf-leg">
+            <li><b>PV on the roof</b><small>untouched; we only forecast it</small></li>
+            <li><b>Inverter</b><small>takes our setpoint over its own interface or a partner's gateway</small></li>
+            <li><b>Battery</b><small>follows the plan; its own automatic mode is the fallback</small></li>
+            <li><b>Smart meter and control box</b><small>quarter-hour data out, grid operator's limit in</small></li>
+            <li><b>App</b><small>shows the plan and the euros, lets the household pause</small></li>
+            <li><b>Planner</b><small>price, grid fee and PV forecast in, battery plan out</small></li>
+            <li><b>Cockpit</b><small>adds the homes up into one pool for the utility</small></li>
+            <li><b>Grid operator</b><small>can cap the connection at any time (§ 14a)</small></li>
+          </ol></div>
         <div class="wc c4 pf-lay"><p class="h5x">In every home</p><p class="at">A planner that plans the battery 48 hours ahead</p>
           <ul><li>Plans against exchange price, grid-fee window and PV forecast</li><li>Checks every plan against device limits before it sends anything</li><li>If the link drops, the battery falls back to its own automatic mode</li></ul>
           <span class="pf-st b"><i></i>Built for one house, running in shadow mode</span></div>
@@ -807,6 +982,95 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
         <div class="wc c4 pf-lay"><p class="h5x">For the utility</p><p class="at">A cockpit for the pool: how much flexibility, what it earned</p>
           <ul><li>Homes, batteries and flexible kW, live and for tomorrow</li><li>€ per battery per year, the one figure the pilot must prove</li><li>Takes in grid signals, hands schedules to a trader later</li></ul>
           <span class="pf-st n"><i></i>To build</span></div>
+      </div>
+
+      <div class="wtop s2" id="p-tag"><h2>One grey November day in a home</h2>
+        <p data-x>An example home with 10 kWp PV and a 10 kWh battery, real prices of Monday 24 Nov 2025.</p></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">On automatic the battery sits empty; with a plan it fills at night for 17 ct and carries the home through the 50 ct evening</p>
+          <div class="keys"><span><i style="background:#f0f0ed;outline:1px solid #000"></i>battery level</span><span><i style="background:var(--yellow)"></i>charging</span><span><i style="background:#000"></i>discharging</span><span><i style="background:var(--yellow);height:4px"></i>low grid fee</span><span><i style="background:#000;height:4px"></i>high grid fee</span></div>
+          <div class="pf-scroll"><svg class="pf-svg" viewBox="0 0 920 318" role="img" aria-label="Example day: price per hour, battery level on automatic and with a plan"><text x="0" y="38" class="pf-t">Price to the home</text><text x="0" y="53" class="pf-tm">ct/kWh, with grid fee and tax</text><rect x="150.0" y="92.8" width="23.5" height="29.2" fill="#d4d4cf"/><rect x="150.0" y="126" width="23.5" height="4" fill="#ffcf22"/><rect x="176.5" y="93.3" width="23.5" height="28.7" fill="#d4d4cf"/><rect x="176.5" y="126" width="23.5" height="4" fill="#ffcf22"/><rect x="203.0" y="92.9" width="23.5" height="29.1" fill="#d4d4cf"/><rect x="203.0" y="126" width="23.5" height="4" fill="#ffcf22"/><rect x="229.5" y="92.6" width="23.5" height="29.4" fill="#d4d4cf"/><rect x="229.5" y="126" width="23.5" height="4" fill="#ffcf22"/><rect x="256.0" y="92.6" width="23.5" height="29.4" fill="#d4d4cf"/><rect x="256.0" y="126" width="23.5" height="4" fill="#ffcf22"/><rect x="282.5" y="77.8" width="23.5" height="44.2" fill="#d4d4cf"/><rect x="309.0" y="75.7" width="23.5" height="46.3" fill="#d4d4cf"/><rect x="335.5" y="72.8" width="23.5" height="49.2" fill="#d4d4cf"/><rect x="362.0" y="72.1" width="23.5" height="49.9" fill="#d4d4cf"/><rect x="388.5" y="71.6" width="23.5" height="50.4" fill="#d4d4cf"/><rect x="415.0" y="70.2" width="23.5" height="51.8" fill="#d4d4cf"/><rect x="441.5" y="68.0" width="23.5" height="54.0" fill="#d4d4cf"/><rect x="468.0" y="66.7" width="23.5" height="55.3" fill="#d4d4cf"/><rect x="494.5" y="63.5" width="23.5" height="58.5" fill="#d4d4cf"/><rect x="521.0" y="58.7" width="23.5" height="63.3" fill="#d4d4cf"/><rect x="547.5" y="54.2" width="23.5" height="67.8" fill="#d4d4cf"/><rect x="574.0" y="48.1" width="23.5" height="73.9" fill="#d4d4cf"/><rect x="600.5" y="35.5" width="23.5" height="86.5" fill="#d4d4cf"/><rect x="600.5" y="126" width="23.5" height="4" fill="#000"/><rect x="627.0" y="42.2" width="23.5" height="79.8" fill="#d4d4cf"/><rect x="627.0" y="126" width="23.5" height="4" fill="#000"/><rect x="653.5" y="50.8" width="23.5" height="71.2" fill="#d4d4cf"/><rect x="653.5" y="126" width="23.5" height="4" fill="#000"/><rect x="680.0" y="58.4" width="23.5" height="63.6" fill="#d4d4cf"/><rect x="680.0" y="126" width="23.5" height="4" fill="#000"/><rect x="706.5" y="66.5" width="23.5" height="55.5" fill="#d4d4cf"/><rect x="733.0" y="69.0" width="23.5" height="53.0" fill="#d4d4cf"/><rect x="759.5" y="72.6" width="23.5" height="49.4" fill="#d4d4cf"/><text x="612.2" y="30.5" text-anchor="middle" class="pf-t" font-weight="600">50 ct</text><text x="188.2" y="88.3" text-anchor="middle" class="pf-t" font-weight="600">17 ct</text><text x="0" y="168" class="pf-t">Battery on automatic</text><text x="0" y="183" class="pf-tm">as installed today</text><rect x="150" y="152" width="633.0" height="40" fill="#fafaf8"/><polygon points="150.0,192 150.0,192.0 176.5,192.0 203.0,192.0 229.5,192.0 256.0,192.0 282.5,192.0 309.0,192.0 335.5,192.0 362.0,192.0 388.5,192.0 415.0,192.0 441.5,192.0 468.0,190.9 494.5,189.9 521.0,189.2 547.5,189.7 574.0,190.7 600.5,192.0 627.0,192.0 653.5,192.0 680.0,192.0 706.5,192.0 733.0,192.0 759.5,192.0 786.0,192.0 786.0,192" fill="#f0f0ed"/><polyline points="150.0,192.0 176.5,192.0 203.0,192.0 229.5,192.0 256.0,192.0 282.5,192.0 309.0,192.0 335.5,192.0 362.0,192.0 388.5,192.0 415.0,192.0 441.5,192.0 468.0,190.9 494.5,189.9 521.0,189.2 547.5,189.7 574.0,190.7 600.5,192.0 627.0,192.0 653.5,192.0 680.0,192.0 706.5,192.0 733.0,192.0 759.5,192.0 786.0,192.0" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><rect x="150.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="176.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="203.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="229.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="256.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="282.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="309.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="335.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="362.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="388.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="415.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="441.5" y="197" width="23.5" height="7" fill="#ffcf22"/><rect x="468.0" y="197" width="23.5" height="7" fill="#ffcf22"/><rect x="494.5" y="197" width="23.5" height="7" fill="#ffcf22"/><rect x="521.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="547.5" y="197" width="23.5" height="7" fill="#000"/><rect x="574.0" y="197" width="23.5" height="7" fill="#000"/><rect x="600.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="627.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="653.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="680.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="706.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="733.0" y="197" width="23.5" height="7" fill="#f0f0ed"/><rect x="759.5" y="197" width="23.5" height="7" fill="#f0f0ed"/><text x="468.0" y="172" text-anchor="middle" class="pf-tm">stays almost empty: too little sun</text><text x="806.0" y="176" class="pf-t" font-size="19" font-weight="400">2.74 €</text><text x="806.0" y="200" class="pf-tm">8.2 kWh from grid</text><text x="0" y="240" class="pf-t" font-weight="600">Battery with a plan</text><text x="0" y="255" class="pf-tm">our planner</text><rect x="150" y="224" width="633.0" height="40" fill="#fafaf8"/><polygon points="150.0,264 150.0,254.7 176.5,254.7 203.0,235.7 229.5,224.0 256.0,224.0 282.5,224.0 309.0,225.0 335.5,226.8 362.0,229.2 388.5,231.7 415.0,233.4 441.5,233.8 468.0,232.8 494.5,231.8 521.0,231.0 547.5,231.5 574.0,232.6 600.5,234.0 627.0,236.7 653.5,240.1 680.0,244.0 706.5,247.6 733.0,250.5 759.5,252.7 786.0,254.2 786.0,264" fill="#f0f0ed"/><polyline points="150.0,254.7 176.5,254.7 203.0,235.7 229.5,224.0 256.0,224.0 282.5,224.0 309.0,225.0 335.5,226.8 362.0,229.2 388.5,231.7 415.0,233.4 441.5,233.8 468.0,232.8 494.5,231.8 521.0,231.0 547.5,231.5 574.0,232.6 600.5,234.0 627.0,236.7 653.5,240.1 680.0,244.0 706.5,247.6 733.0,250.5 759.5,252.7 786.0,254.2" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><rect x="150.0" y="269" width="23.5" height="7" fill="#f0f0ed"/><rect x="176.5" y="269" width="23.5" height="7" fill="#ffcf22"/><rect x="203.0" y="269" width="23.5" height="7" fill="#ffcf22"/><rect x="229.5" y="269" width="23.5" height="7" fill="#f0f0ed"/><rect x="256.0" y="269" width="23.5" height="7" fill="#f0f0ed"/><rect x="282.5" y="269" width="23.5" height="7" fill="#000"/><rect x="309.0" y="269" width="23.5" height="7" fill="#000"/><rect x="335.5" y="269" width="23.5" height="7" fill="#000"/><rect x="362.0" y="269" width="23.5" height="7" fill="#000"/><rect x="388.5" y="269" width="23.5" height="7" fill="#000"/><rect x="415.0" y="269" width="23.5" height="7" fill="#f0f0ed"/><rect x="441.5" y="269" width="23.5" height="7" fill="#ffcf22"/><rect x="468.0" y="269" width="23.5" height="7" fill="#ffcf22"/><rect x="494.5" y="269" width="23.5" height="7" fill="#ffcf22"/><rect x="521.0" y="269" width="23.5" height="7" fill="#f0f0ed"/><rect x="547.5" y="269" width="23.5" height="7" fill="#000"/><rect x="574.0" y="269" width="23.5" height="7" fill="#000"/><rect x="600.5" y="269" width="23.5" height="7" fill="#000"/><rect x="627.0" y="269" width="23.5" height="7" fill="#000"/><rect x="653.5" y="269" width="23.5" height="7" fill="#000"/><rect x="680.0" y="269" width="23.5" height="7" fill="#000"/><rect x="706.5" y="269" width="23.5" height="7" fill="#000"/><rect x="733.0" y="269" width="23.5" height="7" fill="#000"/><rect x="759.5" y="269" width="23.5" height="7" fill="#000"/><rect x="798.0" y="226" width="92" height="30" fill="#ffcf22"/><text x="806.0" y="248" class="pf-t" font-size="19" font-weight="600">1.53 €</text><text x="806.0" y="272" class="pf-tm">9.1 kWh from grid</text><text x="806.0" y="38" class="pf-tm">Cost of the day</text><text x="150.0" y="310" text-anchor="middle" class="pf-tm">00:00</text><text x="229.5" y="310" text-anchor="middle" class="pf-tm">03:00</text><text x="309.0" y="310" text-anchor="middle" class="pf-tm">06:00</text><text x="388.5" y="310" text-anchor="middle" class="pf-tm">09:00</text><text x="468.0" y="310" text-anchor="middle" class="pf-tm">12:00</text><text x="547.5" y="310" text-anchor="middle" class="pf-tm">15:00</text><text x="627.0" y="310" text-anchor="middle" class="pf-tm">18:00</text><text x="706.5" y="310" text-anchor="middle" class="pf-tm">21:00</text><text x="786.0" y="310" text-anchor="middle" class="pf-tm">00:00</text></svg></div>
+          <details class="xp"><summary>How this day was calculated</summary><p class="note">Hourly day-ahead price plus time-variable grid fee (module 3, low 00:00–05:00, high 17:00–21:00), levies and VAT. PV is measured production scaled to 10 kWp; household use is 12 kWh a day in a standard daily shape; the battery holds 10 kWh at 5 kW and 95 % efficiency each way; feed-in earns a fixed 7.86 ct. On automatic the battery only stores PV surplus. With a plan it may also charge from the grid, never feeds back into it, and knows the day's load and PV in advance. The day shown is a typical low-sun weekday of the two months calculated (59 days, October and November 2025). This is an example home, not a measured pilot.</p></details></div>
+        <div class="wc c4"><p class="at">That day</p>
+          <div class="proof"><b>−1.21 €</b><span>1.53 € instead of 2.74 €, by charging 8 kWh between 01:00 and 03:00</span></div></div>
+        <div class="wc c4"><p class="at">The whole month</p>
+          <div class="proof"><b>13 €</b><span>saved in November; 3 € in sunnier October</span></div></div>
+        <div class="wc c4"><p class="at">Where the value sits</p>
+          <p class="note">On sunny days the battery fills from the roof anyway and the plan changes almost nothing. The plan earns its money on grey days, so a pilot has to run through a winter.</p></div>
+      </div>
+
+      <div class="wtop s2" id="p-app"><h2>What the household sees</h2>
+        <p data-x>Three screens in the utility's colours. Pick a brand to see the same app re-skinned.</p></div>
+      <div class="wgrid">
+        <div class="wc c12 pf-app">
+          <input type="radio" name="pf-brand" id="pf-br1" checked><input type="radio" name="pf-brand" id="pf-br2"><input type="radio" name="pf-brand" id="pf-br3">
+          <div class="pf-chips"><label for="pf-br1"><i style="background:#ffcf22"></i>Our demo</label><label for="pf-br2"><i style="background:#0f766e"></i>Utility A</label><label for="pf-br3"><i style="background:#d9480f"></i>Utility B</label><span>Mock-up; figures from the example home above</span></div>
+          <div class="pf-phones">
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>07:30</span><span>Mon 24 Nov</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div><small>Saved in November so far</small><div class="pf-big">6.55 <span>€</span></div></div>
+                <div class="pf-box"><div class="pf-row"><b>Battery</b><b>87 %</b></div><div class="pf-bat"><i style="width:87%"></i></div><small>Charged 01:00–03:00 at 17 ct</small></div>
+                <div class="pf-box"><small>Tonight, 17:00–21:00</small><b>Your home runs on the battery</b><small>Grid price then: up to 50 ct</small></div>
+                <p class="pf-foot">Never more expensive than without the plan. Checked every year.</p>
+              </div>
+              <div class="pf-tb"><span class="on">Today</span><span>Plan</span><span>Control</span></div>
+            </div></div><figcaption><b>Today</b> one number, one status</figcaption></figure>
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>07:30</span><span>Mon 24 Nov</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div><small>Today's plan</small><div class="pf-row"><b>1.53 € today</b><small>without plan 2.74 €</small></div></div>
+                <svg class="pf-svg" viewBox="0 0 206 96" role="img" aria-label="Plan for the day"><rect x="0.0" y="36.2" width="7.1" height="15.8" fill="#d4d4cf"/><rect x="8.6" y="36.5" width="7.1" height="15.5" fill="#d4d4cf"/><rect x="17.2" y="36.2" width="7.1" height="15.8" fill="#d4d4cf"/><rect x="25.8" y="36.1" width="7.1" height="15.9" fill="#d4d4cf"/><rect x="34.3" y="36.0" width="7.1" height="16.0" fill="#d4d4cf"/><rect x="42.9" y="28.0" width="7.1" height="24.0" fill="#d4d4cf"/><rect x="51.5" y="26.9" width="7.1" height="25.1" fill="#d4d4cf"/><rect x="60.1" y="25.4" width="7.1" height="26.6" fill="#d4d4cf"/><rect x="68.7" y="25.0" width="7.1" height="27.0" fill="#d4d4cf"/><rect x="77.2" y="24.7" width="7.1" height="27.3" fill="#d4d4cf"/><rect x="85.8" y="23.9" width="7.1" height="28.1" fill="#d4d4cf"/><rect x="94.4" y="22.7" width="7.1" height="29.3" fill="#d4d4cf"/><rect x="103.0" y="22.1" width="7.1" height="29.9" fill="#d4d4cf"/><rect x="111.6" y="20.3" width="7.1" height="31.7" fill="#d4d4cf"/><rect x="120.2" y="17.7" width="7.1" height="34.3" fill="#d4d4cf"/><rect x="128.8" y="15.3" width="7.1" height="36.7" fill="#d4d4cf"/><rect x="137.3" y="11.9" width="7.1" height="40.1" fill="#d4d4cf"/><rect x="145.9" y="5.2" width="7.1" height="46.8" fill="#d4d4cf"/><rect x="154.5" y="8.8" width="7.1" height="43.2" fill="#d4d4cf"/><rect x="163.1" y="13.5" width="7.1" height="38.5" fill="#d4d4cf"/><rect x="171.7" y="17.6" width="7.1" height="34.4" fill="#d4d4cf"/><rect x="180.2" y="22.0" width="7.1" height="30.0" fill="#d4d4cf"/><rect x="188.8" y="23.3" width="7.1" height="28.7" fill="#d4d4cf"/><rect x="197.4" y="25.2" width="7.1" height="26.8" fill="#d4d4cf"/><rect x="0.0" y="58" width="7.1" height="9" fill="#f0f0ed"/><rect x="8.6" y="58" width="7.1" height="9" fill="var(--pf-b)"/><rect x="17.2" y="58" width="7.1" height="9" fill="var(--pf-b)"/><rect x="25.8" y="58" width="7.1" height="9" fill="#f0f0ed"/><rect x="34.3" y="58" width="7.1" height="9" fill="#f0f0ed"/><rect x="42.9" y="58" width="7.1" height="9" fill="#000"/><rect x="51.5" y="58" width="7.1" height="9" fill="#000"/><rect x="60.1" y="58" width="7.1" height="9" fill="#000"/><rect x="68.7" y="58" width="7.1" height="9" fill="#000"/><rect x="77.2" y="58" width="7.1" height="9" fill="#000"/><rect x="85.8" y="58" width="7.1" height="9" fill="#f0f0ed"/><rect x="94.4" y="58" width="7.1" height="9" fill="var(--pf-b)"/><rect x="103.0" y="58" width="7.1" height="9" fill="var(--pf-b)"/><rect x="111.6" y="58" width="7.1" height="9" fill="var(--pf-b)"/><rect x="120.2" y="58" width="7.1" height="9" fill="#f0f0ed"/><rect x="128.8" y="58" width="7.1" height="9" fill="#000"/><rect x="137.3" y="58" width="7.1" height="9" fill="#000"/><rect x="145.9" y="58" width="7.1" height="9" fill="#000"/><rect x="154.5" y="58" width="7.1" height="9" fill="#000"/><rect x="163.1" y="58" width="7.1" height="9" fill="#000"/><rect x="171.7" y="58" width="7.1" height="9" fill="#000"/><rect x="180.2" y="58" width="7.1" height="9" fill="#000"/><rect x="188.8" y="58" width="7.1" height="9" fill="#000"/><rect x="197.4" y="58" width="7.1" height="9" fill="#000"/><line x1="64.4" y1="0" x2="64.4" y2="70" stroke="#000" stroke-width="1"/><text x="67.4" y="8" font-size="8" fill="#000">now</text><text x="0.0" y="90" font-size="8" fill="#6e6e6e">00</text><text x="51.5" y="90" font-size="8" fill="#6e6e6e">06</text><text x="103.0" y="90" font-size="8" fill="#6e6e6e">12</text><text x="154.5" y="90" font-size="8" fill="#6e6e6e">18</text></svg>
+                <ul class="pf-steps">
+                  <li><em>01:00</em><span><b>Charged 8 kWh from the grid</b><small>cheapest hours, 17 ct</small></span></li>
+                  <li><em>05:00</em><span><b>Home runs on the battery</b><small>all day, little sun expected</small></span></li>
+                  <li class="nx"><em>17:00</em><span><b>Evening peak covered</b><small>grid would cost 50 ct</small></span></li>
+                </ul>
+              </div>
+              <div class="pf-tb"><span>Today</span><span class="on">Plan</span><span>Control</span></div>
+            </div></div><figcaption><b>Plan</b> the day behind and ahead</figcaption></figure>
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>07:30</span><span>Mon 24 Nov</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div class="pf-box"><div class="pf-row"><b>Smart control</b><i class="pf-tg"></i></div><small>Off means the battery runs exactly as before.</small></div>
+                <div class="pf-btn">Pause until tomorrow</div>
+                <div class="pf-box"><div class="pf-row"><b>Backup reserve</b><b>10 %</b></div><div class="pf-sl"><i></i></div><small>Never used by the plan</small></div>
+                <div class="pf-box"><small>You allowed on 3 Nov</small><div class="pf-row"><span>Battery control</span><u>withdraw</u></div><div class="pf-row"><span>Meter data</span><u>withdraw</u></div></div>
+              </div>
+              <div class="pf-tb"><span>Today</span><span>Plan</span><span class="on">Control</span></div>
+            </div></div><figcaption><b>Control</b> pause and consent in one place</figcaption></figure>
+          </div></div>
+      </div>
+
+      <div class="wtop s2" id="p-cockpit"><h2>What the utility sees</h2>
+        <p data-x>The same day for a pool of 150 such homes.</p></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">The cockpit's first job: 150 batteries must not all charge in the same cheap hour</p>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>Utility A</b><span>Flex pool, Mon 24 Nov</span><em>Mock-up, example pool</em></div>
+            <div class="pf-ckk">
+              <div><small>Homes in the pool</small><b>150</b><span>148 on plan, 1 paused, 1 on automatic</span></div>
+              <div><small>Flexible power</small><b>0.75 MW</b><span>1.5 MWh of storage</span></div>
+              <div><small>Saved per battery, November</small><b>13 €</b><span>against the battery's automatic mode</span></div>
+              <div class="y"><small>Pool limit tonight</small><b>337 kW</b><span>2 kW per home, 00:00–05:00</span></div>
+            </div>
+            <div class="pf-ck2">
+              <div><p class="pf-ckt">Pool load from the grid, today</p><div class="pf-scroll pf-s5"><svg class="pf-svg" viewBox="0 0 640 232" role="img" aria-label="Pool load from the grid over the day"><line x1="44" y1="186.0" x2="624" y2="186.0" stroke="#e6e6e3"/><text x="38" y="189.5" text-anchor="end" class="pf-tm">0</text><line x1="44" y1="145.7" x2="624" y2="145.7" stroke="#e6e6e3"/><text x="38" y="149.2" text-anchor="end" class="pf-tm">200</text><line x1="44" y1="105.4" x2="624" y2="105.4" stroke="#e6e6e3"/><text x="38" y="108.9" text-anchor="end" class="pf-tm">400</text><line x1="44" y1="65.1" x2="624" y2="65.1" stroke="#e6e6e3"/><text x="38" y="68.6" text-anchor="end" class="pf-tm">600</text><line x1="44" y1="24.8" x2="624" y2="24.8" stroke="#e6e6e3"/><text x="38" y="28.3" text-anchor="end" class="pf-tm">800</text><text x="38" y="12" text-anchor="end" class="pf-tm">kW</text><polygon points="44.0,186.0 44.0,118.1 68.2,118.1 68.2,119.3 92.3,119.3 92.3,119.8 116.5,119.8 116.5,119.9 140.7,119.9 140.7,119.6 164.8,119.6 164.8,186.0 189.0,186.0 189.0,186.0 213.2,186.0 213.2,186.0 237.3,186.0 237.3,186.0 261.5,186.0 261.5,186.0 285.7,186.0 285.7,186.0 309.8,186.0 309.8,186.0 334.0,186.0 334.0,186.0 358.2,186.0 358.2,186.0 382.3,186.0 382.3,186.0 406.5,186.0 406.5,186.0 430.7,186.0 430.7,186.0 454.8,186.0 454.8,186.0 479.0,186.0 479.0,186.0 503.2,186.0 503.2,186.0 527.3,186.0 527.3,186.0 551.5,186.0 551.5,186.0 575.7,186.0 575.7,186.0 599.8,186.0 599.8,186.0 624.0,186.0 624.0,186.0" fill="#ffcf22" fill-opacity=".55"/><polyline points="44.0,118.1 68.2,118.1 68.2,119.3 92.3,119.3 92.3,119.8 116.5,119.8 116.5,119.9 140.7,119.9 140.7,119.6 164.8,119.6 164.8,186.0 189.0,186.0 189.0,186.0 213.2,186.0 213.2,186.0 237.3,186.0 237.3,186.0 261.5,186.0 261.5,186.0 285.7,186.0 285.7,186.0 309.8,186.0 309.8,186.0 334.0,186.0 334.0,186.0 358.2,186.0 358.2,186.0 382.3,186.0 382.3,186.0 406.5,186.0 406.5,186.0 430.7,186.0 430.7,186.0 454.8,186.0 454.8,186.0 479.0,186.0 479.0,186.0 503.2,186.0 503.2,186.0 527.3,186.0 527.3,186.0 551.5,186.0 551.5,186.0 575.7,186.0 575.7,186.0 599.8,186.0 599.8,186.0 624.0,186.0" fill="none" stroke="#000" stroke-width="1.6"/><polyline points="44.0,178.6 68.2,178.6 68.2,28.6 92.3,28.6 92.3,87.4 116.5,87.4 116.5,180.4 140.7,180.4 140.7,180.1 164.8,180.1 164.8,186.0 189.0,186.0 189.0,186.0 213.2,186.0 213.2,186.0 237.3,186.0 237.3,186.0 261.5,186.0 261.5,186.0 285.7,186.0 285.7,186.0 309.8,186.0 309.8,186.0 334.0,186.0 334.0,186.0 358.2,186.0 358.2,186.0 382.3,186.0 382.3,186.0 406.5,186.0 406.5,186.0 430.7,186.0 430.7,186.0 454.8,186.0 454.8,186.0 479.0,186.0 479.0,186.0 503.2,186.0 503.2,186.0 527.3,186.0 527.3,186.0 551.5,186.0 551.5,186.0 575.7,186.0 575.7,186.0 599.8,186.0 599.8,186.0 624.0,186.0" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/><polyline points="44.0,178.6 68.2,178.6 68.2,179.7 92.3,179.7 92.3,180.2 116.5,180.2 116.5,180.4 140.7,180.4 140.7,180.1 164.8,180.1 164.8,178.6 189.0,178.6 189.0,173.6 213.2,173.6 213.2,168.7 237.3,168.7 237.3,167.9 261.5,167.9 261.5,174.0 285.7,174.0 285.7,182.5 309.8,182.5 309.8,186.0 334.0,186.0 334.0,186.0 358.2,186.0 358.2,186.0 382.3,186.0 382.3,186.0 406.5,186.0 406.5,186.0 430.7,186.0 430.7,184.5 454.8,184.5 454.8,167.1 479.0,167.1 479.0,161.2 503.2,161.2 503.2,157.9 527.3,157.9 527.3,160.4 551.5,160.4 551.5,165.4 575.7,165.4 575.7,170.3 599.8,170.3 599.8,175.3 624.0,175.3" fill="none" stroke="#8f8f8f" stroke-width="1.4"/><text x="102.0" y="38.6" class="pf-t">781 kW if every battery charges in the cheapest hour</text><text x="172.1" y="111.1" class="pf-t" font-weight="600">337 kW with the pool limit</text><text x="44.0" y="204" text-anchor="middle" class="pf-tm">00:00</text><text x="116.5" y="204" text-anchor="middle" class="pf-tm">03:00</text><text x="189.0" y="204" text-anchor="middle" class="pf-tm">06:00</text><text x="261.5" y="204" text-anchor="middle" class="pf-tm">09:00</text><text x="334.0" y="204" text-anchor="middle" class="pf-tm">12:00</text><text x="406.5" y="204" text-anchor="middle" class="pf-tm">15:00</text><text x="479.0" y="204" text-anchor="middle" class="pf-tm">18:00</text><text x="551.5" y="204" text-anchor="middle" class="pf-tm">21:00</text><text x="624.0" y="204" text-anchor="middle" class="pf-tm">00:00</text><rect x="44" y="216" width="14" height="8" fill="#ffcf22" fill-opacity=".55" stroke="#000" stroke-width="1"/><text x="64" y="224" class="pf-tm">planned, with pool limit</text><line x1="214" y1="220" x2="232" y2="220" stroke="#000" stroke-width="1.2" stroke-dasharray="4 3"/><text x="238" y="224" class="pf-tm">planned, no limit</text><line x1="354" y1="220" x2="372" y2="220" stroke="#8f8f8f" stroke-width="1.4"/><text x="378" y="224" class="pf-tm">batteries on automatic</text></svg></div></div>
+              <div><p class="pf-ckt">Homes</p>
+                <table class="pf-ckl"><tbody>
+                  <tr><td>H-014</td><td>Fronius, BYD</td><td>87 %</td><td><i class="s1"></i>on plan</td></tr>
+                  <tr><td>H-027</td><td>Kostal, BYD</td><td>91 %</td><td><i class="s1"></i>on plan</td></tr>
+                  <tr><td>H-051</td><td>Huawei</td><td>84 %</td><td><i class="s1"></i>on plan</td></tr>
+                  <tr><td>H-063</td><td>Fronius, BYD</td><td>12 %</td><td><i class="s2"></i>paused by household</td></tr>
+                  <tr><td>H-102</td><td>Kostal, BYD</td><td>9 %</td><td><i class="s3"></i>no link, on automatic</td></tr>
+                  <tr><td colspan="4" class="mo">145 more</td></tr>
+                </tbody></table></div>
+            </div>
+          </div>
+          <p class="note">If every battery follows the same price, the pool draws 781 kW at 01:00. That is 5.6 times its evening peak on automatic (139 kW). Capping each home at 2 kW spreads the charging over the low-fee window and costs a home 0.50 € of its 13 € in November. This is why the grid operator belongs in Pilot A.</p></div>
       </div>
 
       <div class="wtop s2" id="p-profil"><h2>Core functions per customer profile</h2>
@@ -913,7 +1177,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
       <div class="wgrid">
         <div class="wc c3"><p class="at">The planner pays off</p>
           <div class="proof"><b>−65 %</b><span>energy cost of one house, replay Jan 2025 – May 2026 with known prices and weather</span></div>
-          <p class="note">A house with CHP and heat pump, so no typical pilot home. A battery-only replay is the next step.</p>
+          <p class="note">A house with CHP and heat pump, so no typical pilot home. A first battery-only example is above; the full-year replay is next.</p>
           <p class="src"><a href="../">Week 2</a></p></div>
         <div class="wc c3"><p class="at">It runs on real data</p>
           <div class="proof"><b>48 h</b><span>plan every day from live prices and weather, in shadow mode since late November</span></div>
@@ -928,7 +1192,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           <p class="note">Built as the Flexibility Manager; needs a backend and the utility's branding.</p>
           <p class="src"><a href="../flex/">Week 3</a></p></div>
         <div class="wc c12"><p class="at">Gaps before a pilot</p>
-          <div class="pm"><div><b>Pool and cockpit</b><small>No code yet for more than one home.</small><em>Build first</em></div><div><b>Device breadth</b><small>One battery brand, read-only; no EEBus, no cloud APIs.</small><em>Partner gateway</em></div><div><b>Battery-only proof</b><small>Our savings figure comes from a CHP house; a PV + battery replay is missing.</small><em>Next analysis</em></div></div></div>
+          <div class="pm"><div><b>Pool and cockpit</b><small>No code yet for more than one home.</small><em>Build first</em></div><div><b>Device breadth</b><small>One battery brand, read-only; no EEBus, no cloud APIs.</small><em>Partner gateway</em></div><div><b>Battery-only proof</b><small>Two autumn months of one example home are calculated; a full-year replay with real forecasts is missing.</small><em>Next analysis</em></div></div></div>
       </div>
 
       <div class="wtop s2" id="p-offen"><h2>Open questions</h2></div>
@@ -938,10 +1202,10 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
             <li>Which battery brands sit in the pilot areas? MaStR does not record the brand.</li>
             <li>Can Sungrow and SMA batteries be steered through official APIs? Ask the makers.</li>
             <li>What do gridX, Kiwigrid or the Energy Hub Alliance charge per home for a 100–200 home pilot?</li>
-            <li>Does a battery-only pool clear our 5 € floor once flexibility value is added? Needs the battery-only replay.</li>
+            <li>The example home saves 3 € in October and 13 € in November. Does the yearly average clear our 5 € floor? Needs the full-year replay.</li>
             <li>What does the ASEW HEMS specification require? It is not public.</li>
           </ul></details>
-          <details class="xp"><summary>Sources and method, Product &amp; features</summary><p class="note">Web research on 15 Dec 2026, primary sources first: BNetzA, VDE FNN, vendor pages and manuals; trade press only where marked (market shares, beegy). Our own status from the project's code and analyses (Weeks 1–4). Savings per device type from the Neon study as used on Target customers &amp; sales. Module list and MVP cut are our assessment.</p></details></div>
+          <details class="xp"><summary>Sources and method, Product &amp; features</summary><p class="note">Web research on 15 Dec 2026, primary sources first: BNetzA, VDE FNN, vendor pages and manuals; trade press only where marked (market shares, beegy). Our own status from the project's code and analyses (Weeks 1–4). The example day, the app figures and the pool view come from one calculation of an example home; its assumptions are listed under the day chart. Savings per device type from the Neon study as used on Target customers &amp; sales. Module list and MVP cut are our assessment.</p></details></div>
       </div>
     </section>
     <section class="view" id="v-wachstum" hidden>
