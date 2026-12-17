@@ -1015,6 +1015,11 @@ a.pf-f:hover .pf-fh b::after,a.pf-f:focus-visible .pf-fh b::after{color:#000}
 .pf-en tbody tr:not(.h) th,.pf-en tbody tr:not(.h) td{vertical-align:top;font-size:13px}
 .pf-en tbody tr:not(.h) td:last-child{font-weight:500}
 .pf-en .pf-fc{font-size:12px;padding:3px 8px 3px 10px}
+
+/* Mute pass 17 Dec 2026: step 3 "Market entry" lightly greyed out, it is context from Growth & competition, owned by another work package */
+.pf-mute{opacity:.5;filter:grayscale(1);transition:opacity .2s}
+.wgrid.pf-mute:hover{opacity:1;filter:none}
+.pf-nav button.pf-mute[aria-current]{opacity:.7}
 .pf-emb{display:block;width:100%;border:0;min-height:70vh}.pf-embl{margin:0;font-size:12px;color:var(--muted)}.pf-embl a{color:inherit}
 </style>
 </head>
@@ -1075,7 +1080,7 @@ a.pf-f:hover .pf-fh b::after,a.pf-f:focus-visible .pf-fh b::after{color:#000}
       <nav class="pf-nav" aria-label="Steps of the product pitch">
         <button type="button" data-go="p-profil"><b>1</b>Customers</button>
         <button type="button" data-go="p-features"><b>2</b>Features</button>
-        <button type="button" data-go="p-mvp"><b>3</b>Entry</button>
+        <button type="button" class="pf-mute" data-go="p-mvp"><b>3</b>Entry</button>
       </nav>
 
       <div class="wtop s2" id="p-profil"><h2><i class="pf-n">1</i>Customer segments</h2></div>
@@ -1141,8 +1146,8 @@ a.pf-f:hover .pf-fh b::after,a.pf-f:focus-visible .pf-fh b::after{color:#000}
           <div class="pf-lk"><a href="#demo"><b>All 12 feature views</b><em>Mock-ups →</em></a><a href="../flex/"><b>Flexibility Manager</b><em>Week 3 →</em></a></div></div>
       </div>
 
-      <div class="wtop s2" id="p-mvp"><h2><i class="pf-n">3</i>Market entry</h2></div>
-      <div class="wgrid">
+      <div class="wtop s2 pf-mute" id="p-mvp"><h2><i class="pf-n">3</i>Market entry</h2></div>
+      <div class="wgrid pf-mute">
         <div class="wc c12"><p class="at">No Stadtwerk lets untested software steer its customers' devices. We enter with one design partner and move to the next stage only when the previous one has delivered its proof.</p>
           <div class="tw"><table class="pf-sg pf-en">
             <thead><tr class="h"><th>Stage</th><td>Customer and partners</td><td>Features</td><td>What we learn</td><td>Next stage when</td></tr></thead>
