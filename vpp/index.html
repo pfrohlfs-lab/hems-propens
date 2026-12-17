@@ -881,6 +881,31 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
   .pf-kband.pf-kz .pf-cbt{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){.pf-kband.pf-kz .pf-cbt{grid-template-columns:1fr}}
+
+/* Customer pass 17 Dec 2026: page led by customers and needs; mock-ups moved to the view v-demo */
+.pf-kband{align-items:start}
+.pf-kband .pf-cbl{padding-top:3px}
+.pf-kn{display:grid;gap:9px}
+.pf-kn p{margin:0;font-size:13.5px;color:#333;line-height:1.45}.pf-kn p b{color:#000;font-weight:500}
+.pf-kl{margin-top:12px;border-top:1px solid #000;padding-top:7px}
+.pf-kl~.pf-nd{border-top:0}
+.pf-nd{display:grid;gap:4px;align-content:start;padding:2px 0 6px}
+.pf-nd>b{font-size:14px;font-weight:500}
+.pf-nd>p{margin:0 0 3px;font-size:12.5px;color:#333;line-height:1.4}
+.pf-nd.l>b,.pf-nd.x>b{color:#555;font-weight:400}.pf-nd.l>p,.pf-nd.x>p{color:var(--muted)}
+.pf-nd.x>b{color:#a3a39e}.pf-nd.x>p{color:#a3a39e}
+.pf-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #000;box-shadow:inset 4px 0 0 var(--yellow);background:#fff;padding:6px 9px 6px 13px;font-size:13px;font-weight:500}
+.pf-ft.l{border-style:dashed;border-color:#8f8f8f;box-shadow:none;padding-left:9px;font-weight:400;color:#555}
+.pf-lk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-lk a{display:grid;gap:3px;align-content:start;border:1px solid var(--pl);padding:10px 12px;color:#000;text-decoration:none;font-size:13.5px;white-space:normal}
+.pf-lk a:hover{border-color:#000}
+.pf-lk b{font-weight:500}.pf-lk small{color:var(--muted);font-size:11.5px;line-height:1.4}
+.pf-lk em{font-style:normal;font-size:11.5px;margin-top:4px;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.pf-lk{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-nd{padding-bottom:10px}}
+@media(max-width:560px){.pf-lk{grid-template-columns:1fr}}
+.pf-ft2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pf-kp{padding-bottom:10px}
+@media(max-width:1100px){.pf-ft2{grid-template-columns:1fr}}
 .pf-emb{display:block;width:100%;border:0;min-height:70vh}.pf-embl{margin:0;font-size:12px;color:var(--muted)}.pf-embl a{color:inherit}
 </style>
 </head>
@@ -936,24 +961,58 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 
     </section>
     <section class="view" id="v-produkt" hidden>
-      <div class="wtop"><h2>VPP in a box: households get an app in the utility's brand, the utility gets a cockpit for its battery pool, and our planner runs every battery in between.</h2>
-        <p>Twelve features in three parts. Seven of them make the MVP, which steers home batteries only.</p></div>
+      <div class="wtop"><h2>A white-label VPP for three kinds of power retailer: the same core for all, and on top the features each one's situation calls for.</h2>
+        <p>Who buys it, what each customer needs, what the product contains and what the first two pilots get.</p></div>
 
       <nav class="pf-nav" aria-label="Steps of the product pitch">
-        <button type="button" data-go="p-features"><b>1</b>Features</button>
+        <button type="button" data-go="p-profil"><b>1</b>Customers</button>
+        <button type="button" data-go="p-features"><b>2</b>Features</button>
+        <button type="button" data-go="p-mvp"><b>3</b>MVP</button>
         <i class="sep"></i>
-        <button type="button" data-go="p-tag"><b>2</b>One day</button>
-        <button type="button" data-go="p-app"><b>3</b>App</button>
-        <button type="button" data-go="p-cockpit"><b>4</b>Cockpit</button>
-        <i class="sep"></i>
-        <button type="button" data-go="p-profil"><b>5</b>Customers</button>
-        <button type="button" data-go="p-mvp"><b>6</b>MVP</button>
-        <i class="sep"></i>
-        <button type="button" data-go="p-stand"><b>7</b>Status</button>
+        <button type="button" data-go="p-stand"><b>4</b>Status</button>
         <span class="hint">← → steps through</span>
       </nav>
 
-      <div class="wtop s2" id="p-features"><h2><i class="pf-n">1</i>The product: three parts, twelve features</h2></div>
+      <div class="wtop s2" id="p-profil"><h2><i class="pf-n">1</i>Three customers, three needs</h2>
+        <p data-x>We sell to power retailers that offer a dynamic tariff and have no energy manager of their own. What each needs beyond that depends on whether it runs a grid.</p></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">One core for all three; purchasing and grid features where the customer needs them</p>
+          <div class="pf-kp">
+            <div class="pf-ch pf-ka"><small>Pilot A<em>core + purchasing + grid</em></small><b>Utility with its own grid</b><span>Supplier and grid operator in one house.</span></div>
+            <div class="pf-ch pf-kb"><small>Pilot B<em>core + purchasing</em></small><b>Utility, supplier only</b><span>Sells power in another operator's grid.</span></div>
+            <div class="pf-ch pf-kc"><small>After the utilities<em>core</em></small><b>Green retailer</b><span>Sells a dynamic tariff nationwide; runs no grid.</span></div>
+            <div class="pf-kband"><span class="pf-cbl">All three need</span>
+              <div class="pf-kn"><p><b>An offer for their battery homes under their own name.</b> A dynamic tariff only pays off when the battery follows the price by itself.</p>
+              <div class="pf-cbt core"><div><b>Home planner</b><small>battery plan on price and grid fee</small></div><div><b>Household app</b><small>in its brand: plan, saving, pause</small></div><div><b>Pool cockpit</b><small>the pool, with € per battery</small></div><div><b>Bonus report</b><small>per home, as a file for billing</small></div></div></div></div>
+            <div class="pf-lt pf-kl">Purchasing: who buys power for these homes</div>
+            <div class="pf-nd pf-ka"><b>Needs a forecast for tomorrow</b><p>Planned homes replace the standard load profile in purchasing.</p><div class="pf-ft"><span>Pool forecast for tomorrow</span><span class="pf-wn m">MVP</span></div></div>
+            <div class="pf-nd pf-kb"><b>Needs a forecast for tomorrow</b><p>Same need as Pilot A.</p><div class="pf-ft"><span>Pool forecast for tomorrow</span><span class="pf-wn m">MVP</span></div></div>
+            <div class="pf-nd l pf-kc"><b>Same need, later</b><p>After the two pilots.</p><div class="pf-ft l"><span>Pool forecast for tomorrow</span><span class="pf-wn l">later</span></div></div>
+            <div class="pf-lt pf-kl">Grid: who answers for the cables</div>
+            <div class="pf-nd pf-ka"><b>Needs a grid without a new peak</b><p>150 batteries on one price signal draw 781 kW in the cheapest hour, 337 kW with a limit per home. And it has to carry out § 14a limits.</p><div class="pf-ft2"><div class="pf-ft"><span>§ 14a control</span><span class="pf-wn m">MVP</span></div><div class="pf-ft l"><span>Grid schedules</span><span class="pf-wn l">later</span></div></div></div>
+            <div class="pf-nd l pf-kb"><b>Has to follow someone else's limit</b><p>The § 14a limit comes from another grid operator.</p><div class="pf-ft l"><span>§ 14a control</span><span class="pf-wn l">later</span></div></div>
+            <div class="pf-nd x pf-kc"><b>No grid, no grid need</b><p>Nothing to add on this side.</p></div>
+          </div>
+          <details class="xp"><summary>All nine rows with the reason for each</summary>
+          <div class="keys"><span><i class="pf-d c"></i>core, in the MVP</span><span><i class="pf-d l"></i>later</span><span><i class="pf-d x">–</i>not needed</span></div>
+          <div class="tw"><table class="pf-m"><thead><tr><th>Feature</th><th class="c">Utility with its own grid<br><small>Pilot A</small></th><th class="c">Utility, supplier only<br><small>Pilot B</small></th><th class="c">Green retailer<br><small>nationwide, no device control</small></th><th class="hm">Why</th></tr></thead><tbody>
+            <tr class="g"><td colspan="5">Household</td></tr>
+            <tr><td><b>Home planner</b><small>battery plan against price and grid fee</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The core of the product; works with any dynamic tariff.</td></tr>
+            <tr><td><b>Household app</b><small>in the customer's brand: plan, saving, pause, consent</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The household must see what it gets, or it will not opt in.</td></tr>
+            <tr><td><b>Heat pump, wallbox</b></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="hm">Larger saving per home, but more device work; second step.</td></tr>
+            <tr class="g"><td colspan="5">Utility</td></tr>
+            <tr><td><b>Pool cockpit</b><small>with € per battery</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The proof the pilot is bought for.</td></tr>
+            <tr><td><b>Pool forecast for tomorrow</b><small>for purchasing</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d l"></i></td><td class="hm">Planned homes replace the standard load profile in purchasing.</td></tr>
+            <tr><td><b>§ 14a control</b><small>one power limit per connection, via the control box</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d x">–</i></td><td class="hm">Required for new devices above 4.2 kW; Pilot A can test it in-house.</td></tr>
+            <tr><td><b>Schedules for the grid operator</b><small>each home's plan for tomorrow</small></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d x">–</i></td><td class="c"><i class="pf-d x">–</i></td><td class="hm">Only useful where the utility runs the grid.</td></tr>
+            <tr><td><b>Bonus report</b><small>settles the household bonus</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">Report first, link to billing later.</td></tr>
+            <tr><td><b>Market access</b><small>trading through a direct marketer</small></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="hm">Grid charging for the market waits for MiSpeL (step 3).</td></tr>
+          </tbody></table></div>
+          <p class="note">Pilot A and Pilot B follow the growth story (two pilots, 100–200 PV + battery homes each). The green retailer stands for the four retailers that offer a dynamic tariff but do not control devices themselves (Target customers &amp; sales). Small businesses with the same devices use the household functions unchanged.</p></details></div>
+      </div>
+
+      <div class="wtop s2" id="p-features"><h2><i class="pf-n">2</i>The product: three parts, twelve features</h2>
+        <p data-x>VPP in a box: a planner in every home, an app in the retailer's brand, a cockpit for the retailer.</p></div>
       <div class="wgrid">
         <div class="wc c12"><p class="at">Seven features make the MVP: five we build, two come from partners</p>
           <div class="keys"><span><span class="pf-wn m">MVP</span>both pilots, months 0–6</span><span><span class="pf-wn">Pilot A</span>the utility with its own grid</span><span><span class="pf-wn l">later</span>after the pilots</span><span class="pf-st b"><i></i>runs for one house</span><span class="pf-st p"><i></i>partly there</span><span class="pf-st n"><i></i>nothing yet</span></div>
@@ -984,7 +1043,100 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           <details class="xp"><summary>Benchmark: what competitors already list</summary><p class="note">gridX lists a white-label end-user app, an operator dashboard, an installer hub, an API, dynamic-tariff and § 14a module 3 optimisation, and trading on day-ahead, intraday and imbalance markets (<a href="https://www.gridx.ai/product" target="_blank" rel="noopener">gridX</a>). Zählerfreunde adds an admin portal for the utility and a tariff calculator for its website (<a href="https://www.zaehlerfreunde.de/white-label" target="_blank" rel="noopener">Zählerfreunde</a>). beegy stresses local control during internet outages and documented § 14a execution (<a href="https://www.pv-magazine.de/unternehmensmeldungen/plug-and-play-zum-gesetzeskonformen-hems/" target="_blank" rel="noopener">beegy</a>). Lumenaza sells the energy-industry back end: billing, balancing group, market communication, trading (<a href="https://www.lumenaza.de/en/saas-plattform/virtuelles-kraftwerk" target="_blank" rel="noopener">Lumenaza</a>). So app, utility dashboard, § 14a and dynamic tariff are table stakes; our edge has to be the plan view, € per battery and the small-utility fit.</p></details></div>
       </div>
 
-      <div class="wtop s2" id="p-tag"><h2><i class="pf-n">2</i>One grey November day in a home</h2>
+      <div class="wtop s2" id="p-mvp"><h2><i class="pf-n">3</i>The MVP for the two pilots</h2>
+        <p data-x>Months 0–6, 100–200 PV + battery homes per utility, one proof: € per battery per year.</p></div>
+      <div class="wgrid">
+        <div class="wc c12"><h3>From a battery in the basement to a figure for the utility <span class="r">one pilot home</span></h3>
+          <div class="flw f4"><div class="fls q0"><b>1</b><span>Connect</span><small>Consent in the app, installer enables external control once</small></div><div class="fls q1"><b>2</b><span>Plan</span><small>48-hour plan every day: charge in cheap and low-fee hours, keep the evening reserve</small></div><div class="fls q2"><b>3</b><span>Show</span><small>Household sees tomorrow and its euros; can pause</small></div><div class="fls q4"><b>4</b><span>Prove</span><small>Cockpit adds up € per battery and the pool forecast</small></div></div></div>
+        <div class="wc c7"><p class="at">In the MVP, and not yet</p>
+                    <div class="pf-io"><div class="in"><h4>In</h4><ul>
+            <li><b>Home batteries only</b><small>behind 2–3 inverter brands, or one partner gateway</small></li>
+            <li><b>Day-ahead price and grid-fee windows</b><small>the utility's dynamic tariff and module 3</small></li>
+            <li><b>App: plan, euros, pause</b><small>white-labelled, web first</small></li>
+            <li><b>Cockpit: pool, € per battery, forecast</b><small>for the utility's purchasing team</small></li>
+            <li><b>Monthly bonus report</b><small>as a file for billing</small></li></ul></div>
+          <div class="out"><h4>Not yet</h4><ul>
+            <li><b>Heat pump, wallbox</b><small>more saving, more device work</small></li>
+            <li><b>Intraday trading</b><small>needs a direct marketer and MiSpeL</small></li>
+            <li><b>§ 14c flexibility tenders</b><small>on hold until the regulator sets rules</small></li>
+            <li><b>Billing-system integration</b><small>first one in months 6–15</small></li>
+            <li><b>Own hardware</b><small>never: partner devices where a box is needed</small></li></ul></div></div>
+          <details class="xp"><summary>Which batteries we can reach: market share and control path per brand</summary>
+          <div class="pf-dv hd"><span>Brand</span><span>Share of 2025 capacity</span><span>Can a third party steer it?</span></div>
+          <div class="pf-dv"><span>BYD</span><div class="trk"><i style="width:82.5%"></i></div><small>Via the inverter in front of it</small></div>
+          <div class="pf-dv"><span>Sungrow</span><div class="trk"><i style="width:45%"></i></div><small>No public write API; reachable via gridX</small></div>
+          <div class="pf-dv"><span>Huawei</span><div class="trk"><i style="width:39%"></i></div><small>Cloud API for third-party dispatch</small></div>
+          <div class="pf-dv"><span>E3/DC</span><div class="trk"><i style="width:21.5%"></i></div><small>Through the Energy Hub Alliance pool</small></div>
+          <div class="pf-dv"><span>sonnen</span><div class="trk"><i style="width:16.5%"></i></div><small>Runs its own VPP: a competitor</small></div>
+          <p class="note">BYD 16.5 %, Sungrow 9.0 %, Huawei 7.8 %, E3/DC 4.3 %, sonnen 3.3 %; the top five hold just over 45 % of 2025 capacity. Fronius and Kostal inverters accept documented local battery setpoints; Huawei offers cloud dispatch. One connector per brand never covers the pool, so the MVP uses a partner gateway (gridX, Kiwigrid) or picks pilot homes by brand.</p>
+          <p class="src"><a href="https://www.pv-magazine.de/2026/06/26/strukturwandel-im-heimspeichermarkt-2025-marktanteile-der-hersteller-zeigen-hohe-dynamik/" target="_blank" rel="noopener">MaStR analysis, P3/RWTH via pv magazine</a>; <a href="https://manuals.fronius.com/html/4204102649/en-US.html" target="_blank" rel="noopener">Fronius</a>; <a href="https://documents.kostal.com/PLENTICORE-BI-G2/BA/en-GB/6683828387323147.html" target="_blank" rel="noopener">Kostal</a>; <a href="https://support.huawei.com/enterprise/en/doc/EDOC1100379184/7a471100/control-apis" target="_blank" rel="noopener">Huawei</a>; <a href="https://sonnengroup.com/press/europes-largest-vpp/" target="_blank" rel="noopener">sonnen</a></p></details>
+          <details class="xp"><summary>Three rules that shape the MVP</summary><ul class="note">
+            <li><b>§ 14a:</b> new heat pumps, wallboxes and battery charging above 4.2 kW must be controllable by the grid operator since 2024. With an energy manager the operator sets one limit for the whole connection; the signal comes through the smart meter gateway and a control box, to the manager via EEBus (<a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html" target="_blank" rel="noopener">BNetzA</a>; <a href="https://www.vde.com/de/fnn/aktuelles/neues-erweitertes-lastenheft-steuerbox-1-5-" target="_blank" rel="noopener">VDE FNN control box spec 1.5</a>).</li>
+            <li><b>MiSpeL:</b> until 30 Sep 2027, mixed grid and PV use of a home battery needs the grid and metering operator's consent, quarter-hour metering and, for EEG support, direct marketing. So the MVP earns from price and grid-fee windows; market trading is a later module (<a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261001_Mispel.html" target="_blank" rel="noopener">BNetzA, 1 Oct 2026</a>).</li>
+            <li><b>Smart meter:</b> every pilot home needs one, capped at 50 € a year for a § 14a home plus 50 € for the control box. The supplier may use its data for tariff and § 14a by law; the app still asks before it steers (<a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/Metering/start.html" target="_blank" rel="noopener">BNetzA</a>; <a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/Vertragsarten/DynStromtarife/start.html" target="_blank" rel="noopener">dynamic tariffs</a>).</li>
+            <li>Timeline and risks: see Regulation &amp; risks.</li></ul></details></div>
+        <div class="wc c5"><p class="at">Batteries first: easiest to steer, but the tariff saving alone is small</p>
+          <p class="sub">Saving per home and month with smart control on a dynamic tariff (Neon for naturstrom, 2025)</p>
+          <div>
+            <div class="pf-bar y"><span><b>Battery</b> <small>MVP</small></span><div class="trk"><i style="width:16.7%"></i></div><em>4.17 €</em></div>
+            <div class="pf-bar"><span>Heat pump <small>later</small></span><div class="trk"><i style="width:41.3%"></i></div><em>10.33 €</em></div>
+            <div class="pf-bar"><span>EV <small>later</small></span><div class="trk"><i style="width:54.7%"></i></div><em>13.67 €</em></div>
+            <div class="pf-bar"><span>Heat pump + EV <small>later</small></span><div class="trk"><i style="width:96%"></i></div><em>24 €</em></div>
+          </div>
+          <p class="note">So the pool has to earn from flexibility the utility can use, not from the tariff alone. That is why the cockpit reports € per battery, not € per home.</p></div>
+      </div>
+
+      <div class="wtop s2" id="p-stand"><h2><i class="pf-n">4</i>Where we stand, and where to see it</h2>
+        <p data-x>Everything built runs for one house; nothing yet for a pool of homes.</p></div>
+      <div class="wgrid">
+        <div class="wc c3"><p class="at">The planner pays off</p>
+          <div class="proof"><b>−65 %</b><span>energy cost of one house, replay Jan 2025 – May 2026 with known prices and weather</span></div>
+          <p class="note">A house with CHP and heat pump, so no typical pilot home. A first battery-only example is under <a href="#demo">How it looks</a>; the full-year replay is next.</p>
+          <p class="src"><a href="../">Week 2</a></p></div>
+        <div class="wc c3"><p class="at">It runs on real data</p>
+          <div class="proof"><b>48 h</b><span>plan every day from live prices and weather, in shadow mode since late November</span></div>
+          <p class="note">Plans and checks, but does not switch yet.</p>
+          <p class="src"><a href="../flex/">Week 3: Flexibility Manager</a></p></div>
+        <div class="wc c3"><p class="at">It fails safe</p>
+          <div class="proof"><b>21</b><span>commands a day on average, each only a change from the device's own automatic mode</span></div>
+          <p class="note">If our system stops, the house runs as before.</p>
+          <p class="src"><a href="../flex/">Week 3</a></p></div>
+        <div class="wc c3"><p class="at">The app exists</p>
+          <div class="proof"><b>3</b><span>levels of control: manual, copilot, autopilot</span></div>
+          <p class="note">Built as the Flexibility Manager; needs a backend and the utility's branding.</p>
+          <p class="src"><a href="../flex/">Week 3</a></p></div>
+        <div class="wc c12"><p class="at">How the product looks: shown before, linked here</p>
+          <div class="pf-lk"><a href="#demo"><b>One day in a home</b><small>the plan against the battery's own automatic mode, 1.21 € on a grey November day</small><em>Mock-up →</em></a><a href="#demo"><b>The app in a retailer's brand</b><small>three screens, re-skinned for two example utilities</small><em>Mock-up →</em></a><a href="#demo"><b>The pool cockpit</b><small>150 homes as one pool, with the pool limit</small><em>Mock-up →</em></a><a href="../flex/"><b>Flexibility Manager</b><small>the running single-house app and plan</small><em>Week 3 →</em></a></div></div>
+        <div class="wc c12"><p class="at">Gaps before a pilot</p>
+          <div class="pm"><div><b>Pool and cockpit</b><small>No code yet for more than one home.</small><em>Build first</em></div><div><b>Device breadth</b><small>One battery brand, read-only; no EEBus, no cloud APIs.</small><em>Partner gateway</em></div><div><b>Battery-only proof</b><small>Two autumn months of one example home; a full-year replay with real forecasts is missing.</small><em>Next analysis</em></div></div>
+          <details class="xp"><summary>Sources and method</summary><p class="note">Web research on 15 Dec 2026, primary sources first: BNetzA, VDE FNN, vendor pages and manuals; trade press only where marked (market shares, beegy). Our own status from the project's code and analyses (Weeks 1–4). The example day, the app figures and the pool view come from one calculation of an example home; its assumptions are listed under the day chart on How it looks. Savings per device type from the Neon study as used on Target customers &amp; sales. Module list and MVP cut are our assessment.</p></details></div>
+      </div>
+
+      <script>{
+        const sec=document.getElementById('v-produkt'),nav=sec.querySelector('.pf-nav'),head=document.querySelector('.head');
+        const bs=[...nav.querySelectorAll('button[data-go]')],ts=bs.map(b=>document.getElementById(b.dataset.go));
+        const off=()=>head&&getComputedStyle(head).position==='sticky'?head.offsetHeight:0;
+        const cur=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)return ts.length-1;
+          const y=off()+nav.offsetHeight+24;let k=-1;ts.forEach((t,i)=>{if(t.getBoundingClientRect().top<=y)k=i});return k};
+        let last=-2;const mark=()=>{if(sec.hidden)return;const k=cur();if(k===last)return;last=k;bs.forEach((b,i)=>{if(i===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+          if(k>=0&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:bs[k].offsetLeft-nav.offsetLeft-40,behavior:'smooth'})};
+        let aim=-1,aimT=0;const go=i=>{i=Math.max(-1,Math.min(i,ts.length-1));aim=i;aimT=Date.now();const t=ts[Math.max(0,i)];
+          scrollTo({top:i<0?0:t.getBoundingClientRect().top+scrollY-off()-nav.offsetHeight-10,behavior:'smooth'})};
+        const place=()=>{nav.style.top=off()+'px'};
+        bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+        addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>{place();mark()});addEventListener('hashchange',()=>setTimeout(()=>{place();mark()},0));
+        addEventListener('keydown',e=>{if(sec.hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+          if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
+          const k=Date.now()-aimT<1200?aim:cur();
+          if(e.key==='ArrowRight'){e.preventDefault();go(k+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(k-1)}});
+        place();mark();
+      }</script>
+    </section>
+    <section class="view" id="v-demo" hidden>
+      <div class="wtop"><h2>How it looks: one day in a home, the app and the cockpit</h2>
+        <p>Mock-ups for the white-label product, calculated for one example home. <a href="#produkt">← Back to Product &amp; features</a></p></div>
+
+      <div class="wtop s2" id="p-tag"><h2>One grey November day in a home</h2>
         <p data-x>An example home with 10 kWp PV and a 10 kWh battery, real prices of Monday 24 Nov 2025.</p></div>
       <div class="wgrid">
         <div class="wc c12"><p class="at">On automatic the battery sits empty; with a plan it fills at night for 17 ct and carries the home through the 50 ct evening</p>
@@ -999,7 +1151,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           <p class="note">The plan earns its money on grey days; on sunny days the roof fills the battery anyway. So a pilot has to run through a winter.</p></div>
       </div>
 
-      <div class="wtop s2" id="p-app"><h2><i class="pf-n">3</i>What the household sees</h2>
+      <div class="wtop s2" id="p-app"><h2>What the household sees</h2>
         <p data-x>The same day in the app. Pick a brand to see it re-skinned in a utility's colours.</p></div>
       <div class="wgrid">
         <div class="wc c12 pf-app">
@@ -1046,7 +1198,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           <div class="pf-pr"><div><b>Set and forget</b><small>one number for the month, one line for tomorrow</small></div><div><b>Never worse off</b><small>checked every year against the battery's own mode</small></div><div><b>Pause any time</b><small>one switch, no call to the utility</small></div><div><b>Details on request</b><small>the full plan for those who want it</small></div></div></div>
       </div>
 
-      <div class="wtop s2" id="p-cockpit"><h2><i class="pf-n">4</i>What the utility sees</h2>
+      <div class="wtop s2" id="p-cockpit"><h2>What the utility sees</h2>
         <p data-x>The same day for a pool of 150 such homes.</p></div>
       <div class="wgrid">
         <div class="wc c12"><p class="at">The cockpit's first job: 150 batteries must not all charge in the same cheap hour</p>
@@ -1074,135 +1226,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           <div class="pf-pr p3"><div><b>Grid: no new peak</b><small>781 kW if every battery follows the price, 337 kW with a limit of 2 kW per home</small></div><div><b>Purchasing: a forecast</b><small>planned homes replace the standard load profile for tomorrow</small></div><div><b>Management: one proof</b><small>€ per battery, against the battery's own mode</small></div></div>
           <details class="xp"><summary>What the limit costs a home</summary><p class="note">If every battery follows the same price, the pool draws 781 kW at 01:00. That is 5.6 times its evening peak on automatic (139 kW). Capping each home at 2 kW spreads the charging over the low-fee window and costs a home 0.50 € of its 13 € in November. This is why the grid operator belongs in Pilot A.</p></details></div>
       </div>
-
-      <div class="wtop s2" id="p-profil"><h2><i class="pf-n">5</i>Core functions per customer profile</h2>
-        <p data-x>Each customer gets only what it needs; the rest stays switched off.</p></div>
-      <div class="wgrid">
-        <div class="wc c12"><p class="at">Three customers, one core: only the grid side differs</p>
-          <div class="keys"><span><span class="pf-wn m">MVP</span>in the pilot, months 0–6</span><span><span class="pf-wn l">later</span>after the pilots</span><span><span class="pf-wn x">not needed</span>this customer has no use for it</span></div>
-          <div class="pf-kp">
-            <div class="pf-ch pf-ka"><small>Pilot A<em>core + 2 now, 1 later</em></small><b>Utility with its own grid</b><span>Sells power and runs the local grid. A new peak from the pool would land in its own grid.</span></div>
-            <div class="pf-ch pf-kb"><small>Pilot B<em>core + 1 now, 1 later</em></small><b>Utility, supplier only</b><span>Sells power; the grid belongs to another operator. It uses the pool for purchasing.</span></div>
-            <div class="pf-ch pf-kc"><small>After the utilities<em>core now, 1 later</em></small><b>Green retailer</b><span>Sells a dynamic tariff nationwide, but does not control devices itself.</span></div>
-            <div class="pf-kband"><span class="pf-cbl">The core<br>same for all three, in the MVP</span>
-              <div class="pf-cbt core"><div><b>Home planner</b><small>battery plan against price and grid fee</small></div><div><b>Household app</b><small>in the customer's brand: plan, saving, pause, consent</small></div><div><b>Pool cockpit</b><small>with € per battery</small></div><div><b>Bonus report</b><small>per household, export to billing</small></div></div></div>
-            <div class="pf-lt pf-kl">On top of the core: what differs</div>
-            <div class="pf-f pf-ka"><div class="pf-fh"><b>Pool forecast for tomorrow</b><span class="pf-wn m">MVP</span></div><p>Planned homes replace the standard load profile in purchasing.</p></div>
-            <div class="pf-f pf-kb"><div class="pf-fh"><b>Pool forecast for tomorrow</b><span class="pf-wn m">MVP</span></div><p>Planned homes replace the standard load profile in purchasing.</p></div>
-            <div class="pf-f l pf-kc"><div class="pf-fh"><b>Pool forecast for tomorrow</b><span class="pf-wn l">later</span></div><p>Same function, after the two pilots.</p></div>
-            <div class="pf-f pf-ka"><div class="pf-fh"><b>§ 14a control</b><span class="pf-wn m">MVP</span></div><p>One power limit per connection, via the control box; can be tested in-house.</p></div>
-            <div class="pf-f l pf-kb"><div class="pf-fh"><b>§ 14a control</b><span class="pf-wn l">later</span></div><p>The limit comes from another grid operator.</p></div>
-            <div class="pf-f x pf-kc"><div class="pf-fh"><b>§ 14a control</b><span class="pf-wn x">not needed</span></div></div>
-            <div class="pf-f l pf-ka"><div class="pf-fh"><b>Schedules for the grid operator</b><span class="pf-wn l">later</span></div><p>Each home's plan for tomorrow; only useful where the utility runs the grid.</p></div>
-            <div class="pf-f x pf-kb"><div class="pf-fh"><b>Schedules for the grid operator</b><span class="pf-wn x">not needed</span></div></div>
-            <div class="pf-f x pf-kc"><div class="pf-fh"><b>Schedules for the grid operator</b><span class="pf-wn x">not needed</span></div></div>
-            <div class="pf-kband pf-kz"><span class="pf-cbl">Later<br>for all three</span>
-              <div class="pf-cbt late"><div><b>Heat pump, wallbox</b><small>larger saving per home, more device work</small></div><div><b>Market access</b><small>trading through a direct marketer; waits for the MiSpeL rules</small></div></div></div>
-          </div>
-          <details class="xp"><summary>All nine rows with the reason for each</summary>
-          <div class="keys"><span><i class="pf-d c"></i>core, in the MVP</span><span><i class="pf-d l"></i>later</span><span><i class="pf-d x">–</i>not needed</span></div>
-          <div class="tw"><table class="pf-m"><thead><tr><th>Feature</th><th class="c">Utility with its own grid<br><small>Pilot A</small></th><th class="c">Utility, supplier only<br><small>Pilot B</small></th><th class="c">Green retailer<br><small>nationwide, no device control</small></th><th class="hm">Why</th></tr></thead><tbody>
-            <tr class="g"><td colspan="5">Household</td></tr>
-            <tr><td><b>Home planner</b><small>battery plan against price and grid fee</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The core of the product; works with any dynamic tariff.</td></tr>
-            <tr><td><b>Household app</b><small>in the customer's brand: plan, saving, pause, consent</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The household must see what it gets, or it will not opt in.</td></tr>
-            <tr><td><b>Heat pump, wallbox</b></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="hm">Larger saving per home, but more device work; second step.</td></tr>
-            <tr class="g"><td colspan="5">Utility</td></tr>
-            <tr><td><b>Pool cockpit</b><small>with € per battery</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The proof the pilot is bought for.</td></tr>
-            <tr><td><b>Pool forecast for tomorrow</b><small>for purchasing</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d l"></i></td><td class="hm">Planned homes replace the standard load profile in purchasing.</td></tr>
-            <tr><td><b>§ 14a control</b><small>one power limit per connection, via the control box</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d x">–</i></td><td class="hm">Required for new devices above 4.2 kW; Pilot A can test it in-house.</td></tr>
-            <tr><td><b>Schedules for the grid operator</b><small>each home's plan for tomorrow</small></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d x">–</i></td><td class="c"><i class="pf-d x">–</i></td><td class="hm">Only useful where the utility runs the grid.</td></tr>
-            <tr><td><b>Bonus report</b><small>settles the household bonus</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">Report first, link to billing later.</td></tr>
-            <tr><td><b>Market access</b><small>trading through a direct marketer</small></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="c"><i class="pf-d l"></i></td><td class="hm">Grid charging for the market waits for MiSpeL (step 6).</td></tr>
-          </tbody></table></div>
-          <p class="note">Pilot A and Pilot B follow the growth story (two pilots, 100–200 PV + battery homes each). The green retailer stands for the four retailers that offer a dynamic tariff but do not control devices themselves (Target customers &amp; sales). Small businesses with the same devices use the household functions unchanged.</p></details></div>
-      </div>
-
-      <div class="wtop s2" id="p-mvp"><h2><i class="pf-n">6</i>The MVP for the two pilots</h2>
-        <p data-x>Months 0–6, 100–200 PV + battery homes per utility, one proof: € per battery per year.</p></div>
-      <div class="wgrid">
-        <div class="wc c12"><h3>From a battery in the basement to a figure for the utility <span class="r">one pilot home</span></h3>
-          <div class="flw f4"><div class="fls q0"><b>1</b><span>Connect</span><small>Consent in the app, installer enables external control once</small></div><div class="fls q1"><b>2</b><span>Plan</span><small>48-hour plan every day: charge in cheap and low-fee hours, keep the evening reserve</small></div><div class="fls q2"><b>3</b><span>Show</span><small>Household sees tomorrow and its euros; can pause</small></div><div class="fls q4"><b>4</b><span>Prove</span><small>Cockpit adds up € per battery and the pool forecast</small></div></div></div>
-        <div class="wc c7"><p class="at">In the MVP, and not yet</p>
-                    <div class="pf-io"><div class="in"><h4>In</h4><ul>
-            <li><b>Home batteries only</b><small>behind 2–3 inverter brands, or one partner gateway</small></li>
-            <li><b>Day-ahead price and grid-fee windows</b><small>the utility's dynamic tariff and module 3</small></li>
-            <li><b>App: plan, euros, pause</b><small>white-labelled, web first</small></li>
-            <li><b>Cockpit: pool, € per battery, forecast</b><small>for the utility's purchasing team</small></li>
-            <li><b>Monthly bonus report</b><small>as a file for billing</small></li></ul></div>
-          <div class="out"><h4>Not yet</h4><ul>
-            <li><b>Heat pump, wallbox</b><small>more saving, more device work</small></li>
-            <li><b>Intraday trading</b><small>needs a direct marketer and MiSpeL</small></li>
-            <li><b>§ 14c flexibility tenders</b><small>on hold until the regulator sets rules</small></li>
-            <li><b>Billing-system integration</b><small>first one in months 6–15</small></li>
-            <li><b>Own hardware</b><small>never: partner devices where a box is needed</small></li></ul></div></div>
-          <details class="xp"><summary>Which batteries we can reach: market share and control path per brand</summary>
-          <div class="pf-dv hd"><span>Brand</span><span>Share of 2025 capacity</span><span>Can a third party steer it?</span></div>
-          <div class="pf-dv"><span>BYD</span><div class="trk"><i style="width:82.5%"></i></div><small>Via the inverter in front of it</small></div>
-          <div class="pf-dv"><span>Sungrow</span><div class="trk"><i style="width:45%"></i></div><small>No public write API; reachable via gridX</small></div>
-          <div class="pf-dv"><span>Huawei</span><div class="trk"><i style="width:39%"></i></div><small>Cloud API for third-party dispatch</small></div>
-          <div class="pf-dv"><span>E3/DC</span><div class="trk"><i style="width:21.5%"></i></div><small>Through the Energy Hub Alliance pool</small></div>
-          <div class="pf-dv"><span>sonnen</span><div class="trk"><i style="width:16.5%"></i></div><small>Runs its own VPP: a competitor</small></div>
-          <p class="note">BYD 16.5 %, Sungrow 9.0 %, Huawei 7.8 %, E3/DC 4.3 %, sonnen 3.3 %; the top five hold just over 45 % of 2025 capacity. Fronius and Kostal inverters accept documented local battery setpoints; Huawei offers cloud dispatch. One connector per brand never covers the pool, so the MVP uses a partner gateway (gridX, Kiwigrid) or picks pilot homes by brand.</p>
-          <p class="src"><a href="https://www.pv-magazine.de/2026/06/26/strukturwandel-im-heimspeichermarkt-2025-marktanteile-der-hersteller-zeigen-hohe-dynamik/" target="_blank" rel="noopener">MaStR analysis, P3/RWTH via pv magazine</a>; <a href="https://manuals.fronius.com/html/4204102649/en-US.html" target="_blank" rel="noopener">Fronius</a>; <a href="https://documents.kostal.com/PLENTICORE-BI-G2/BA/en-GB/6683828387323147.html" target="_blank" rel="noopener">Kostal</a>; <a href="https://support.huawei.com/enterprise/en/doc/EDOC1100379184/7a471100/control-apis" target="_blank" rel="noopener">Huawei</a>; <a href="https://sonnengroup.com/press/europes-largest-vpp/" target="_blank" rel="noopener">sonnen</a></p></details>
-          <details class="xp"><summary>Three rules that shape the MVP</summary><ul class="note">
-            <li><b>§ 14a:</b> new heat pumps, wallboxes and battery charging above 4.2 kW must be controllable by the grid operator since 2024. With an energy manager the operator sets one limit for the whole connection; the signal comes through the smart meter gateway and a control box, to the manager via EEBus (<a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html" target="_blank" rel="noopener">BNetzA</a>; <a href="https://www.vde.com/de/fnn/aktuelles/neues-erweitertes-lastenheft-steuerbox-1-5-" target="_blank" rel="noopener">VDE FNN control box spec 1.5</a>).</li>
-            <li><b>MiSpeL:</b> until 30 Sep 2027, mixed grid and PV use of a home battery needs the grid and metering operator's consent, quarter-hour metering and, for EEG support, direct marketing. So the MVP earns from price and grid-fee windows; market trading is a later module (<a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261001_Mispel.html" target="_blank" rel="noopener">BNetzA, 1 Oct 2026</a>).</li>
-            <li><b>Smart meter:</b> every pilot home needs one, capped at 50 € a year for a § 14a home plus 50 € for the control box. The supplier may use its data for tariff and § 14a by law; the app still asks before it steers (<a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/Metering/start.html" target="_blank" rel="noopener">BNetzA</a>; <a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/Vertragsarten/DynStromtarife/start.html" target="_blank" rel="noopener">dynamic tariffs</a>).</li>
-            <li>Timeline and risks: see Regulation &amp; risks.</li></ul></details></div>
-        <div class="wc c5"><p class="at">Batteries first: easiest to steer, but the tariff saving alone is small</p>
-          <p class="sub">Saving per home and month with smart control on a dynamic tariff (Neon for naturstrom, 2025)</p>
-          <div>
-            <div class="pf-bar y"><span><b>Battery</b> <small>MVP</small></span><div class="trk"><i style="width:16.7%"></i></div><em>4.17 €</em></div>
-            <div class="pf-bar"><span>Heat pump <small>later</small></span><div class="trk"><i style="width:41.3%"></i></div><em>10.33 €</em></div>
-            <div class="pf-bar"><span>EV <small>later</small></span><div class="trk"><i style="width:54.7%"></i></div><em>13.67 €</em></div>
-            <div class="pf-bar"><span>Heat pump + EV <small>later</small></span><div class="trk"><i style="width:96%"></i></div><em>24 €</em></div>
-          </div>
-          <p class="note">So the pool has to earn from flexibility the utility can use, not from the tariff alone. That is why the cockpit reports € per battery, not € per home.</p></div>
-      </div>
-
-      <div class="wtop s2" id="p-stand"><h2><i class="pf-n">7</i>Where we stand</h2>
-        <p data-x>Everything built runs for one house; nothing yet for a pool of homes.</p></div>
-      <div class="wgrid">
-        <div class="wc c3"><p class="at">The planner pays off</p>
-          <div class="proof"><b>−65 %</b><span>energy cost of one house, replay Jan 2025 – May 2026 with known prices and weather</span></div>
-          <p class="note">A house with CHP and heat pump, so no typical pilot home. A first battery-only example is above; the full-year replay is next.</p>
-          <p class="src"><a href="../">Week 2</a></p></div>
-        <div class="wc c3"><p class="at">It runs on real data</p>
-          <div class="proof"><b>48 h</b><span>plan every day from live prices and weather, in shadow mode since late November</span></div>
-          <p class="note">Plans and checks, but does not switch yet.</p>
-          <p class="src"><a href="../flex/">Week 3: Flexibility Manager</a></p></div>
-        <div class="wc c3"><p class="at">It fails safe</p>
-          <div class="proof"><b>21</b><span>commands a day on average, each only a change from the device's own automatic mode</span></div>
-          <p class="note">If our system stops, the house runs as before.</p>
-          <p class="src"><a href="../flex/">Week 3</a></p></div>
-        <div class="wc c3"><p class="at">The app exists</p>
-          <div class="proof"><b>3</b><span>levels of control: manual, copilot, autopilot</span></div>
-          <p class="note">Built as the Flexibility Manager; needs a backend and the utility's branding.</p>
-          <p class="src"><a href="../flex/">Week 3</a></p></div>
-        <div class="wc c12"><p class="at">Gaps before a pilot</p>
-          <div class="pm"><div><b>Pool and cockpit</b><small>No code yet for more than one home.</small><em>Build first</em></div><div><b>Device breadth</b><small>One battery brand, read-only; no EEBus, no cloud APIs.</small><em>Partner gateway</em></div><div><b>Battery-only proof</b><small>Two autumn months of one example home; a full-year replay with real forecasts is missing.</small><em>Next analysis</em></div></div>
-          <details class="xp"><summary>Sources and method</summary><p class="note">Web research on 15 Dec 2026, primary sources first: BNetzA, VDE FNN, vendor pages and manuals; trade press only where marked (market shares, beegy). Our own status from the project's code and analyses (Weeks 1–4). The example day, the app figures and the pool view come from one calculation of an example home; its assumptions are listed under the day chart. Savings per device type from the Neon study as used on Target customers &amp; sales. Module list and MVP cut are our assessment.</p></details></div>
-      </div>
-
-      <script>{
-        const sec=document.getElementById('v-produkt'),nav=sec.querySelector('.pf-nav'),head=document.querySelector('.head');
-        const bs=[...nav.querySelectorAll('button[data-go]')],ts=bs.map(b=>document.getElementById(b.dataset.go));
-        const off=()=>head&&getComputedStyle(head).position==='sticky'?head.offsetHeight:0;
-        const cur=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)return ts.length-1;
-          const y=off()+nav.offsetHeight+24;let k=-1;ts.forEach((t,i)=>{if(t.getBoundingClientRect().top<=y)k=i});return k};
-        let last=-2;const mark=()=>{if(sec.hidden)return;const k=cur();if(k===last)return;last=k;bs.forEach((b,i)=>{if(i===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-          if(k>=0&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:bs[k].offsetLeft-nav.offsetLeft-40,behavior:'smooth'})};
-        let aim=-1,aimT=0;const go=i=>{i=Math.max(-1,Math.min(i,ts.length-1));aim=i;aimT=Date.now();const t=ts[Math.max(0,i)];
-          scrollTo({top:i<0?0:t.getBoundingClientRect().top+scrollY-off()-nav.offsetHeight-10,behavior:'smooth'})};
-        const place=()=>{nav.style.top=off()+'px'};
-        bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
-        addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>{place();mark()});addEventListener('hashchange',()=>setTimeout(()=>{place();mark()},0));
-        addEventListener('keydown',e=>{if(sec.hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-          if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
-          const k=Date.now()-aimT<1200?aim:cur();
-          if(e.key==='ArrowRight'){e.preventDefault();go(k+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(k-1)}});
-        place();mark();
-      }</script>
+      <p class="note"><a href="#produkt">← Back to Product &amp; features</a></p>
     </section>
     <section class="view" id="v-wachstum" hidden>
       <iframe class="pf-emb" data-src="growth.html" title="Growth &amp; competition"></iframe>
@@ -1225,10 +1249,10 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 </div>
 <script>{
   const $=id=>document.getElementById(id);
-  const V=['vertrieb','produkt','wachstum','regulatorik','quellen'];
+  const V=['vertrieb','produkt','wachstum','regulatorik','quellen','demo'];
   const go=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'vertrieb';
     for(const x of V)$('v-'+x).hidden=x!==v;
-    for(const l of document.querySelectorAll('.wside a')){if(l.dataset.v===v)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}};
+    for(const l of document.querySelectorAll('.wside a')){if(l.dataset.v===(v==='demo'?'produkt':v))l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}};
 
   const IT=[{"d": -1, "dyn": 0, "hems": 0, "tr": 0}, {"d": -1, "dyn": 0, "hems": 0, "tr": 0}, {"d": -1, "dyn": 0, "hems": 0, "tr": 0}, {"d": -1, "dyn": 0, "hems": 0, "tr": 0}, {"d": -1, "dyn": 1, "hems": 0, "tr": 0}, {"d": -1, "dyn": 0, "hems": 0, "tr": 0}, {"d": -1, "dyn": 1, "hems": 0, "tr": 1}, {"d": -1, "dyn": 0, "hems": 0, "tr": 0}, {"d": -1, "dyn": 0, "hems": 0, "tr": 0}, {"d": -1, "dyn": 1, "hems": 0, "tr": 1}, {"d": 69.9, "dyn": 0, "hems": 1, "tr": 0}, {"d": 17.2, "dyn": 1, "hems": 0, "tr": 1}, {"d": 50.7, "dyn": 1, "hems": 0, "tr": 0}, {"d": 31.1, "dyn": 0, "hems": 0, "tr": 0}, {"d": 24.2, "dyn": 0, "hems": 0, "tr": 0}, {"d": 29.5, "dyn": 1, "hems": 0, "tr": 0}, {"d": 19.3, "dyn": 1, "hems": 0, "tr": 0}, {"d": 42.2, "dyn": 1, "hems": 0, "tr": 0}, {"d": 45.9, "dyn": 1, "hems": 0, "tr": 0}, {"d": 52.3, "dyn": 1, "hems": 0, "tr": 0}, {"d": 52.7, "dyn": 1, "hems": 0, "tr": 0}, {"d": 61.4, "dyn": 1, "hems": 0, "tr": 0}, {"d": 61.6, "dyn": 0, "hems": 0, "tr": 0}];
   const RT=[{"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 1}, {"dyn": 1, "hems": 0}, {"dyn": 1, "hems": 0}, {"dyn": 1, "hems": 0}, {"dyn": 1, "hems": 0}];
