@@ -958,6 +958,56 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 .pf-sg .pf-pl.x{text-align:left;width:auto}
 .pf-sg+details,.tw+details.xp{margin-top:10px}
 @media(max-width:560px){.pf-sg th,.pf-sg td{font-size:12.5px;padding-right:12px}.pf-sg tr.m th{font-size:18px}.pf-sg .pf-pl{width:74px}}
+
+/* Feature views (17 Dec 2026): each feature in step 2 links to its own design view, #demo-<feature> */
+a.pf-f{color:inherit;text-decoration:none}
+a.pf-f .pf-fh b::after{content:"→";display:inline-block;margin-left:7px;font-weight:400;color:#bdbdb8}
+a.pf-f:hover .pf-fh b{text-decoration:underline;text-underline-offset:3px}
+a.pf-f:hover .pf-fh b::after,a.pf-f:focus-visible .pf-fh b::after{color:#000}
+.pf-fv{display:grid;gap:22px}
+.pf-fv[hidden],.pf-ftop[hidden],.pf-fnav [hidden]{display:none}
+.wtop .pf-fvk{margin:0 0 8px;display:flex;gap:6px;align-items:center;font-size:11px;font-weight:500;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;max-width:none}
+.pf-fvk>span:first-child{margin-right:4px}
+.pf-fvk .pf-wn{text-transform:none;letter-spacing:0;font-weight:400}
+.pf-fnav{margin:-6px 0 -6px}
+.pf-fnav a,.pf-fnav button{font:inherit;font-size:12.5px;border:1px solid var(--pl);background:#fff;padding:5px 11px;color:#000;text-decoration:none;flex:none;cursor:pointer}
+.pf-fnav a:hover{border-color:#000}
+.pf-fnav .pf-fpos{font-size:12.5px;color:var(--muted);margin:0 4px 0 auto;font-variant-numeric:tabular-nums}
+.pf-ck1{padding:14px 16px;display:grid;gap:10px}
+.pf-ck .pf-steps li{grid-template-columns:52px minmax(0,1fr)}
+.pf-ck .pf-steps li:first-child{border-top:0}
+.pf-ck .pf-steps b{font-weight:500;font-size:13px}
+.pf-ck .pf-steps small{color:var(--muted);font-size:11.5px}
+.pf-ck .pf-steps em{font-size:11.5px}
+.pf-ckl.b2 td:nth-child(2){color:#000}
+.pf-wt{border-collapse:collapse;width:100%;font-size:12.5px}
+.pf-wt th{font-weight:400;color:var(--grey);font-size:12px;text-align:left;padding:10px 16px 8px;white-space:nowrap}
+.pf-wt td{padding:9px 16px;border-top:1px solid var(--wl);vertical-align:middle}
+.pf-wt .n{text-align:right;font-variant-numeric:tabular-nums}
+.pf-wt tr.sum td{border-top:1px solid #000;font-weight:500}
+.pf-wt tr.mo td{color:var(--muted);font-size:11.5px}
+.pf-sq{display:inline-block;width:8px;height:8px;margin-right:6px;outline:1px solid #000;background:#fff}
+.pf-sq.y{background:var(--yellow)}.pf-sq.g{background:#bdbdb8;outline-color:#8f8f8f}
+.pf-lns{gap:8px}
+.pf-ln{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;font-size:12.5px}
+.pf-ln>span{font-weight:500}
+.pf-lb{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));height:28px;background:var(--soft)}
+.pf-lb i{grid-row:1;font-style:normal;font-size:11px;display:flex;align-items:center;padding:0 6px;overflow:hidden;white-space:nowrap}
+.pf-lb i.y{background:var(--yellow);outline:1px solid #000;outline-offset:-1px}
+.pf-lb i.k{background:#000;color:#fff}
+.pf-lb i.o{background:#fff;outline:1px dashed #8f8f8f;outline-offset:-1px;color:#555}
+.pf-lb.pr{height:6px}
+.pf-lb.ax{background:none;height:auto;color:var(--muted)}.pf-lb.ax i{padding:0}
+.pf-inv{border:1px solid #000;background:#fff;padding:18px 20px 12px;display:grid;font-size:13px;max-width:560px}
+.pf-inv h4{margin:0;font-size:15px;font-weight:500}
+.pf-inv>small{color:var(--muted);font-size:11.5px;margin:2px 0 12px}
+.pf-inv>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 0;border-top:1px solid var(--wl)}
+.pf-inv em{font-style:normal;font-variant-numeric:tabular-nums}
+.pf-inv b{font-weight:500}
+.pf-inv>div.hl{background:#fff8dc;margin:0 -20px;padding:8px 20px}
+.pf-inv>div.sum{border-top:1px solid #000;font-weight:500}
+.pf-lk{grid-template-columns:repeat(2,minmax(0,280px))}
+@media(max-width:700px){.pf-ln{grid-template-columns:1fr;gap:3px}.pf-lb i{font-size:10px;padding:0 3px}.pf-fnav .pf-fall{display:none}.pf-lk{grid-template-columns:1fr}}
 .pf-emb{display:block;width:100%;border:0;min-height:70vh}.pf-embl{margin:0;font-size:12px;color:var(--muted)}.pf-embl a{color:inherit}
 </style>
 </head>
@@ -1023,7 +1073,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 
       <div class="wtop s2" id="p-profil"><h2><i class="pf-n">1</i>Customer segments</h2></div>
       <div class="wgrid">
-        <div class="wc c12"><p class="at">All three segments get the core in the MVP. The purchasing forecast starts with the two utilities; grid control applies only to the utility that operates a grid.</p>
+        <div class="wc c12"><p class="at">All three segments get the core in the MVP. The purchasing forecast starts with the two Stadtwerke; grid control applies only to the Stadtwerk with its own grid.</p>
           <div class="tw"><table class="pf-sg">
             <thead>
               <tr class="m"><th></th><th>Core</th><th>Purchasing</th><th>Grid</th></tr>
@@ -1032,14 +1082,14 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
             </thead>
             <tbody>
               <tr class="h"><th>Customer segment</th><td colspan="3">Included from</td></tr>
-              <tr><th><b>Utility with its own grid</b><small>Pilot A</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td></tr>
-              <tr><th><b>Utility, supplier only</b><small>Pilot B</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td><td><span class="pf-pl l">Later</span></td></tr>
+              <tr><th><b>Stadtwerk with grid</b><small>Pilot A</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td></tr>
+              <tr><th><b>Stadtwerk without grid</b><small>Pilot B</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td><td><span class="pf-pl l">Later</span></td></tr>
               <tr><th><b>Green retailer</b><small>Second segment</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td><span class="pf-pl l">Later</span></td><td><span class="pf-pl x">Not applicable</span></td></tr>
             </tbody>
           </table></div>
           <details class="xp"><summary>Rationale by feature</summary>
           <div class="keys"><span><i class="pf-d c"></i>core, in the MVP</span><span><i class="pf-d l"></i>later</span><span><i class="pf-d x">–</i>not needed</span></div>
-          <div class="tw"><table class="pf-m"><thead><tr><th>Feature</th><th class="c">Utility with its own grid<br><small>Pilot A</small></th><th class="c">Utility, supplier only<br><small>Pilot B</small></th><th class="c">Green retailer<br><small>nationwide, no device control</small></th><th class="hm">Why</th></tr></thead><tbody>
+          <div class="tw"><table class="pf-m"><thead><tr><th>Feature</th><th class="c">Stadtwerk with grid<br><small>Pilot A</small></th><th class="c">Stadtwerk without grid<br><small>Pilot B</small></th><th class="c">Green retailer<br><small>nationwide, no device control</small></th><th class="hm">Why</th></tr></thead><tbody>
             <tr class="g"><td colspan="5">Household</td></tr>
             <tr><td><b>Home planner</b><small>battery plan against price and grid fee</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The core of the product; works with any dynamic tariff.</td></tr>
             <tr><td><b>Household app</b><small>in the customer's brand: plan, saving, pause, consent</small></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="c"><i class="pf-d c"></i></td><td class="hm">The household must see what it gets, or it will not opt in.</td></tr>
@@ -1060,28 +1110,28 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
         <div class="wc c12"><p class="at">12 features in three components. 7 form the MVP: 5 built in-house, 2 sourced from partners.</p>
           <div class="pf-map">
             <div class="pf-col"><div class="pf-ch"><small>In every home</small><b>Planner</b></div>
-              <div class="pf-f"><div class="pf-fh"><b>Home planner</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>48-hour battery schedule on price, grid fee and PV forecast</p></div>
-              <div class="pf-f"><div class="pf-fh"><b>Price and grid-fee feed</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Spot price and time-variable grid fees per grid operator</p></div>
-              <div class="pf-f"><div class="pf-fh"><b>Device access</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn m">MVP</span></span></div><p>Reads and controls the battery via its inverter</p></div>
-              <div class="pf-f l"><div class="pf-fh"><b>Heat pump, wallbox</b><span class="pf-tg2"><span class="pf-wn l">Months 15–30</span></span></div><p>Additional devices in the same schedule</p></div>
+              <a class="pf-f" href="#demo-planner"><div class="pf-fh"><b>Home planner</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>48-hour battery schedule on price, grid fee and PV forecast</p></a>
+              <a class="pf-f" href="#demo-feed"><div class="pf-fh"><b>Price and grid-fee feed</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Spot price and time-variable grid fees per grid operator</p></a>
+              <a class="pf-f" href="#demo-device"><div class="pf-fh"><b>Device access</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn m">MVP</span></span></div><p>Reads and controls the battery via its inverter</p></a>
+              <a class="pf-f l" href="#demo-hpwb"><div class="pf-fh"><b>Heat pump, wallbox</b><span class="pf-tg2"><span class="pf-wn l">Months 15–30</span></span></div><p>Additional devices in the same schedule</p></a>
             </div>
             <div class="pf-col"><div class="pf-ch"><small>For the household</small><b>App</b></div>
-              <div class="pf-f"><div class="pf-fh"><b>Household app</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Schedule, savings, pause and consent in the retailer's brand</p></div>
-              <div class="pf-f"><div class="pf-fh"><b>Onboarding</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn m">MVP</span></span></div><p>Consent, device check, activation by the installer</p></div>
-              <div class="pf-f l"><div class="pf-fh"><b>CO2 report</b><span class="pf-tg2"><span class="pf-wn l">Option</span></span></div><p>Hourly CO2 credit for feed-in</p></div>
+              <a class="pf-f" href="#demo-app"><div class="pf-fh"><b>Household app</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Schedule, savings, pause and consent in the retailer's brand</p></a>
+              <a class="pf-f" href="#demo-onboarding"><div class="pf-fh"><b>Onboarding</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn m">MVP</span></span></div><p>Consent, device check, activation by the installer</p></a>
+              <a class="pf-f l" href="#demo-co2"><div class="pf-fh"><b>CO2 report</b><span class="pf-tg2"><span class="pf-wn l">Option</span></span></div><p>Hourly CO2 credit for feed-in</p></a>
             </div>
             <div class="pf-col"><div class="pf-ch"><small>For the retailer</small><b>Cockpit</b></div>
-              <div class="pf-f"><div class="pf-fh"><b>Pool cockpit</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Pool size, flexible kW, € per battery, next-day forecast</p></div>
-              <div class="pf-f"><div class="pf-fh"><b>Bonus report</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Monthly savings per home as a billing file</p></div>
-              <div class="pf-f"><div class="pf-fh"><b>§ 14a control</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn ">Pilot A</span></span></div><p>Distributes the grid operator's power limit across devices</p></div>
-              <div class="pf-f l"><div class="pf-fh"><b>Billing link</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn l">Months 6–15</span></span></div><p>Bonus and tariff into the billing system</p></div>
-              <div class="pf-f l"><div class="pf-fh"><b>Market access</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn l">2027+</span></span></div><p>Pool schedules to a direct marketer for intraday trading</p></div>
+              <a class="pf-f" href="#demo-cockpit"><div class="pf-fh"><b>Pool cockpit</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Pool size, flexible kW, € per battery, next-day forecast</p></a>
+              <a class="pf-f" href="#demo-bonus"><div class="pf-fh"><b>Bonus report</b><span class="pf-tg2"><span class="pf-wn m">MVP</span></span></div><p>Monthly savings per home as a billing file</p></a>
+              <a class="pf-f" href="#demo-p14a"><div class="pf-fh"><b>§ 14a control</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn ">Pilot A</span></span></div><p>Distributes the grid operator's power limit across devices</p></a>
+              <a class="pf-f l" href="#demo-billing"><div class="pf-fh"><b>Billing link</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn l">Months 6–15</span></span></div><p>Bonus and tariff into the billing system</p></a>
+              <a class="pf-f l" href="#demo-market"><div class="pf-fh"><b>Market access</b><span class="pf-tg2"><span class="pf-wn p">Partner</span><span class="pf-wn l">2027+</span></span></div><p>Pool schedules to a direct marketer for intraday trading</p></a>
             </div>
           </div>
           <p class="pf-edge"><b>Market standard:</b> app, utility dashboard, § 14a, dynamic tariff. <b>Differentiation:</b> schedule view, € per battery, fit for small utilities.</p>
           <details class="xp"><summary>Competitor benchmark</summary><p class="note">gridX lists a white-label end-user app, an operator dashboard, an installer hub, an API, dynamic-tariff and § 14a module 3 optimisation, and trading on day-ahead, intraday and imbalance markets (<a href="https://www.gridx.ai/product" target="_blank" rel="noopener">gridX</a>). Zählerfreunde adds an admin portal for the utility and a tariff calculator for its website (<a href="https://www.zaehlerfreunde.de/white-label" target="_blank" rel="noopener">Zählerfreunde</a>). beegy stresses local control during internet outages and documented § 14a execution (<a href="https://www.pv-magazine.de/unternehmensmeldungen/plug-and-play-zum-gesetzeskonformen-hems/" target="_blank" rel="noopener">beegy</a>). Lumenaza sells the energy-industry back end: billing, balancing group, market communication, trading (<a href="https://www.lumenaza.de/en/saas-plattform/virtuelles-kraftwerk" target="_blank" rel="noopener">Lumenaza</a>). So app, utility dashboard, § 14a and dynamic tariff are table stakes; our edge has to be the plan view, € per battery and the small-utility fit.</p></details></div>
         <div class="wc c12"><p class="at">Product visuals</p>
-          <div class="pf-lk"><a href="#demo"><b>Example day in a home</b><em>Mock-up →</em></a><a href="#demo"><b>App in a retailer's brand</b><em>Mock-up →</em></a><a href="#demo"><b>Pool cockpit</b><em>Mock-up →</em></a><a href="../flex/"><b>Flexibility Manager</b><em>Week 3 →</em></a></div></div>
+          <div class="pf-lk"><a href="#demo"><b>All 12 feature views</b><em>Mock-ups →</em></a><a href="../flex/"><b>Flexibility Manager</b><em>Week 3 →</em></a></div></div>
       </div>
 
       <div class="wtop s2" id="p-mvp"><h2><i class="pf-n">3</i>MVP scope</h2></div>
@@ -1138,7 +1188,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           scrollTo({top:i<0?0:t.getBoundingClientRect().top+scrollY-off()-nav.offsetHeight-10,behavior:'smooth'})};
         const place=()=>{nav.style.top=off()+'px'};
         bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
-        addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>{place();mark()});addEventListener('hashchange',()=>setTimeout(()=>{place();mark()},0));
+        addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>{place();mark()});let was=location.hash;addEventListener('hashchange',()=>{const von=was;was=location.hash;setTimeout(()=>{place();if(was==='#produkt'&&von.startsWith('#demo'))scrollTo({top:ts[1].getBoundingClientRect().top+scrollY-off()-nav.offsetHeight-10});mark()},0)});
         addEventListener('keydown',e=>{if(sec.hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
           if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
           const k=Date.now()-aimT<1200?aim:cur();
@@ -1148,10 +1198,12 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
     </section>
 
     <section class="view" id="v-demo" hidden>
-      <div class="wtop"><h2>How it looks: one day in a home, the app and the cockpit</h2>
-        <p>Mock-ups for the white-label product, calculated for one example home. <a href="#produkt">← Back to Product &amp; features</a></p></div>
+      <div class="wtop pf-ftop"><h2>Design views of the 12 features</h2></div>
 
-      <div class="wtop s2" id="p-tag"><h2>One grey November day in a home</h2>
+      <nav class="pf-nav pf-fnav" aria-label="Feature views"><a href="#produkt">← Product &amp; features</a><a href="#demo" class="pf-fall">All 12 features</a><span class="pf-fpos"></span><button type="button" data-d="-1">← Previous</button><button type="button" data-d="1">Next →</button></nav>
+
+      <div class="pf-fv" id="fv-planner">
+      <div class="wtop s2"><p class="pf-fvk"><span>Planner</span><span class="pf-wn m">MVP</span></p><h2>Home planner</h2>
         <p data-x>An example home with 10 kWp PV and a 10 kWh battery, real prices of Monday 24 Nov 2025.</p></div>
       <div class="wgrid">
         <div class="wc c12"><p class="at">On automatic the battery sits empty; with a plan it fills at night for 17 ct and carries the home through the 50 ct evening</p>
@@ -1165,8 +1217,74 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
         <div class="wc c4"><p class="at">Where the value sits</p>
           <p class="note">The plan earns its money on grey days; on sunny days the roof fills the battery anyway. So a pilot has to run through a winter.</p></div>
       </div>
+      </div>
 
-      <div class="wtop s2" id="p-app"><h2>What the household sees</h2>
+      <div class="pf-fv" id="fv-feed">
+      <div class="wtop s2"><p class="pf-fvk"><span>Planner</span><span class="pf-wn m">MVP</span></p><h2>Price and grid-fee feed</h2></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">One price per hour and home: day-ahead price, the grid operator's fee window, levies and VAT</p>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>Price feed</b><span>Mon 24 Nov, one grid operator</span><em>Mock-up, real prices of the example day</em></div>
+            <div class="pf-ckk">
+              <div><small>Day-ahead price</small><b>24 h</b><span>hourly values, loaded the day before</span></div>
+              <div><small>Grid-fee windows</small><b>3</b><span>low 00:00–05:00, high 17:00–21:00, standard otherwise</span></div>
+              <div><small>Lowest price to the home</small><b>17 ct</b><span>at 01:00, low grid fee</span></div>
+              <div class="y"><small>Highest price to the home</small><b>50 ct</b><span>at 17:00, high grid fee</span></div>
+            </div>
+            <div class="pf-ck1"><div class="keys"><span><i style="background:#f0f0ed;outline:1px solid #bdbdb8"></i>levies and VAT</span><span><i style="background:#d4d4cf"></i>day-ahead price</span><span><i style="background:var(--yellow);outline:1px solid #000"></i>grid fee, low</span><span><i style="background:#8f8f8f"></i>grid fee, standard</span><span><i style="background:#000"></i>grid fee, high</span></div>
+              <div class="pf-scroll"><svg class="pf-svg" viewBox="0 0 920 214" role="img" aria-label="Price to the home per hour, by component"><text x="0" y="34" class="pf-t">Price to the home</text><text x="0" y="49" class="pf-tm">ct/kWh, gross</text><rect x="150.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="150.0" y="128.8" width="23.5" height="23.1" fill="#d4d4cf"/><rect x="150.0" y="126.4" width="23.5" height="2.4" fill="#ffcf22" stroke="#000" stroke-width="0.6"/><rect x="176.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="176.5" y="129.5" width="23.5" height="22.3" fill="#d4d4cf"/><rect x="176.5" y="127.2" width="23.5" height="2.4" fill="#ffcf22" stroke="#000" stroke-width="0.6"/><rect x="203.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="203.0" y="128.8" width="23.5" height="23.0" fill="#d4d4cf"/><rect x="203.0" y="126.5" width="23.5" height="2.4" fill="#ffcf22" stroke="#000" stroke-width="0.6"/><rect x="229.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="229.5" y="128.5" width="23.5" height="23.4" fill="#d4d4cf"/><rect x="229.5" y="126.1" width="23.5" height="2.4" fill="#ffcf22" stroke="#000" stroke-width="0.6"/><rect x="256.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="256.0" y="128.3" width="23.5" height="23.5" fill="#d4d4cf"/><rect x="256.0" y="126.0" width="23.5" height="2.4" fill="#ffcf22" stroke="#000" stroke-width="0.6"/><rect x="282.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="282.5" y="126.3" width="23.5" height="25.5" fill="#d4d4cf"/><rect x="282.5" y="102.9" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="309.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="309.0" y="123.1" width="23.5" height="28.8" fill="#d4d4cf"/><rect x="309.0" y="99.6" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="335.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="335.5" y="118.6" width="23.5" height="33.3" fill="#d4d4cf"/><rect x="335.5" y="95.2" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="362.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="362.0" y="117.5" width="23.5" height="34.4" fill="#d4d4cf"/><rect x="362.0" y="94.1" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="388.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="388.5" y="116.7" width="23.5" height="35.1" fill="#d4d4cf"/><rect x="388.5" y="93.3" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="415.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="415.0" y="114.4" width="23.5" height="37.4" fill="#d4d4cf"/><rect x="415.0" y="91.0" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="441.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="441.5" y="111.0" width="23.5" height="40.8" fill="#d4d4cf"/><rect x="441.5" y="87.6" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="468.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="468.0" y="109.1" width="23.5" height="42.8" fill="#d4d4cf"/><rect x="468.0" y="85.6" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="494.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="494.5" y="104.0" width="23.5" height="47.8" fill="#d4d4cf"/><rect x="494.5" y="80.6" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="521.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="521.0" y="96.5" width="23.5" height="55.3" fill="#d4d4cf"/><rect x="521.0" y="73.1" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="547.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="547.5" y="89.4" width="23.5" height="62.4" fill="#d4d4cf"/><rect x="547.5" y="66.0" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="574.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="574.0" y="79.9" width="23.5" height="72.0" fill="#d4d4cf"/><rect x="574.0" y="56.5" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="600.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="600.5" y="67.9" width="23.5" height="84.0" fill="#d4d4cf"/><rect x="600.5" y="36.9" width="23.5" height="31.0" fill="#000"/><rect x="627.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="627.0" y="78.4" width="23.5" height="73.5" fill="#d4d4cf"/><rect x="627.0" y="47.3" width="23.5" height="31.0" fill="#000"/><rect x="653.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="653.5" y="91.8" width="23.5" height="60.0" fill="#d4d4cf"/><rect x="653.5" y="60.8" width="23.5" height="31.0" fill="#000"/><rect x="680.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="680.0" y="103.7" width="23.5" height="48.2" fill="#d4d4cf"/><rect x="680.0" y="72.6" width="23.5" height="31.0" fill="#000"/><rect x="706.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="706.5" y="108.7" width="23.5" height="43.1" fill="#d4d4cf"/><rect x="706.5" y="85.3" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="733.0" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="733.0" y="112.6" width="23.5" height="39.2" fill="#d4d4cf"/><rect x="733.0" y="89.2" width="23.5" height="23.4" fill="#8f8f8f"/><rect x="759.5" y="151.9" width="23.5" height="20.1" fill="#f0f0ed" stroke="#bdbdb8" stroke-width="0.6"/><rect x="759.5" y="118.3" width="23.5" height="33.6" fill="#d4d4cf"/><rect x="759.5" y="94.8" width="23.5" height="23.4" fill="#8f8f8f"/><text x="612.2" y="31.9" text-anchor="middle" class="pf-t" font-weight="600">50 ct</text><text x="188.2" y="122.2" text-anchor="middle" class="pf-t" font-weight="600">17 ct</text><text x="150.0" y="206" text-anchor="middle" class="pf-tm">00:00</text><text x="229.5" y="206" text-anchor="middle" class="pf-tm">03:00</text><text x="309.0" y="206" text-anchor="middle" class="pf-tm">06:00</text><text x="388.5" y="206" text-anchor="middle" class="pf-tm">09:00</text><text x="468.0" y="206" text-anchor="middle" class="pf-tm">12:00</text><text x="547.5" y="206" text-anchor="middle" class="pf-tm">15:00</text><text x="627.0" y="206" text-anchor="middle" class="pf-tm">18:00</text><text x="706.5" y="206" text-anchor="middle" class="pf-tm">21:00</text><text x="786.0" y="206" text-anchor="middle" class="pf-tm">00:00</text></svg></div></div>
+          </div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-device">
+      <div class="wtop s2"><p class="pf-fvk"><span>Planner</span><span class="pf-wn p">Partner</span><span class="pf-wn m">MVP</span></p><h2>Device access</h2></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">One connection per home: read the battery, set a charge limit, fall back to the battery's own mode</p>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>Device access</b><span>Home H-014</span><em>Mock-up</em></div>
+            <div class="pf-ck2">
+              <div><p class="pf-ckt">Connection test</p>
+                <ul class="pf-steps">
+                  <li><em>1</em><span><b>Inverter found</b><small>Fronius GEN24, local Modbus TCP</small></span></li>
+                  <li><em>2</em><span><b>Battery read</b><small>BYD, 10 kWh, level 87 %</small></span></li>
+                  <li><em>3</em><span><b>Control enabled by the installer</b><small>one setting on the inverter</small></span></li>
+                  <li><em>4</em><span><b>Test command confirmed</b><small>charge limit 2 kW set and read back</small></span></li>
+                  <li><em>5</em><span><b>Fallback checked</b><small>without a signal the battery returns to its own mode</small></span></li>
+                </ul></div>
+              <div><p class="pf-ckt">Control path by brand</p>
+                <table class="pf-ckl b2"><tbody>
+                  <tr><td>Fronius, Kostal</td><td><i class="s1"></i>local</td></tr>
+                  <tr><td>BYD</td><td><i class="s1"></i>via its inverter</td></tr>
+                  <tr><td>Huawei</td><td><i class="s1"></i>cloud API</td></tr>
+                  <tr><td>Sungrow, E3/DC</td><td><i class="s2"></i>partner gateway</td></tr>
+                  <tr><td>sonnen</td><td><i class="s3"></i>own VPP, not reachable</td></tr>
+                </tbody></table></div>
+            </div>
+          </div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-hpwb">
+      <div class="wtop s2"><p class="pf-fvk"><span>Planner</span><span class="pf-wn l">Months 15–30</span></p><h2>Heat pump, wallbox</h2></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">Heat pump and wallbox join the same 48-hour schedule as the battery</p>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>Schedule for tomorrow</b><span>Home H-014</span><em>Mock-up, illustrative schedule</em></div>
+            <div class="pf-ck1 pf-lns">
+              <div class="pf-ln"><span>Grid fee</span><div class="pf-lb pr"><i class="y" style="grid-column:1/6"></i><i class="k" style="grid-column:18/22"></i></div></div>
+              <div class="pf-ln"><span>Battery</span><div class="pf-lb"><i class="y" style="grid-column:2/4">charge</i><i class="k" style="grid-column:18/23">covers the evening</i></div></div>
+              <div class="pf-ln"><span>Heat pump</span><div class="pf-lb"><i class="y" style="grid-column:3/6">heats ahead</i><i class="y" style="grid-column:12/15">heats ahead</i><i class="o" style="grid-column:18/22">reduced</i></div></div>
+              <div class="pf-ln"><span>Wallbox</span><div class="pf-lb"><i class="y" style="grid-column:1/6">charges the car</i><i class="o" style="grid-column:7/10">ready at 07:00</i></div></div>
+              <div class="pf-ln"><span></span><div class="pf-lb ax"><i style="grid-column:1/7">00:00</i><i style="grid-column:7/13">06:00</i><i style="grid-column:13/19">12:00</i><i style="grid-column:19/25">18:00</i></div></div>
+            </div>
+          </div>
+          <div class="pf-pr p3"><div><b>Heat pump</b><small>heats ahead in cheap hours; the room temperature stays in the set band</small></div><div><b>Wallbox</b><small>the car is charged by the departure time the household sets</small></div><div><b>§ 14a</b><small>one limit for the connection, shared across the three devices</small></div></div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-app">
+      <div class="wtop s2"><p class="pf-fvk"><span>App</span><span class="pf-wn m">MVP</span></p><h2>Household app</h2>
         <p data-x>The same day in the app. Pick a brand to see it re-skinned in a utility's colours.</p></div>
       <div class="wgrid">
         <div class="wc c12 pf-app">
@@ -1212,8 +1330,87 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           </div>
           <div class="pf-pr"><div><b>Set and forget</b><small>one number for the month, one line for tomorrow</small></div><div><b>Never worse off</b><small>checked every year against the battery's own mode</small></div><div><b>Pause any time</b><small>one switch, no call to the utility</small></div><div><b>Details on request</b><small>the full plan for those who want it</small></div></div></div>
       </div>
+      </div>
 
-      <div class="wtop s2" id="p-cockpit"><h2>What the utility sees</h2>
+      <div class="pf-fv" id="fv-onboarding">
+      <div class="wtop s2"><p class="pf-fvk"><span>App</span><span class="pf-wn p">Partner</span><span class="pf-wn m">MVP</span></p><h2>Onboarding</h2></div>
+      <div class="wgrid">
+        <div class="wc c12 pf-app"><p class="at">Three steps to a controlled battery: consent in the app, device check, activation by the installer</p>
+          <div class="pf-phones">
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>09:12</span><span>Mon 3 Nov</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div><small>Step 1 of 3</small><div class="pf-row"><b>Allow smart control</b></div></div>
+                <div class="pf-box"><div class="pf-row"><b>Battery control</b><i class="pf-tg"></i></div><small>The plan sets when the battery charges.</small></div>
+                <div class="pf-box"><div class="pf-row"><b>Meter data</b><i class="pf-tg"></i></div><small>Quarter-hour values for plan and saving.</small></div>
+                <p class="pf-foot">You can withdraw both at any time in the app.</p>
+                <div class="pf-btn">Allow and continue</div>
+              </div>
+            </div></div><figcaption><b>Consent</b> two permissions, both revocable</figcaption></figure>
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>09:12</span><span>Mon 3 Nov</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div><small>Step 2 of 3</small><div class="pf-row"><b>Your devices</b></div></div>
+                <div class="pf-box"><div class="pf-row"><span>Inverter</span><small>Fronius GEN24, found</small></div><div class="pf-row"><span>Battery</span><small>BYD 10 kWh, found</small></div><div class="pf-row"><span>Smart meter</span><small>found</small></div></div>
+                <div class="pf-box"><div class="pf-row"><b>Control by installer</b><small>pending</small></div><small>Your installer enables control once on the inverter.</small></div>
+                <p class="pf-foot">Until then the battery runs as before.</p>
+              </div>
+            </div></div><figcaption><b>Device check</b> what was found in the home</figcaption></figure>
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>16:40</span><span>Thu 6 Nov</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div><small>Step 3 of 3</small><div class="pf-big">Active</div></div>
+                <div class="pf-box"><div class="pf-row"><b>Smart control</b><i class="pf-tg"></i></div><small>Enabled by your installer today.</small></div>
+                <ul class="pf-steps">
+                  <li class="nx"><em>01:00</em><span><b>First plan runs</b><small>charging in the cheapest hours</small></span></li>
+                  <li><em>07:00</em><span><b>Plan and saving in the app</b><small>every morning from tomorrow</small></span></li>
+                </ul>
+                <p class="pf-foot">Never more expensive than without the plan.</p>
+              </div>
+            </div></div><figcaption><b>Activation</b> the first plan runs the same night</figcaption></figure>
+          </div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-co2">
+      <div class="wtop s2"><p class="pf-fvk"><span>App</span><span class="pf-wn l">Option</span></p><h2>CO2 report</h2></div>
+      <div class="wgrid">
+        <div class="wc c12 pf-app"><p class="at">Each kWh fed into the grid is credited with the grid's CO2 intensity of that hour</p>
+          <div class="pf-chips"><span>Mock-up, illustrative figures</span></div>
+          <div class="pf-phones">
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>07:30</span><span>Mon 1 Dec</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div><small>CO2 credit in November</small><div class="pf-big">24 <span>kg</span></div></div>
+                <div class="pf-box"><div class="pf-row"><b>Fed into the grid</b><b>62 kWh</b></div><small>solar power your home did not need</small></div>
+                <div class="pf-box"><small>Highest credit</small><b>Weekday afternoons</b><small>when the grid runs on more gas and coal</small></div>
+                <p class="pf-foot">Calculated hour by hour from the grid mix.</p>
+              </div>
+            </div></div><figcaption><b>Month</b> one number for the report</figcaption></figure>
+            <figure><div class="pf-ph"><div class="pf-scr">
+              <div class="pf-sb"><span>07:30</span><span>Mon 1 Dec</span></div>
+              <div class="pf-hd"><i class="pf-logo"></i><b class="pf-brand"></b></div>
+              <div class="pf-bd">
+                <div><small>Sun 23 Nov, by hour</small><div class="pf-row"><b>1.9 kg credited</b><small>4.6 kWh fed in</small></div></div>
+                <ul class="pf-steps">
+                  <li><em>11:00</em><span><b>1.2 kWh fed in</b><small>grid at 310 g/kWh: 0.4 kg</small></span></li>
+                  <li><em>12:00</em><span><b>1.6 kWh fed in</b><small>grid at 290 g/kWh: 0.5 kg</small></span></li>
+                  <li><em>13:00</em><span><b>1.1 kWh fed in</b><small>grid at 420 g/kWh: 0.5 kg</small></span></li>
+                  <li><em>14:00</em><span><b>0.7 kWh fed in</b><small>grid at 520 g/kWh: 0.4 kg</small></span></li>
+                </ul>
+                <p class="pf-foot">Also available as a yearly statement.</p>
+              </div>
+            </div></div><figcaption><b>By hour</b> where the credit comes from</figcaption></figure>
+          </div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-cockpit">
+      <div class="wtop s2"><p class="pf-fvk"><span>Cockpit</span><span class="pf-wn m">MVP</span></p><h2>Pool cockpit</h2>
         <p data-x>The same day for a pool of 150 such homes.</p></div>
       <div class="wgrid">
         <div class="wc c12"><p class="at">The cockpit's first job: 150 batteries must not all charge in the same cheap hour</p>
@@ -1241,7 +1438,119 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           <div class="pf-pr p3"><div><b>Grid: no new peak</b><small>781 kW if every battery follows the price, 337 kW with a limit of 2 kW per home</small></div><div><b>Purchasing: a forecast</b><small>planned homes replace the standard load profile for tomorrow</small></div><div><b>Management: one proof</b><small>€ per battery, against the battery's own mode</small></div></div>
           <details class="xp"><summary>What the limit costs a home</summary><p class="note">If every battery follows the same price, the pool draws 781 kW at 01:00. That is 5.6 times its evening peak on automatic (139 kW). Capping each home at 2 kW spreads the charging over the low-fee window and costs a home 0.50 € of its 13 € in November. This is why the grid operator belongs in Pilot A.</p></details></div>
       </div>
-      <p class="note"><a href="#produkt">← Back to Product &amp; features</a></p>
+      </div>
+
+      <div class="pf-fv" id="fv-bonus">
+      <div class="wtop s2"><p class="pf-fvk"><span>Cockpit</span><span class="pf-wn m">MVP</span></p><h2>Bonus report</h2></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">One file per month: the saving of each home against the battery's own mode</p>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>Utility A</b><span>Bonus report, November 2025</span><em>Mock-up, illustrative figures</em></div>
+            <div class="pf-ckk">
+              <div><small>Homes in the report</small><b>150</b><span>148 on plan all month</span></div>
+              <div><small>Saved in November</small><b>1,950 €</b><span>against the battery's own mode</span></div>
+              <div><small>Average per battery</small><b>13.00 €</b><span>basis for the household bonus</span></div>
+              <div class="y"><small>Billing file</small><b>CSV</b><span>one line per home, ready on 1 Dec</span></div>
+            </div>
+            <div class="tw"><table class="pf-wt"><thead><tr><th>Home</th><th>Days on plan</th><th class="n">Charged from grid</th><th class="n">Saving</th><th>Status</th></tr></thead><tbody>
+              <tr><td>H-014</td><td>30</td><td class="n">212 kWh</td><td class="n">13.40 €</td><td><i class="pf-sq y"></i>complete</td></tr>
+              <tr><td>H-027</td><td>30</td><td class="n">198 kWh</td><td class="n">12.10 €</td><td><i class="pf-sq y"></i>complete</td></tr>
+              <tr><td>H-051</td><td>30</td><td class="n">221 kWh</td><td class="n">13.90 €</td><td><i class="pf-sq y"></i>complete</td></tr>
+              <tr><td>H-063</td><td>27</td><td class="n">184 kWh</td><td class="n">11.70 €</td><td><i class="pf-sq"></i>paused for 3 days</td></tr>
+              <tr><td>H-102</td><td>0</td><td class="n">0 kWh</td><td class="n">0.00 €</td><td><i class="pf-sq g"></i>no link, on automatic</td></tr>
+              <tr class="mo"><td colspan="5">145 more</td></tr>
+              <tr class="sum"><td>150 homes</td><td></td><td class="n"></td><td class="n">1,950.00 €</td><td></td></tr>
+            </tbody></table></div>
+          </div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-p14a">
+      <div class="wtop s2"><p class="pf-fvk"><span>Cockpit</span><span class="pf-wn p">Partner</span><span class="pf-wn ">Pilot A</span></p><h2>§ 14a control</h2></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">The grid operator sets one limit for the connection; the planner keeps the home below it and logs the event</p>
+          <div class="flw f4"><div class="fls q0"><b>1</b><span>Grid operator</span><small>sends a power limit</small></div><div class="fls q1"><b>2</b><span>Control box</span><small>via the smart meter gateway</small></div><div class="fls q2"><b>3</b><span>Planner</span><small>splits the limit across devices</small></div><div class="fls q4"><b>4</b><span>Battery</span><small>charges within the limit</small></div></div>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>§ 14a event</b><span>Home H-014, Tue 25 Nov</span><em>Mock-up, illustrative event</em></div>
+            <div class="pf-ck2">
+              <div><p class="pf-ckt">Event log</p>
+                <ul class="pf-steps">
+                  <li><em>01:10</em><span><b>Limit received: 4.2 kW for the connection</b><small>from the control box</small></span></li>
+                  <li><em>01:10</em><span><b>Battery charging reduced</b><small>from 5.0 kW to 4.2 kW</small></span></li>
+                  <li><em>02:40</em><span><b>Limit released</b><small>plan recalculated, battery full 20 minutes later</small></span></li>
+                  <li><em>02:41</em><span><b>Record stored</b><small>limit, duration and power for the grid operator</small></span></li>
+                </ul></div>
+              <div><p class="pf-ckt">Battery charging</p>
+                <div class="pf-bar"><span>Planned</span><div class="trk"><i style="width:100%"></i></div><em>5.0 kW</em></div>
+                <div class="pf-bar y"><span><b>With limit</b></span><div class="trk"><i style="width:84%"></i></div><em>4.2 kW</em></div>
+              </div>
+            </div>
+          </div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-billing">
+      <div class="wtop s2"><p class="pf-fvk"><span>Cockpit</span><span class="pf-wn p">Partner</span><span class="pf-wn l">Months 6–15</span></p><h2>Billing link</h2></div>
+      <div class="wgrid">
+        <div class="wc c5"><p class="at">The bonus report is posted to the billing system once a month</p>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>Billing link</b><span>November run</span><em>Mock-up</em></div>
+            <div class="pf-ck1">
+              <ul class="pf-steps">
+                <li><em>1 Dec</em><span><b>Bonus report closed</b><small>150 homes</small></span></li>
+                <li><em>1 Dec</em><span><b>Sent to the billing system</b><small>one credit line per contract</small></span></li>
+                <li><em>2 Dec</em><span><b>150 lines posted</b><small>0 rejected</small></span></li>
+                <li class="nx"><em>15 Dec</em><span><b>Invoices sent</b><small>bonus shown as its own line</small></span></li>
+              </ul></div>
+          </div></div>
+        <div class="wc c7"><p class="at">The household sees the bonus on its regular electricity invoice</p>
+          <div class="pf-inv"><h4>Utility A</h4><small>Electricity invoice, November 2025 · illustrative figures</small>
+            <div><span>Energy, dynamic tariff, 271 kWh</span><em>46.10 €</em></div>
+            <div><span>Base price</span><em>9.90 €</em></div>
+            <div class="hl"><span><b>Flex bonus, November</b></span><em>−3.00 €</em></div>
+            <div class="sum"><span>Total</span><em>53.00 €</em></div>
+          </div></div>
+      </div>
+      </div>
+
+      <div class="pf-fv" id="fv-market">
+      <div class="wtop s2"><p class="pf-fvk"><span>Cockpit</span><span class="pf-wn p">Partner</span><span class="pf-wn l">2027+</span></p><h2>Market access</h2></div>
+      <div class="wgrid">
+        <div class="wc c12"><p class="at">The pool's schedule for tomorrow goes to a direct marketer, who trades the flexible part intraday</p>
+          <div class="flw f4"><div class="fls q0"><b>1</b><span>Pool schedule</span><small>from the plans of all homes</small></div><div class="fls q1"><b>2</b><span>Direct marketer</span><small>receives schedule and flexibility</small></div><div class="fls q2"><b>3</b><span>Intraday market</span><small>charging moves to cheaper quarter-hours</small></div><div class="fls q4"><b>4</b><span>Settlement</span><small>revenue per battery in the cockpit</small></div></div>
+          <div class="pf-ck">
+            <div class="pf-ckb"><i></i><i></i><i></i><b>Utility A</b><span>Market access, for Tue 25 Nov</span><em>Mock-up, illustrative figures</em></div>
+            <div class="pf-ckk">
+              <div><small>Homes in the pool</small><b>150</b><span>1.5 MWh of storage</span></div>
+              <div><small>Flexible power</small><b>0.75 MW</b><span>charging only, no feed-in from batteries</span></div>
+              <div><small>Planned charging</small><b>337 kW</b><span>00:00–05:00, with the pool limit</span></div>
+              <div class="y"><small>Schedule</small><b>Sent</b><span>to the direct marketer, 14:00</span></div>
+            </div>
+            <div class="tw"><table class="pf-wt"><thead><tr><th>Window</th><th>Planned</th><th>Offered to the market</th><th>Status</th></tr></thead><tbody>
+              <tr><td>00:00–05:00</td><td>charging, 337 kW</td><td>shift within the window, 0 to 0.75 MW</td><td><i class="pf-sq y"></i>offered</td></tr>
+              <tr><td>11:00–14:00</td><td>charging from PV</td><td>extra charging up to 0.75 MW</td><td><i class="pf-sq y"></i>offered</td></tr>
+              <tr><td>17:00–21:00</td><td>batteries cover the homes</td><td>none</td><td><i class="pf-sq g"></i>reserved for the homes</td></tr>
+            </tbody></table></div>
+          </div></div>
+      </div>
+      </div>
+
+      <script>{
+        const sec=document.getElementById('v-demo'),fs=[...sec.querySelectorAll('.pf-fv')],ks=fs.map(f=>f.id.slice(3));
+        const top=sec.querySelector('.pf-ftop'),nav=sec.querySelector('.pf-fnav'),pos=nav.querySelector('.pf-fpos'),all=nav.querySelector('.pf-fall'),bs=[...nav.querySelectorAll('button')];
+        const cur=()=>{const m=location.hash.match(/^#demo-(.+)$/);return m?ks.indexOf(m[1]):-1};
+        const show=()=>{if(!location.hash.startsWith('#demo'))return;const k=cur();
+          fs.forEach((f,i)=>{f.hidden=k>=0&&i!==k});top.hidden=k>=0;all.hidden=k<0;bs.forEach(b=>{b.hidden=k<0});
+          pos.textContent=k>=0?(k+1)+' / '+fs.length:'';scrollTo(0,0)};
+        const step=d=>{const k=cur();if(k>=0)location.replace('#demo-'+ks[(k+d+fs.length)%fs.length])};
+        bs.forEach(b=>b.addEventListener('click',()=>step(+b.dataset.d)));
+        addEventListener('hashchange',show);
+        addEventListener('keydown',e=>{if(sec.hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+          if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
+          if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+          else if(e.key==='Escape'){e.preventDefault();location.hash='produkt'}});
+        show();
+      }</script>
     </section>
     <section class="view" id="v-wachstum" hidden>
       <iframe class="pf-emb" data-src="growth.html" title="Growth &amp; competition"></iframe>
@@ -1265,7 +1574,7 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 <script>{
   const $=id=>document.getElementById(id);
   const V=['vertrieb','produkt','wachstum','regulatorik','quellen','demo'];
-  const go=()=>{const h=location.hash.slice(1);const v=V.includes(h)?h:'vertrieb';
+  const go=()=>{const h=location.hash.slice(1).split('-')[0];const v=V.includes(h)?h:'vertrieb';
     for(const x of V)$('v-'+x).hidden=x!==v;
     for(const l of document.querySelectorAll('.wside a')){if(l.dataset.v===(v==='demo'?'produkt':v))l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}};
 
