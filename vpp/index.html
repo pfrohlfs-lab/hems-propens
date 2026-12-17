@@ -937,6 +937,27 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 .pf-lk em{margin-top:0}
 @media(max-width:900px){.pf-kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}.pf-kr.pf-kl{display:none}.pf-kr{flex-wrap:wrap}.pf-nd{padding-bottom:8px}}
 @media(max-width:560px){.pf-kpi{grid-template-columns:1fr}}
+
+/* Step 1 as a table (17 Dec 2026): rows = customer segments, columns = modules with requirement and features */
+.pf-sg{border-collapse:collapse;width:100%;min-width:720px;table-layout:fixed;margin-top:6px;white-space:normal}
+.pf-sg th,.pf-sg td{text-align:left;vertical-align:top;padding:10px 20px 10px 0;font-weight:400;font-size:13.5px;line-height:1.4}
+.pf-sg th:first-child{width:22%}
+.pf-sg thead th:first-child,.pf-sg tr.h th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#000;padding-top:13px}
+.pf-sg tr.m th{border-top:2px solid #000;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.15;padding:9px 20px 2px 0;text-transform:none}
+.pf-sg tr.m th:first-child{border-top-color:transparent}
+.pf-sg tr.r td{color:#000;padding-top:10px;padding-bottom:6px}
+.pf-sg tr.f td{padding-top:6px;padding-bottom:14px}
+.pf-fc{display:inline-block;border:1px solid #000;box-shadow:inset 3px 0 0 var(--yellow);background:#fff;padding:4px 9px 4px 11px;margin:0 6px 6px 0;font-size:13px;font-weight:500;white-space:nowrap}
+.pf-fc.l{border-style:dashed;border-color:#8f8f8f;box-shadow:none;padding-left:9px;font-weight:400;color:#555}
+.pf-sg tr.h th,.pf-sg tr.h td{border-top:2px solid #000;padding-top:12px;padding-bottom:6px}
+.pf-sg tr.h td{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pf-sg tbody tr:not(.h) th,.pf-sg tbody tr:not(.h) td{border-top:1px solid var(--wl);padding:13px 20px 13px 0;vertical-align:middle}
+.pf-sg tbody th b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.pf-sg tbody th small{display:block;font-size:12px;color:#555;margin-top:1px}
+.pf-sg .pf-pl{width:118px;padding:4px 0;font-size:12.5px}
+.pf-sg .pf-pl.x{text-align:left;width:auto}
+.pf-sg+details,.tw+details.xp{margin-top:10px}
+@media(max-width:560px){.pf-sg th,.pf-sg td{font-size:12.5px;padding-right:12px}.pf-sg tr.m th{font-size:18px}.pf-sg .pf-pl{width:74px}}
 .pf-emb{display:block;width:100%;border:0;min-height:70vh}.pf-embl{margin:0;font-size:12px;color:var(--muted)}.pf-embl a{color:inherit}
 </style>
 </head>
@@ -1004,22 +1025,20 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 
       <div class="wtop s2" id="p-profil"><h2><i class="pf-n">1</i>Customer segments</h2></div>
       <div class="wgrid">
-        <div class="wc c12"><p class="at">All segments get the core in the MVP. Purchasing forecast and grid control are phased by segment.</p>
-          <div class="pf-kp">
-            <div class="pf-ch pf-ka"><small>Pilot A</small><b>Utility with its own grid</b><span>Core + purchasing + grid</span></div>
-            <div class="pf-ch pf-kb"><small>Pilot B</small><b>Utility, supplier only</b><span>Core + purchasing</span></div>
-            <div class="pf-ch pf-kc"><small>Second segment</small><b>Green retailer</b><span>Core</span></div>
-            <div class="pf-kband"><p class="pf-kr"><b>Core</b>Requirement: an own-brand offer for battery homes on a dynamic tariff<span class="pf-wn m">MVP</span></p>
-              <div class="pf-cbt core"><div><b>Home planner</b></div><div><b>Household app</b></div><div><b>Pool cockpit</b></div><div><b>Bonus report</b></div></div></div>
-            <p class="pf-kr pf-kl"><b>Purchasing</b>Requirement: a next-day load forecast in place of the standard load profile</p>
-            <div class="pf-nd pf-ka"><div class="pf-ft"><span>Pool forecast</span><span class="pf-wn m">MVP</span></div></div>
-            <div class="pf-nd pf-kb"><div class="pf-ft"><span>Pool forecast</span><span class="pf-wn m">MVP</span></div></div>
-            <div class="pf-nd pf-kc"><div class="pf-ft l"><span>Pool forecast</span><span class="pf-wn l">Later</span></div></div>
-            <p class="pf-kr pf-kl"><b>Grid</b>Requirement: no new load peak (781 kW uncontrolled vs 337 kW capped, 150 homes) and § 14a compliance</p>
-            <div class="pf-nd pf-ka"><div class="pf-ft2"><div class="pf-ft"><span>§ 14a control</span><span class="pf-wn m">MVP</span></div><div class="pf-ft l"><span>Grid schedules</span><span class="pf-wn l">Later</span></div></div></div>
-            <div class="pf-nd pf-kb"><div class="pf-ft l"><span>§ 14a control</span><span class="pf-wn l">Later</span></div></div>
-            <div class="pf-nd pf-kc"><div class="pf-ft x"><span>Not applicable: no grid</span></div></div>
-          </div>
+        <div class="wc c12"><p class="at">All three segments get the core in the MVP. The purchasing forecast starts with the two utilities; grid control applies only to the utility that operates a grid.</p>
+          <div class="tw"><table class="pf-sg">
+            <thead>
+              <tr class="m"><th></th><th>Core</th><th>Purchasing</th><th>Grid</th></tr>
+              <tr class="r"><th>Requirement</th><td>Own-brand offer for battery homes on a dynamic tariff</td><td>Next-day load forecast in place of the standard load profile</td><td>No new load peak, § 14a compliance</td></tr>
+              <tr class="f"><th>Features</th><td><span class="pf-fc">Home planner</span><span class="pf-fc">Household app</span><span class="pf-fc">Pool cockpit</span><span class="pf-fc">Bonus report</span></td><td><span class="pf-fc">Pool forecast</span></td><td><span class="pf-fc">§ 14a control</span><span class="pf-fc l">Grid schedules, later</span></td></tr>
+            </thead>
+            <tbody>
+              <tr class="h"><th>Customer segment</th><td colspan="3">Included from</td></tr>
+              <tr><th><b>Utility with its own grid</b><small>Pilot A</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td></tr>
+              <tr><th><b>Utility, supplier only</b><small>Pilot B</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td class="y"><span class="pf-pl c">MVP</span></td><td><span class="pf-pl l">Later</span></td></tr>
+              <tr><th><b>Green retailer</b><small>Second segment</small></th><td class="y"><span class="pf-pl c">MVP</span></td><td><span class="pf-pl l">Later</span></td><td><span class="pf-pl x">Not applicable</span></td></tr>
+            </tbody>
+          </table></div>
           <details class="xp"><summary>Rationale by feature</summary>
           <div class="keys"><span><i class="pf-d c"></i>core, in the MVP</span><span><i class="pf-d l"></i>later</span><span><i class="pf-d x">–</i>not needed</span></div>
           <div class="tw"><table class="pf-m"><thead><tr><th>Feature</th><th class="c">Utility with its own grid<br><small>Pilot A</small></th><th class="c">Utility, supplier only<br><small>Pilot B</small></th><th class="c">Green retailer<br><small>nationwide, no device control</small></th><th class="hm">Why</th></tr></thead><tbody>
