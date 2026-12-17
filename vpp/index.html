@@ -858,6 +858,29 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
 .pf-lt+.pf-f{border-top:0;padding-top:2px}
 .note b{font-weight:500;color:#000}
 @media(max-width:900px){.pf-map{grid-template-columns:1fr;gap:18px 0}}
+
+/* Profile pass 17 Dec 2026: step 5 as three customer columns over one shared core */
+.pf-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:4px;white-space:normal}
+.pf-kp>.pf-ch{padding-bottom:10px}
+.pf-kband{grid-column:1/-1;display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:center;background:var(--soft);padding:10px 14px;margin:0 -14px}
+.pf-kband .pf-cbl{padding-top:0;line-height:1.5}
+.pf-kband.pf-kz{background:none;border-top:1px solid #000;margin-top:2px;padding-top:10px;padding-bottom:0}
+.pf-kband.pf-kz .pf-cbt{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pf-kl{grid-column:1/-1;border-top:0;margin-top:6px;padding-bottom:4px}
+.pf-kl~.pf-f{border-top:1px solid var(--wl);padding-top:7px}
+.pf-wn.x{border-color:transparent;color:#a3a39e;padding-right:0}
+.keys .pf-wn.x{padding-left:0}
+.pf-f.x .pf-fh b{color:#a3a39e;font-weight:400}
+@media(max-width:900px){
+  .pf-kp{grid-template-columns:1fr}
+  .pf-kband{order:0;grid-template-columns:1fr;gap:8px;margin:0 0 14px}
+  .pf-kl{display:none}
+  .pf-ka{order:1}.pf-kb{order:2}.pf-kc{order:3}
+  .pf-kp>.pf-ch{margin-top:14px}
+  .pf-kband.pf-kz{order:4;margin-top:16px}
+  .pf-kband.pf-kz .pf-cbt{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){.pf-kband.pf-kz .pf-cbt{grid-template-columns:1fr}}
 .pf-emb{display:block;width:100%;border:0;min-height:70vh}.pf-embl{margin:0;font-size:12px;color:var(--muted)}.pf-embl a{color:inherit}
 </style>
 </head>
@@ -1055,17 +1078,25 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
       <div class="wtop s2" id="p-profil"><h2><i class="pf-n">5</i>Core functions per customer profile</h2>
         <p data-x>Each customer gets only what it needs; the rest stays switched off.</p></div>
       <div class="wgrid">
-        <div class="wc c12"><p class="at">Every customer gets the same core; only the grid side differs</p>
-          <div class="pf-cb">
-            <div class="pf-cbr"><span class="pf-cbl">In every package</span>
+        <div class="wc c12"><p class="at">Three customers, one core: only the grid side differs</p>
+          <div class="keys"><span><span class="pf-wn m">MVP</span>in the pilot, months 0–6</span><span><span class="pf-wn l">later</span>after the pilots</span><span><span class="pf-wn x">not needed</span>this customer has no use for it</span></div>
+          <div class="pf-kp">
+            <div class="pf-ch pf-ka"><small>Pilot A<em>core + 2 now, 1 later</em></small><b>Utility with its own grid</b><span>Sells power and runs the local grid. A new peak from the pool would land in its own grid.</span></div>
+            <div class="pf-ch pf-kb"><small>Pilot B<em>core + 1 now, 1 later</em></small><b>Utility, supplier only</b><span>Sells power; the grid belongs to another operator. It uses the pool for purchasing.</span></div>
+            <div class="pf-ch pf-kc"><small>After the utilities<em>core now, 1 later</em></small><b>Green retailer</b><span>Sells a dynamic tariff nationwide, but does not control devices itself.</span></div>
+            <div class="pf-kband"><span class="pf-cbl">The core<br>same for all three, in the MVP</span>
               <div class="pf-cbt core"><div><b>Home planner</b><small>battery plan against price and grid fee</small></div><div><b>Household app</b><small>in the customer's brand: plan, saving, pause, consent</small></div><div><b>Pool cockpit</b><small>with € per battery</small></div><div><b>Bonus report</b><small>per household, export to billing</small></div></div></div>
-            <div class="pf-cbr"><span class="pf-cbl">What differs</span>
-              <div class="tw"><table class="pf-df"><thead><tr><th></th><th>Utility with its own grid<small>Pilot A</small></th><th>Utility, supplier only<small>Pilot B</small></th><th>Green retailer<small>nationwide, no device control</small></th></tr></thead><tbody>
-                <tr><td><b>Pool forecast for tomorrow</b><small>for the purchasing team</small></td><td><span class="pf-pl c">MVP</span></td><td><span class="pf-pl c">MVP</span></td><td><span class="pf-pl l">later</span></td></tr>
-                <tr><td><b>§ 14a control</b><small>one power limit per connection, via the control box</small></td><td><span class="pf-pl c">MVP</span></td><td><span class="pf-pl l">later</span></td><td><span class="pf-pl x">not needed</span></td></tr>
-                <tr><td><b>Schedules for the grid operator</b><small>each home's plan for tomorrow</small></td><td><span class="pf-pl l">later</span></td><td><span class="pf-pl x">not needed</span></td><td><span class="pf-pl x">not needed</span></td></tr>
-              </tbody></table></div></div>
-            <div class="pf-cbr"><span class="pf-cbl">Later for everyone</span>
+            <div class="pf-lt pf-kl">On top of the core: what differs</div>
+            <div class="pf-f pf-ka"><div class="pf-fh"><b>Pool forecast for tomorrow</b><span class="pf-wn m">MVP</span></div><p>Planned homes replace the standard load profile in purchasing.</p></div>
+            <div class="pf-f pf-kb"><div class="pf-fh"><b>Pool forecast for tomorrow</b><span class="pf-wn m">MVP</span></div><p>Planned homes replace the standard load profile in purchasing.</p></div>
+            <div class="pf-f l pf-kc"><div class="pf-fh"><b>Pool forecast for tomorrow</b><span class="pf-wn l">later</span></div><p>Same function, after the two pilots.</p></div>
+            <div class="pf-f pf-ka"><div class="pf-fh"><b>§ 14a control</b><span class="pf-wn m">MVP</span></div><p>One power limit per connection, via the control box; can be tested in-house.</p></div>
+            <div class="pf-f l pf-kb"><div class="pf-fh"><b>§ 14a control</b><span class="pf-wn l">later</span></div><p>The limit comes from another grid operator.</p></div>
+            <div class="pf-f x pf-kc"><div class="pf-fh"><b>§ 14a control</b><span class="pf-wn x">not needed</span></div></div>
+            <div class="pf-f l pf-ka"><div class="pf-fh"><b>Schedules for the grid operator</b><span class="pf-wn l">later</span></div><p>Each home's plan for tomorrow; only useful where the utility runs the grid.</p></div>
+            <div class="pf-f x pf-kb"><div class="pf-fh"><b>Schedules for the grid operator</b><span class="pf-wn x">not needed</span></div></div>
+            <div class="pf-f x pf-kc"><div class="pf-fh"><b>Schedules for the grid operator</b><span class="pf-wn x">not needed</span></div></div>
+            <div class="pf-kband pf-kz"><span class="pf-cbl">Later<br>for all three</span>
               <div class="pf-cbt late"><div><b>Heat pump, wallbox</b><small>larger saving per home, more device work</small></div><div><b>Market access</b><small>trading through a direct marketer; waits for the MiSpeL rules</small></div></div></div>
           </div>
           <details class="xp"><summary>All nine rows with the reason for each</summary>
