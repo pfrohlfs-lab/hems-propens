@@ -1019,8 +1019,6 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
         <button type="button" data-go="p-profil"><b>1</b>Customers</button>
         <button type="button" data-go="p-features"><b>2</b>Features</button>
         <button type="button" data-go="p-mvp"><b>3</b>MVP</button>
-        <i class="sep"></i>
-        <button type="button" data-go="p-stand"><b>4</b>Status</button>
       </nav>
 
       <div class="wtop s2" id="p-profil"><h2><i class="pf-n">1</i>Customer segments</h2></div>
@@ -1082,6 +1080,8 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
           </div>
           <p class="pf-edge"><b>Market standard:</b> app, utility dashboard, § 14a, dynamic tariff. <b>Differentiation:</b> schedule view, € per battery, fit for small utilities.</p>
           <details class="xp"><summary>Competitor benchmark</summary><p class="note">gridX lists a white-label end-user app, an operator dashboard, an installer hub, an API, dynamic-tariff and § 14a module 3 optimisation, and trading on day-ahead, intraday and imbalance markets (<a href="https://www.gridx.ai/product" target="_blank" rel="noopener">gridX</a>). Zählerfreunde adds an admin portal for the utility and a tariff calculator for its website (<a href="https://www.zaehlerfreunde.de/white-label" target="_blank" rel="noopener">Zählerfreunde</a>). beegy stresses local control during internet outages and documented § 14a execution (<a href="https://www.pv-magazine.de/unternehmensmeldungen/plug-and-play-zum-gesetzeskonformen-hems/" target="_blank" rel="noopener">beegy</a>). Lumenaza sells the energy-industry back end: billing, balancing group, market communication, trading (<a href="https://www.lumenaza.de/en/saas-plattform/virtuelles-kraftwerk" target="_blank" rel="noopener">Lumenaza</a>). So app, utility dashboard, § 14a and dynamic tariff are table stakes; our edge has to be the plan view, € per battery and the small-utility fit.</p></details></div>
+        <div class="wc c12"><p class="at">Product visuals</p>
+          <div class="pf-lk"><a href="#demo"><b>Example day in a home</b><em>Mock-up →</em></a><a href="#demo"><b>App in a retailer's brand</b><em>Mock-up →</em></a><a href="#demo"><b>Pool cockpit</b><em>Mock-up →</em></a><a href="../flex/"><b>Flexibility Manager</b><em>Week 3 →</em></a></div></div>
       </div>
 
       <div class="wtop s2" id="p-mvp"><h2><i class="pf-n">3</i>MVP scope</h2></div>
@@ -1114,7 +1114,8 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
             <li><b>§ 14a:</b> new heat pumps, wallboxes and battery charging above 4.2 kW must be controllable by the grid operator since 2024. With an energy manager the operator sets one limit for the whole connection; the signal comes through the smart meter gateway and a control box, to the manager via EEBus (<a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html" target="_blank" rel="noopener">BNetzA</a>; <a href="https://www.vde.com/de/fnn/aktuelles/neues-erweitertes-lastenheft-steuerbox-1-5-" target="_blank" rel="noopener">VDE FNN control box spec 1.5</a>).</li>
             <li><b>MiSpeL:</b> until 30 Sep 2027, mixed grid and PV use of a home battery needs the grid and metering operator's consent, quarter-hour metering and, for EEG support, direct marketing. So the MVP earns from price and grid-fee windows; market trading is a later module (<a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261001_Mispel.html" target="_blank" rel="noopener">BNetzA, 1 Oct 2026</a>).</li>
             <li><b>Smart meter:</b> every pilot home needs one, capped at 50 € a year for a § 14a home plus 50 € for the control box. The supplier may use its data for tariff and § 14a by law; the app still asks before it steers (<a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/Metering/start.html" target="_blank" rel="noopener">BNetzA</a>; <a href="https://www.bundesnetzagentur.de/DE/Vportal/Energie/Vertragsarten/DynStromtarife/start.html" target="_blank" rel="noopener">dynamic tariffs</a>).</li>
-            <li>Timeline and risks: see Regulation &amp; risks.</li></ul></details></div>
+            <li>Timeline and risks: see Regulation &amp; risks.</li></ul></details>
+          <details class="xp"><summary>Sources and method</summary><p class="note">Web research on 15 Dec 2026, primary sources first: BNetzA, VDE FNN, vendor pages and manuals; trade press only where marked (market shares, beegy). Our own status from the project's code and analyses (Weeks 1–4). The example day, the app figures and the pool view come from one calculation of an example home; its assumptions are listed under the day chart on How it looks. Savings per device type from the Neon study as used on Target customers &amp; sales. Module list and MVP cut are our assessment.</p></details></div>
         <div class="wc c5"><p class="at">Battery homes save 4.17 € per month on the tariff alone. The business case rests on pool value for the utility.</p>
           <div>
             <div class="pf-bar y"><span><b>Battery</b></span><div class="trk"><i style="width:16.7%"></i></div><em>4.17 €</em></div>
@@ -1123,22 +1124,6 @@ circle.mk.sd{fill:#000}circle.mk.sd.fit{fill:#c99a00}
             <div class="pf-bar"><span>Heat pump + EV</span><div class="trk"><i style="width:96%"></i></div><em>24 €</em></div>
           </div>
           <p class="pf-cap">Monthly saving per home, smart control on a dynamic tariff. Source: Neon for naturstrom, 2025.</p></div>
-      </div>
-
-      <div class="wtop s2" id="p-stand"><h2><i class="pf-n">4</i>Status</h2></div>
-      <div class="wgrid">
-        <div class="wc c12"><p class="at">Planner and app run for one house. Pool and cockpit are not built yet.</p>
-          <div class="pf-kpi">
-            <div><b>−65 %</b><span>energy cost, one house with CHP and heat pump, replay Jan 2025 – May 2026</span><a href="../">Week 2</a></div>
-            <div><b>48 h</b><span>schedule daily on live data, shadow mode since late November, no switching yet</span><a href="../flex/">Week 3</a></div>
-            <div><b>21</b><span>commands per day, each a deviation from the device's automatic mode</span><a href="../flex/">Week 3</a></div>
-            <div><b>3</b><span>control levels in the app: manual, copilot, autopilot</span><a href="../flex/">Week 3</a></div>
-          </div></div>
-        <div class="wc c12"><p class="at">Product visuals</p>
-          <div class="pf-lk"><a href="#demo"><b>Example day in a home</b><em>Mock-up →</em></a><a href="#demo"><b>App in a retailer's brand</b><em>Mock-up →</em></a><a href="#demo"><b>Pool cockpit</b><em>Mock-up →</em></a><a href="../flex/"><b>Flexibility Manager</b><em>Week 3 →</em></a></div></div>
-        <div class="wc c12"><p class="at">Open before a pilot</p>
-          <div class="pm"><div><b>Pool and cockpit</b><small>No code for more than one home</small><em>Build first</em></div><div><b>Device coverage</b><small>One battery brand, read-only</small><em>Partner gateway</em></div><div><b>Battery-only business case</b><small>Full-year replay outstanding</small><em>Next analysis</em></div></div>
-          <details class="xp"><summary>Sources and method</summary><p class="note">Web research on 15 Dec 2026, primary sources first: BNetzA, VDE FNN, vendor pages and manuals; trade press only where marked (market shares, beegy). Our own status from the project's code and analyses (Weeks 1–4). The example day, the app figures and the pool view come from one calculation of an example home; its assumptions are listed under the day chart on How it looks. Savings per device type from the Neon study as used on Target customers &amp; sales. Module list and MVP cut are our assessment.</p></details></div>
       </div>
 
       <script>{
